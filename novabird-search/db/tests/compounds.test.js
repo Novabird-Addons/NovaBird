@@ -100,13 +100,14 @@ describe("Eigene Wortliste (vocab_words) und Weitertippen: gleiche Ergebnisse, w
     }
   });
 
-  it("Suche mit caps.vocabWords findet dieselben Mails wie ohne", async () => {
+  it("Suche mit caps.vocabWords findet mindestens dieselben Mails wie ohne (dazu seltene Zusammensetzungen)", async () => {
     for (const t of ["speiseplan", "meldung", "plan"]) {
       clearCompoundCache();
       const a = await search(ctx.db, ctx.caps, t, { now: NOW });
       clearCompoundCache();
       const b = await search(ctx.db, { ...ctx.caps, vocabWords: true }, t, { now: NOW });
-      expect(b.rows.map((x) => x.header_msg_id), t).toEqual(a.rows.map((x) => x.header_msg_id));
+      const ids = new Set(b.rows.map((x) => x.header_msg_id));
+      for (const r of a.rows) expect(ids.has(r.header_msg_id), `${t}: ${r.header_msg_id}`).toBe(true);
     }
   });
 
@@ -149,7 +150,8 @@ describe("Eigene Wortliste (vocab_words) und Weitertippen: gleiche Ergebnisse, w
     await refreshVocabWords(ctx.db);
     await refreshVocabWords(ctx.db);
     const [a] = await ctx.db.select(`SELECT count(*) AS n FROM ${VOCAB_TABLE}`, [], ["n"]);
-    const [b] = await ctx.db.select("SELECT count(*) AS n FROM messages_vocab WHERE doc >= 2", [], ["n"]);
+    // doc ≥ 2, dazu wortartige Wörter aus nur einer Mail (seltene Wörter, nur für 0 Treffer)
+    const [b] = await ctx.db.select("SELECT count(*) AS n FROM messages_vocab WHERE doc >= 2 OR (doc = 1 AND length(term) BETWEEN 5 AND 30 AND term NOT GLOB '*[0-9]*')", [], ["n"]);
     expect(a.n).toBe(b.n);
   });
 });

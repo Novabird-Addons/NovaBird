@@ -217,7 +217,7 @@ sealed class NetServer
                 using var readLimit = new CancellationTokenSource(TimeSpan.FromSeconds(30));
                 using var closeOnLimit = readLimit.Token.Register(() => { try { tcp.Close(); } catch { /* schon zu */ } });
                 var stream = tcp.GetStream();
-                var (method, path, length) = await ReadHead(stream);
+                var (method, path, length, origin) = await ReadHead(stream);
                 if (length < 0 || length > MaxBody) { await Send(stream, 400, "{\"error\":\"request\"}"); return; }
                 // Rumpf immer ganz lesen, sonst bricht die Verbindung ab, bevor der Client die Antwort sieht
                 var body = new byte[length];
@@ -230,13 +230,17 @@ sealed class NetServer
                 }
                 closeOnLimit.Dispose();
                 if (Blocked(ip)) { await Send(stream, 429, "{\"error\":\"blocked\"}"); return; }
-                // Kopplung ohne CORS-Freigabe: eine Webseite im Browser eines PCs im Netz soll keine Anfrage stellen und lesen können
-                if (method == "OPTIONS") { await Send(stream, 204, "", cors: path != Pairing.Path); return; }
+                // Kopplung: keine CORS-Freigabe für Webseiten (eine Seite im Browser eines PCs im Netz soll keine Anfrage stellen und
+                // lesen können), aber für Thunderbird-Add-ons. Thunderbird liest Antworten einer Netzadresse nur mit Freigabe – auch mit
+                // erteilter Erlaubnis für die Adresse (nur localhost aus dem Manifest ging ohne); ohne sie scheiterte die Kopplung über
+                // das Netz immer. „moz-extension://…“ kann eine Webseite nicht als Origin setzen (vom Browser festgelegt).
+                var pairCors = path == Pairing.Path ? ExtensionOrigin(origin) : "*";
+                if (method == "OPTIONS") { await Send(stream, 204, "", cors: pairCors != null, origin: pairCors); return; }
                 if (path == Pairing.Path && method == "POST")
                 {
                     var (st, js, fail) = Pairing.Handle(body, ip);
                     if (fail) Fail(ip);
-                    await Send(stream, st, js, cors: false);
+                    await Send(stream, st, js, cors: pairCors != null, origin: pairCors);
                     return;
                 }
                 if (path != Path) { await Send(stream, 404, "{\"error\":\"path\"}"); return; }
@@ -256,7 +260,11 @@ sealed class NetServer
         }
     }
 
-    static async Task<(string Method, string Path, int Length)> ReadHead(NetworkStream s)
+    /// <summary>Origin eines Thunderbird-Add-ons („moz-extension://&lt;UUID&gt;“) für die CORS-Freigabe der Kopplung, sonst null.</summary>
+    static string ExtensionOrigin(string origin) =>
+        origin != null && System.Text.RegularExpressions.Regex.IsMatch(origin, "^moz-extension://[0-9a-fA-F-]{36}$") ? origin : null;
+
+    static async Task<(string Method, string Path, int Length, string Origin)> ReadHead(NetworkStream s)
     {
         var buf = new List<byte>(1024);
         var one = new byte[1];
@@ -271,17 +279,22 @@ sealed class NetServer
         var first = lines[0].Split(' ');
         if (first.Length < 2) throw new IOException("ungültige Anfrage");
         int length = 0;
+        string origin = null;
         foreach (var l in lines.Skip(1))
+        {
             if (l.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase)) int.TryParse(l[15..].Trim(), out length);
-        return (first[0], first[1].Split('?')[0], length);
+            else if (l.StartsWith("Origin:", StringComparison.OrdinalIgnoreCase)) origin = l[7..].Trim();
+        }
+        return (first[0], first[1].Split('?')[0], length, origin);
     }
 
-    static async Task Send(NetworkStream s, int status, string json, bool cors = true)
+    static async Task Send(NetworkStream s, int status, string json, bool cors = true, string origin = "*")
     {
         var body = Encoding.UTF8.GetBytes(json);
         var reason = status switch { 200 => "OK", 204 => "No Content", 400 => "Bad Request", 403 => "Forbidden", 404 => "Not Found", 429 => "Too Many Requests", _ => "Error" };
         var head = $"HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {body.Length}\r\nConnection: close\r\n" +
-                   (cors ? "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nAccess-Control-Allow-Headers: Content-Type\r\n" : "") + "\r\n";
+                   (cors ? $"Access-Control-Allow-Origin: {origin}\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nAccess-Control-Allow-Headers: Content-Type\r\n" +
+                           (origin == "*" ? "" : "Vary: Origin\r\n") : "") + "\r\n";
         await s.WriteAsync(Encoding.ASCII.GetBytes(head));
         if (body.Length > 0) await s.WriteAsync(body);
     }

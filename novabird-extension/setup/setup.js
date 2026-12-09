@@ -13,7 +13,7 @@
   const T = {
     de: {
       titleUp: "Willkommen bei NovaBird 2.0", titleNew: "Willkommen bei NovaBird", titleOverview: "Einrichtung",
-      leadWizard: "In ein paar Minuten ist alles eingerichtet. Jeder Schritt lässt sich überspringen und später hier unter „Einrichtung“ nachholen.",
+      leadWizard: "In ein paar Minuten ist alles eingerichtet. Jeder Schritt lässt sich überspringen und später hier unter „Start“ nachholen.",
       leadOverview: "Was auf diesem PC eingerichtet ist – und was noch fehlt.",
       steps: { intro: "Neu", moved: "Umgezogen", search: "Bedeutungssuche", helper: "NovaBird Helper", ai: "KI-Assistent", done: "Fertig" },
       back: "Zurück", next: "Weiter", finish: "Fertig", toOverview: "Zur Übersicht", restart: "Assistent von vorn", setUp: "Einrichten", view: "Ansehen",
@@ -24,13 +24,13 @@
         ai: ["KI-Assistent", "Zusammenfassen, Übersetzen, Termine und Fristen erkennen, Antworten schreiben, „Was gibt's Neues?“ und Vorlesen – mit einer KI auf dem eigenen PC oder im eigenen Netz."],
         helper: ["NovaBird Helper (optional)", "Rechnet Suche und KI auf der Grafikkarte – für alle PCs der Familie oder im Büro. Für Windows."],
         four: ["Vier Add-ons statt acht", "Die Designs stecken jetzt in der Extension, Suchleiste und Suchindex sind ein Add-on: NovaBird-Search."],
-        tabs: ["Einstellungen nach Aufgaben", "Einstellungen → NovaBird ist nach Themen gegliedert: Einrichtung, Aussehen, Suche, KI, Allgemein, Werkzeuge."],
+        tabs: ["Einstellungen nach Aufgaben", "Einstellungen → NovaBird ist nach Themen gegliedert: Start, Aussehen, Suche, KI, Helper & Teilen, Werkzeuge, Allgemein."],
         look: ["Aufgeräumter Thunderbird", "Nachrichtenliste, Kalender-Leiste, Anhang-Vorschau, Designs und übersichtliche Einstellungen."],
       },
       movedH: "Was ist umgezogen?", movedLead: "Alle Einstellungen wurden übernommen, nur ihr Ort hat sich geändert. Markiert ist, was dich betrifft.",
       mine: "betrifft dich", show: "Zeigen",
       mv: {
-        tabs: ["Ein Reiter je Add-on", "Nach Themen: Einrichtung · Aussehen · Suche · KI · Allgemein · Werkzeuge"],
+        tabs: ["Ein Reiter je Add-on", "Nach Themen: Start · Aussehen · Suche · KI · Helper & Teilen · Werkzeuge · Allgemein"],
         ai: ["KI-Zusammenfassung im Reiter der Extension", "Eigener Reiter „KI-Assistent“"],
         theme: ["Theme-Add-ons Sand, Cobalt, Springlight", "Aussehen → Farben und Schrift → Design"],
         search: ["NovaBird-Search und NovaBird-DB", "Ein Reiter „Suche“ mit den Unterreitern Suche und Index"],
@@ -40,14 +40,14 @@
       searchYes: "Einrichten und messen", searchNo: "Nein, nur Wortsuche", searchNoSet: "Nur die Wortsuche ist eingeschaltet.", searchUndo: "Doch einrichten",
       searchMissing: "NovaBird-Search ist nicht installiert – dieser Schritt entfällt.",
       dl: "Lade das Sprachmodell für die Suche … $1 von $2",
-      waitIndex: "Der Suchindex wird gerade aufgebaut. Gemessen wird, sobald er fertig ist – du kannst schon weitermachen; das Ergebnis steht danach hier unter „Einrichtung“.",
+      waitIndex: "Der Suchindex wird gerade aufgebaut. Gemessen wird, sobald er fertig ist – du kannst schon weitermachen; das Ergebnis steht danach hier unter „Start“.",
       measuring: "Messe die Geschwindigkeit an $1 deiner neuesten Mails …", measureErr: "Messen ging nicht: $1", again: "Erneut messen", measure: "Geschwindigkeit messen",
       statRate: "Mails pro Sekunde", statMails: "Mails insgesamt", statTime: "Rechenzeit (geschätzt)", statDone: "schon fertig",
       engine: { addon: "Gerechnet im Add-on (Prozessor, $1 Kerne).", helper: "Gerechnet im NovaBird Helper.", server: "Gerechnet auf dem eigenen Server." },
       timeNote: "Reine Rechenzeit: NovaBird rechnet nur, wenn der PC gerade nicht benutzt wird, Thunderbird bleibt nutzbar. Neue Mails kommen sofort dazu.",
       allDone: "Alle Mails haben ihren Fingerabdruck schon.",
       recOk: "Passt: Dieser PC schafft das allein.", recRemote: "Läuft schon auf der Grafikkarte bzw. dem eigenen Server.",
-      recGpu: "Ab $1 lohnt sich die Grafikkarte: Mit dem NovaBird Helper ist das meist in einem Bruchteil der Zeit fertig – nächster Schritt.",
+      recGpu: "Ab $1 lohnt sich die Grafikkarte: Mit dem NovaBird Helper ist das meist in einem Bruchteil der Zeit fertig.",
       recGpuOther: "Ab $1 lohnt sich ein eigener Server mit Grafikchip (z. B. Ollama auf einem Mac): Suche → Bedeutungssuche → Wo rechnen?",
       recGpuMac: "Ab $1 lohnt sich der Grafikchip: Auf dem Mac rechnet Ollama die Suche – Suche → Bedeutungssuche → „Ollama auf diesem Mac“.",
       qMulti: "Nutzt ihr NovaBird auf mehreren PCs oder auf einem Notebook?", qOn: "Ist einer davon meistens eingeschaltet?", yes: "Ja", no: "Nein",
@@ -80,17 +80,19 @@
       aiNone: "Keine KI gefunden. Möglich sind der NovaBird Helper (Sprachmodell in seiner Web-Oberfläche wählen) oder ein eigenes Ollama bzw. ein OpenAI-kompatibler Server.",
       openAiTab: "Reiter „KI-Assistent“ öffnen", featH: "Funktionen",
       feat: { summary: "Zusammenfassung", translate: "Übersetzen", events: "Termine und Aufgaben", deadlines: "Fristen", overview: "Was gibt's Neues?", speech: "Vorlesen (nur mit Helper)", compose: "Schreiben", phish: "Phishing-Prüfung (für NovaBird Phishing-Schutz, jede neue Mail)" },
-      doneH: "Fertig", doneLead: "So ist NovaBird jetzt eingerichtet. Offenes lässt sich jederzeit hier unter „Einrichtung“ nachholen.",
+      doneH: "Fertig", doneLead: "So ist NovaBird jetzt eingerichtet. Offenes lässt sich jederzeit hier unter „Start“ nachholen.",
       ovIntroUp: "Was neu ist und wo die Einstellungen jetzt stehen.", ovIntroNew: "Was NovaBird kann.",
       sOff: "Aus – nur Wortsuche.", sMissing: "NovaBird-Search ist nicht installiert.", sOpen: "Noch nicht eingerichtet.", sDl: "Sprachmodell wird geladen ($1 %).",
       sWait: "Wartet auf den Suchindex.", sRun: "$1 von $2 Mails ($3 %)", sEta: " · noch etwa $1", sDone: "Fertig: $1 Mails.", sErr: "Fehler: $1",
       hOk: "Verbunden: $1", hOpen: "Nicht verbunden.", hRec: "Nicht verbunden – für dich empfohlen.", hOther: "Nur für Windows – hier nicht nötig.",
       aOpen: "Noch nicht eingerichtet.",
+      lookTitle: "Aussehen", lookLead: "So sieht die Nachrichtenliste aus. Jede Wahl wirkt sofort im Hauptfenster – einfach ausprobieren.", lookStyleH: "Stil", styles: {"default": ["Betterbird-Standard", "Unverändert: Absender, Betreff und Datum in zwei bis drei Zeilen."], "soft": ["Sanft", "Runde Karten mit Avatar und Vorschauzeile."], "clear": ["Klar", "Eine flache Zeile pro Mail, dicht und übersichtlich."], "thread": ["Faden", "Zeitleiste: Datum links, Karten mit Vorschau."]}, lookDenH: "Dichte", dens: {"airy": ["Luftig", "Avatar, Vorschau, großzügige Abstände."], "normal": ["Normal", "Zwei Zeilen, etwa 40 % mehr Mails sichtbar."], "compact": ["Kompakt", "Eine Zeile pro Mail wie eine Tabelle."]}, lookDenNote: "Die Dichte gilt für Sanft, Klar und Faden, nicht für den Betterbird-Standard.", lookThemeH: "Design", themes: {"": ["Thunderbird", "Farben des Themes aus dem Add-ons-Manager."], "sand": ["Sand", "Ruhig, warme Grautöne, Blau nur als Akzent."], "cobalt": ["Cobalt", "Kompakt, kräftiges Blau, starke Kontraste."], "springlight": ["Springlight", "Neutral hell mit frischem Blau, graphit im Dunkel."]}, lookMore: "Weitere Einstellungen zum Aussehen", lookNow: "Stil: $1 · Design: $2", aiPathH: "Wo soll die KI rechnen?", paths: {"helper": ["NovaBird Helper", "Auf einem PC mit Grafikkarte, für alle PCs im Haus oder Büro (Windows)."], "ollama": ["Ollama auf diesem PC", "Kostenloses Programm, rechnet hier auf diesem Rechner."], "own": ["Eigener Server", "Ollama auf einem anderen PC oder ein OpenAI-kompatibler Dienst."], "none": ["Ohne KI", "Alles andere in NovaBird funktioniert auch ohne."]}, aiHelperNotConn: "Noch kein NovaBird Helper verbunden. Erst verbinden (Adresse und Kopplungscode stehen in seiner Web-Oberfläche unter „Verbindung“) – danach geht es hier weiter.", aiHelperConnect: "Helper verbinden", aiOllamaModels: "Ollama läuft auf diesem PC. Welches Sprachmodell?", aiOllamaNoModel: "Ollama läuft, hat aber noch kein Sprachmodell. Empfohlen: in der Eingabeaufforderung „ollama pull gemma3:12b“ eingeben, danach „Erneut suchen“.", aiOllamaMissing: "Ollama wurde auf diesem PC nicht gefunden. Nach der Installation „Erneut suchen“ klicken.", aiOllamaGet: "Ollama herunterladen", aiRescan: "Erneut suchen", aiUse: "Übernehmen", aiTesting: "Prüfe die Verbindung …", aiTestOk: "Eingerichtet: $1 antwortet.", aiTestFail: "Das ging nicht: $1", aiOwnType: "Art", aiOwnUrl: "Adresse", aiOwnKey: "API-Schlüssel (optional)", aiOwnModel: "Sprachmodell", aiOwnLoad: "Modelle laden", aiOwnHint: "Beispiele: http://192.168.1.20:11434 (Ollama auf einem anderen PC) oder https://server/v1 (OpenAI-kompatibel). Mailtexte gehen nur an diese Adresse.", aiNoneSet: "Die KI bleibt aus. Sie lässt sich jederzeit hier unter „Start“ oder unter „KI“ einrichten.", aiOther: "Anderen Weg wählen", aiErr: {"permission": "Thunderbird hat den Zugriff auf diese Adresse nicht erlaubt.", "url": "Die Adresse ist ungültig.", "nomodel": "Der Helper hat noch kein Sprachmodell.", "model": "Dieses Sprachmodell gibt es dort nicht.", "nomodels": "Dort gibt es kein Sprachmodell."},
+      searchWhereH: "Wo soll die Bedeutungssuche rechnen?", recommended: "empfohlen", where: {"helper": ["NovaBird Helper", "Auf einem PC mit Grafikkarte – meist ein Vielfaches schneller, rechnet für alle PCs im Haus oder Büro. Der Helper läuft unter Windows."], "here": ["Auf diesem PC", "Ohne Zusatzprogramm: rechnet im Add-on auf dem Prozessor, wenn der PC gerade nicht benutzt wird."], "none": ["Nur Wortsuche", "Keine Bedeutungssuche – die Wortsuche findet weiter alles mit den genauen Wörtern."]}, searchHelperOn: "Die Bedeutungssuche rechnet im NovaBird Helper ($1).", searchHelperUse: "Über diesen Helper rechnen", searchHelperConn: "Verbunden mit dem Helper $1.", searchHelperChecking: "Prüfe den Helper mit Probetexten …", searchHelperFail: "Der Helper rechnet die Suche gerade nicht: $1", searchToHere: "Stattdessen auf diesem PC rechnen", searchToHelper: "Über den Helper rechnen", searchErr: {"permission": "Thunderbird hat den Zugriff auf den Helper nicht erlaubt.", "url": "Die Adresse des Helpers ist ungültig.", "probe": "Probetexte nicht bestanden."}, pairHaveH: "Läuft der NovaBird Helper schon auf einem PC im Netz?", pairHaveYes: "Ja, er läuft", pairHaveNo: "Noch nicht – Anleitung", pairInstallH: "Helper installieren", pairInstall: ["„Helper herunterladen“ und die Datei auf dem PC starten, der meistens läuft – am besten einer mit Grafikkarte. Adminrechte sind nicht nötig.", "Beim ersten Start öffnet sich seine Einrichtung im Browser: Gruppe anlegen; ein passendes Sprachmodell schlägt er selbst vor.", "Zum Schluss dort „Kopplungsmodus starten“ klicken – dann hier weiter."], pairInstallOther: "Den Helper gibt es nur für Windows: Installiere ihn auf einem Windows-PC im Netz – dieser PC verbindet sich dann damit.", pairReady: "Helper läuft – weiter zum Koppeln", pairFindH: "Mit dem Helper koppeln", pairFindText: "Am Helper-PC in der Web-Oberfläche unter „PCs“ auf „Kopplungsmodus starten“ klicken (läuft 5 Minuten). Dann hier suchen.", pairFind: "Helper im Netz suchen", pairFinding: "Suche im Netz …", pairNone: "Kein Helper im Kopplungsmodus gefunden. Läuft der Kopplungsmodus am Helper? Dann noch einmal suchen.", pairWith: "Koppeln", pairSasText: "Vergleiche diese Zahl mit der am Helper. Nur wenn sie gleich ist: dort „Zulassen“ und hier „Zahl stimmt“ klicken.", pairConfirm: "Zahl stimmt", pairCancel: "Abbrechen", pairStarting: "Verbinde mit dem Helper …", pairWait: "Warte auf „Zulassen“ am Helper …", pairConfirmNow: "Am Helper zugelassen – bitte bestätigen, dass die Zahl gleich ist.", pairErr: {"off": "Der Helper ist nicht (mehr) im Kopplungsmodus.", "old": "Dieser Helper ist zu alt – bitte auf Version 0.5.7 oder neuer aktualisieren.", "denied": "Am Helper abgelehnt.", "expired": "Abgelaufen – bitte noch einmal koppeln.", "net": "Der Helper antwortet nicht. Läuft er (ab Version 0.5.7)?"}, pairAgain: "Noch einmal suchen", pairManual: "Adresse und Code von Hand eintragen", pairNotInstalled: "Helper noch nicht installiert?", pairDone: "Gekoppelt mit $1.", offerTitle: "Gleich mitnutzen für:", offerSearch: "Bedeutungssuche", offerAi: "KI-Assistent ($1)", offerApply: "Übernehmen", helperUsing: "Genutzt für: $1", helperUnused: "Noch für nichts genutzt – unten auswählen.", useSearchShort: "Bedeutungssuche", useAiShort: "KI-Assistent ($1)", helperMore: "Team-Kalender, Adressbücher und mehr",
       lt1: "unter einer Minute", about: "etwa $1",
     },
     en: {
       titleUp: "Welcome to NovaBird 2.0", titleNew: "Welcome to NovaBird", titleOverview: "Setup",
-      leadWizard: "A few minutes and everything is set up. Every step can be skipped and done later here under “Setup”.",
+      leadWizard: "A few minutes and everything is set up. Every step can be skipped and done later here under “Start”.",
       leadOverview: "What is set up on this PC – and what is still missing.",
       steps: { intro: "New", moved: "Moved", search: "Meaning search", helper: "NovaBird Helper", ai: "AI assistant", done: "Done" },
       back: "Back", next: "Next", finish: "Done", toOverview: "Overview", restart: "Start the assistant again", setUp: "Set up", view: "View",
@@ -101,13 +103,13 @@
         ai: ["AI assistant", "Summarise, translate, spot appointments and deadlines, draft replies, “What's new?” and read aloud – with an AI on your own PC or network."],
         helper: ["NovaBird Helper (optional)", "Computes search and AI on the graphics card – for all PCs of the family or the office. For Windows."],
         four: ["Four add-ons instead of eight", "The designs are now part of the Extension; search bar and search index are one add-on: NovaBird-Search."],
-        tabs: ["Settings sorted by task", "Settings → NovaBird is grouped by topic: Setup, Appearance, Search, AI, General, Tools."],
+        tabs: ["Settings sorted by task", "Settings → NovaBird is grouped by topic: Start, Appearance, Search, AI, Helper & sharing, Tools, General."],
         look: ["A tidier Thunderbird", "Message list, calendar pane, attachment preview, designs and clearer settings."],
       },
       movedH: "What has moved?", movedLead: "All settings were taken over; only their place has changed. What concerns you is marked.",
       mine: "concerns you", show: "Show",
       mv: {
-        tabs: ["One tab per add-on", "By topic: Setup · Appearance · Search · AI · General · Tools"],
+        tabs: ["One tab per add-on", "By topic: Start · Appearance · Search · AI · Helper & sharing · Tools · General"],
         ai: ["AI summary in the Extension's tab", "Its own tab “AI assistant”"],
         theme: ["Theme add-ons Sand, Cobalt, Springlight", "Appearance → Colors and fonts → Design"],
         search: ["NovaBird-Search and NovaBird-DB", "One tab “Search” with the sub-tabs Search and Index"],
@@ -117,14 +119,14 @@
       searchYes: "Set up and measure", searchNo: "No, word search only", searchNoSet: "Only word search is switched on.", searchUndo: "Set it up after all",
       searchMissing: "NovaBird-Search is not installed – this step does not apply.",
       dl: "Downloading the language model for search … $1 of $2",
-      waitIndex: "The search index is still being built. Measuring starts once it is ready – you can carry on; the result will then be shown here under “Setup”.",
+      waitIndex: "The search index is still being built. Measuring starts once it is ready – you can carry on; the result will then be shown here under “Start”.",
       measuring: "Measuring the speed with $1 of your newest messages …", measureErr: "Measuring failed: $1", again: "Measure again", measure: "Measure the speed",
       statRate: "messages per second", statMails: "messages in total", statTime: "computing time (estimate)", statDone: "already done",
       engine: { addon: "Computed in the add-on (processor, $1 cores).", helper: "Computed in the NovaBird Helper.", server: "Computed on your own server." },
       timeNote: "Pure computing time: NovaBird only computes while the PC is not in use, Thunderbird stays usable. New messages are added right away.",
       allDone: "All messages already have their fingerprint.",
       recOk: "Fine: this PC manages on its own.", recRemote: "Already runs on the graphics card or your own server.",
-      recGpu: "From $1 on a graphics card pays off: with the NovaBird Helper it is usually done in a fraction of the time – next step.",
+      recGpu: "From $1 on a graphics card pays off: with the NovaBird Helper it is usually done in a fraction of the time.",
       recGpuOther: "From $1 on your own server with a graphics chip pays off (e.g. Ollama on a Mac): Search → Meaning search → Where to compute?",
       recGpuMac: "From $1 on the graphics chip pays off: on a Mac, Ollama computes the search – Search → Meaning search → “Ollama on this Mac”.",
       qMulti: "Do you use NovaBird on several PCs or on a laptop?", qOn: "Is one of them switched on most of the time?", yes: "Yes", no: "No",
@@ -157,17 +159,19 @@
       aiNone: "No AI found. Options are the NovaBird Helper (choose a language model in its web interface) or your own Ollama or an OpenAI-compatible server.",
       openAiTab: "Open the “AI assistant” tab", featH: "Functions",
       feat: { summary: "Summary", translate: "Translate", events: "Appointments and tasks", deadlines: "Deadlines", overview: "What's new?", speech: "Read aloud (Helper only)", compose: "Write", phish: "Phishing check (for NovaBird Phishing Protection, every new message)" },
-      doneH: "Done", doneLead: "This is how NovaBird is set up now. Anything open can be done any time here under “Setup”.",
+      doneH: "Done", doneLead: "This is how NovaBird is set up now. Anything open can be done any time here under “Start”.",
       ovIntroUp: "What is new and where the settings are now.", ovIntroNew: "What NovaBird does.",
       sOff: "Off – word search only.", sMissing: "NovaBird-Search is not installed.", sOpen: "Not set up yet.", sDl: "Downloading the language model ($1 %).",
       sWait: "Waiting for the search index.", sRun: "$1 of $2 messages ($3 %)", sEta: " · about $1 left", sDone: "Done: $1 messages.", sErr: "Error: $1",
       hOk: "Connected: $1", hOpen: "Not connected.", hRec: "Not connected – recommended for you.", hOther: "Windows only – not needed here.",
       aOpen: "Not set up yet.",
+      lookTitle: "Appearance", lookLead: "This is how the message list looks. Every choice takes effect in the main window right away – just try it.", lookStyleH: "Style", styles: {"default": ["Betterbird default", "Unchanged: sender, subject and date in two to three lines."], "soft": ["Soft", "Round cards with avatar and preview line."], "clear": ["Clear", "One flat row per message, dense and clear."], "thread": ["Thread", "Timeline: date on the left, cards with preview."]}, lookDenH: "Density", dens: {"airy": ["Airy", "Avatar, preview, generous spacing."], "normal": ["Normal", "Two lines, about 40 % more messages visible."], "compact": ["Compact", "One row per message like a table."]}, lookDenNote: "Density applies to Soft, Clear and Thread, not to the Betterbird default.", lookThemeH: "Design", themes: {"": ["Thunderbird", "Colours of the theme from the Add-ons Manager."], "sand": ["Sand", "Calm, warm greys, blue only as the accent."], "cobalt": ["Cobalt", "Compact, strong blue, high contrast."], "springlight": ["Springlight", "Neutral light with a fresh blue, graphite in dark mode."]}, lookMore: "More appearance settings", lookNow: "Style: $1 · Design: $2", aiPathH: "Where should the AI compute?", paths: {"helper": ["NovaBird Helper", "On a PC with a graphics card, for all PCs at home or in the office (Windows)."], "ollama": ["Ollama on this PC", "Free program, computes here on this computer."], "own": ["Own server", "Ollama on another PC or an OpenAI-compatible service."], "none": ["Without AI", "Everything else in NovaBird works without it."]}, aiHelperNotConn: "No NovaBird Helper connected yet. Connect it first (address and pairing code are in its web interface under “Connection”) – then continue here.", aiHelperConnect: "Connect helper", aiOllamaModels: "Ollama is running on this PC. Which language model?", aiOllamaNoModel: "Ollama is running but has no language model yet. Recommended: type “ollama pull gemma3:12b” in a command prompt, then “Search again”.", aiOllamaMissing: "Ollama was not found on this PC. After installing it, click “Search again”.", aiOllamaGet: "Download Ollama", aiRescan: "Search again", aiUse: "Use it", aiTesting: "Checking the connection …", aiTestOk: "Set up: $1 answers.", aiTestFail: "That did not work: $1", aiOwnType: "Kind", aiOwnUrl: "Address", aiOwnKey: "API key (optional)", aiOwnModel: "Language model", aiOwnLoad: "Load models", aiOwnHint: "Examples: http://192.168.1.20:11434 (Ollama on another PC) or https://server/v1 (OpenAI-compatible). Message texts go only to this address.", aiNoneSet: "The AI stays off. It can be set up any time here under “Start” or under “AI”.", aiOther: "Choose another way", aiErr: {"permission": "Thunderbird did not allow access to this address.", "url": "The address is not valid.", "nomodel": "The helper has no language model yet.", "model": "This language model does not exist there.", "nomodels": "There is no language model there."},
+      searchWhereH: "Where should meaning search compute?", recommended: "recommended", where: {"helper": ["NovaBird Helper", "On a PC with a graphics card – usually many times faster, computes for all PCs at home or in the office. The helper runs on Windows."], "here": ["On this PC", "No extra program: computes in the add-on on the processor while the PC is not in use."], "none": ["Word search only", "No meaning search – word search still finds everything with the exact words."]}, searchHelperOn: "Meaning search computes in the NovaBird Helper ($1).", searchHelperUse: "Compute with this helper", searchHelperConn: "Connected to the helper $1.", searchHelperChecking: "Checking the helper with test texts …", searchHelperFail: "The helper does not compute the search right now: $1", searchToHere: "Compute on this PC instead", searchToHelper: "Compute with the helper", searchErr: {"permission": "Thunderbird did not allow access to the helper.", "url": "The helper's address is invalid.", "probe": "Test texts failed."}, pairHaveH: "Is the NovaBird Helper already running on a PC in your network?", pairHaveYes: "Yes, it is running", pairHaveNo: "Not yet – show me how", pairInstallH: "Install the helper", pairInstall: ["Click “Download helper” and start the file on the PC that is usually on – ideally one with a graphics card. No admin rights needed.", "On first start its setup opens in the browser: create a group; it suggests a suitable language model itself.", "Finally click “Start pairing mode” there – then continue here."], pairInstallOther: "The helper is Windows only: install it on a Windows PC in your network – this PC then connects to it.", pairReady: "Helper is running – continue to pairing", pairFindH: "Pair with the helper", pairFindText: "On the helper PC, click “Start pairing mode” under “PCs” in the web interface (runs for 5 minutes). Then search here.", pairFind: "Search the network for a helper", pairFinding: "Searching the network …", pairNone: "No helper in pairing mode found. Is pairing mode running on the helper? Then search again.", pairWith: "Pair", pairSasText: "Compare this number with the one on the helper. Only if they match: click “Allow” there and “Number matches” here.", pairConfirm: "Number matches", pairCancel: "Cancel", pairStarting: "Connecting to the helper …", pairWait: "Waiting for “Allow” on the helper …", pairConfirmNow: "Allowed on the helper – please confirm that the number is the same.", pairErr: {"off": "The helper is not (or no longer) in pairing mode.", "old": "This helper is too old – please update it to version 0.5.7 or later.", "denied": "Declined on the helper.", "expired": "Expired – please pair again.", "net": "The helper does not answer. Is it running (version 0.5.7 or later)?"}, pairAgain: "Search again", pairManual: "Enter address and code by hand", pairNotInstalled: "Helper not installed yet?", pairDone: "Paired with $1.", offerTitle: "Use it right away for:", offerSearch: "Meaning search", offerAi: "AI assistant ($1)", offerApply: "Use it", helperUsing: "Used for: $1", helperUnused: "Not used for anything yet – choose below.", useSearchShort: "meaning search", useAiShort: "AI assistant ($1)", helperMore: "Team calendars, address books and more",
       lt1: "less than a minute", about: "about $1",
     },
     fr: {
       titleUp: "Bienvenue dans NovaBird 2.0", titleNew: "Bienvenue dans NovaBird", titleOverview: "Configuration",
-      leadWizard: "En quelques minutes, tout est configuré. Chaque étape peut être ignorée et reprise plus tard ici, sous « Configuration ».",
+      leadWizard: "En quelques minutes, tout est configuré. Chaque étape peut être ignorée et reprise plus tard ici, sous « Accueil ».",
       leadOverview: "Ce qui est configuré sur ce PC – et ce qui manque encore.",
       steps: { intro: "Nouveautés", moved: "Déplacé", search: "Recherche par le sens", helper: "NovaBird Helper", ai: "Assistant IA", done: "Terminé" },
       back: "Retour", next: "Suivant", finish: "Terminé", toOverview: "Vue d’ensemble", restart: "Relancer l’assistant", setUp: "Configurer", view: "Voir",
@@ -178,13 +182,13 @@
         ai: ["Assistant IA", "Résumer, traduire, repérer rendez-vous et échéances, rédiger des réponses, « Quoi de neuf ? » et lecture à voix haute – avec une IA sur votre PC ou votre réseau."],
         helper: ["NovaBird Helper (facultatif)", "Calcule la recherche et l’IA sur la carte graphique – pour tous les PC de la famille ou du bureau. Pour Windows."],
         four: ["Quatre modules au lieu de huit", "Les thèmes font maintenant partie de l’Extension ; barre de recherche et index ne forment qu’un module : NovaBird-Search."],
-        tabs: ["Paramètres par tâche", "Paramètres → NovaBird est classé par thème : Configuration, Apparence, Recherche, IA, Général, Outils."],
+        tabs: ["Paramètres par tâche", "Paramètres → NovaBird est classé par thème : Accueil, Apparence, Recherche, IA, Helper et partage, Outils, Général."],
         look: ["Un Thunderbird plus clair", "Liste des messages, volet agenda, aperçu des pièces jointes, thèmes et paramètres plus lisibles."],
       },
       movedH: "Qu’est-ce qui a changé de place ?", movedLead: "Tous les paramètres ont été repris, seul leur emplacement a changé. Ce qui vous concerne est signalé.",
       mine: "vous concerne", show: "Afficher",
       mv: {
-        tabs: ["Un onglet par module", "Par thème : Configuration · Apparence · Recherche · IA · Général · Outils"],
+        tabs: ["Un onglet par module", "Par thème : Accueil · Apparence · Recherche · IA · Helper et partage · Outils · Général"],
         ai: ["Résumé IA dans l’onglet de l’Extension", "Onglet propre « Assistant IA »"],
         theme: ["Modules de thème Sand, Cobalt, Springlight", "Apparence → Couleurs et police → Thème"],
         search: ["NovaBird-Search et NovaBird-DB", "Un onglet « Recherche » avec les sous-onglets Recherche et Index"],
@@ -194,14 +198,14 @@
       searchYes: "Configurer et mesurer", searchNo: "Non, recherche par mots seulement", searchNoSet: "Seule la recherche par mots est activée.", searchUndo: "Configurer quand même",
       searchMissing: "NovaBird-Search n’est pas installé – cette étape est sans objet.",
       dl: "Téléchargement du modèle de langue … $1 sur $2",
-      waitIndex: "L’index de recherche est en cours de construction. La mesure démarre dès qu’il est prêt – vous pouvez continuer ; le résultat apparaîtra ensuite ici, sous « Configuration ».",
+      waitIndex: "L’index de recherche est en cours de construction. La mesure démarre dès qu’il est prêt – vous pouvez continuer ; le résultat apparaîtra ensuite ici, sous « Accueil ».",
       measuring: "Mesure de la vitesse sur $1 de vos messages les plus récents …", measureErr: "Mesure impossible : $1", again: "Mesurer à nouveau", measure: "Mesurer la vitesse",
       statRate: "messages par seconde", statMails: "messages au total", statTime: "temps de calcul (estimé)", statDone: "déjà fait",
       engine: { addon: "Calculé dans le module (processeur, $1 cœurs).", helper: "Calculé dans le NovaBird Helper.", server: "Calculé sur votre propre serveur." },
       timeNote: "Temps de calcul pur : NovaBird ne calcule que lorsque le PC n’est pas utilisé, Thunderbird reste utilisable. Les nouveaux messages sont ajoutés tout de suite.",
       allDone: "Tous les messages ont déjà leur empreinte.",
       recOk: "Parfait : ce PC s’en sort seul.", recRemote: "Tourne déjà sur la carte graphique ou votre propre serveur.",
-      recGpu: "À partir de $1, la carte graphique vaut le coup : avec le NovaBird Helper, c’est en général fait en une fraction du temps – étape suivante.",
+      recGpu: "À partir de $1, la carte graphique vaut le coup : avec le NovaBird Helper, c’est en général fait en une fraction du temps.",
       recGpuOther: "À partir de $1, un serveur avec puce graphique vaut le coup (p. ex. Ollama sur un Mac) : Recherche → Recherche par le sens → Où calculer ?",
       recGpuMac: "À partir de $1, la puce graphique vaut le coup : sur Mac, Ollama calcule la recherche – Recherche → Recherche par le sens → « Ollama sur ce Mac ».",
       qMulti: "Utilisez-vous NovaBird sur plusieurs PC ou sur un portable ?", qOn: "L’un d’eux est-il allumé la plupart du temps ?", yes: "Oui", no: "Non",
@@ -234,17 +238,19 @@
       aiNone: "Aucune IA trouvée. Possible : le NovaBird Helper (choisir un modèle dans son interface web) ou votre propre Ollama ou un serveur compatible OpenAI.",
       openAiTab: "Ouvrir l’onglet « Assistant IA »", featH: "Fonctions",
       feat: { summary: "Résumé", translate: "Traduire", events: "Rendez-vous et tâches", deadlines: "Échéances", overview: "Quoi de neuf ?", speech: "Lecture à voix haute (Helper uniquement)", compose: "Rédiger", phish: "Contrôle anti-hameçonnage (pour NovaBird Protection anti-hameçonnage, chaque nouveau message)" },
-      doneH: "Terminé", doneLead: "Voici comment NovaBird est configuré. Ce qui reste peut être fait à tout moment ici, sous « Configuration ».",
+      doneH: "Terminé", doneLead: "Voici comment NovaBird est configuré. Ce qui reste peut être fait à tout moment ici, sous « Accueil ».",
       ovIntroUp: "Ce qui est nouveau et où se trouvent les paramètres.", ovIntroNew: "Ce que fait NovaBird.",
       sOff: "Désactivée – recherche par mots seulement.", sMissing: "NovaBird-Search n’est pas installé.", sOpen: "Pas encore configurée.", sDl: "Téléchargement du modèle ($1 %).",
       sWait: "En attente de l’index de recherche.", sRun: "$1 sur $2 messages ($3 %)", sEta: " · encore environ $1", sDone: "Terminé : $1 messages.", sErr: "Erreur : $1",
       hOk: "Connecté : $1", hOpen: "Non connecté.", hRec: "Non connecté – recommandé pour vous.", hOther: "Windows uniquement – inutile ici.",
       aOpen: "Pas encore configuré.",
+      lookTitle: "Apparence", lookLead: "Voici l’aspect de la liste des messages. Chaque choix s’applique tout de suite dans la fenêtre principale – il suffit d’essayer.", lookStyleH: "Style", styles: {"default": ["Standard de Betterbird", "Inchangé : expéditeur, objet et date sur deux à trois lignes."], "soft": ["Doux", "Cartes arrondies avec avatar et ligne d’aperçu."], "clear": ["Net", "Une ligne plate par message, dense et claire."], "thread": ["Fil", "Chronologie : date à gauche, cartes avec aperçu."]}, lookDenH: "Densité", dens: {"airy": ["Aérée", "Avatar, aperçu, espacements généreux."], "normal": ["Normale", "Deux lignes, environ 40 % de messages en plus."], "compact": ["Compacte", "Une ligne par message comme un tableau."]}, lookDenNote: "La densité vaut pour Doux, Net et Fil, pas pour le standard de Betterbird.", lookThemeH: "Thème", themes: {"": ["Thunderbird", "Couleurs du thème du gestionnaire de modules."], "sand": ["Sand", "Calme, gris chauds, le bleu seulement en accent."], "cobalt": ["Cobalt", "Compact, bleu intense, contrastes marqués."], "springlight": ["Springlight", "Clair et neutre au bleu frais, graphite en mode sombre."]}, lookMore: "Autres réglages d’apparence", lookNow: "Style : $1 · Thème : $2", aiPathH: "Où l’IA doit-elle calculer ?", paths: {"helper": ["NovaBird Helper", "Sur un PC avec carte graphique, pour tous les PC de la maison ou du bureau (Windows)."], "ollama": ["Ollama sur ce PC", "Programme gratuit, calcule ici sur cet ordinateur."], "own": ["Serveur à vous", "Ollama sur un autre PC ou un service compatible OpenAI."], "none": ["Sans IA", "Tout le reste de NovaBird fonctionne aussi sans."]}, aiHelperNotConn: "Aucun NovaBird Helper connecté. Connectez-le d’abord (adresse et code d’appairage dans son interface web, « Connexion ») – puis continuez ici.", aiHelperConnect: "Connecter le Helper", aiOllamaModels: "Ollama tourne sur ce PC. Quel modèle de langage ?", aiOllamaNoModel: "Ollama tourne mais n’a pas encore de modèle. Conseillé : taper « ollama pull gemma3:12b » dans l’invite de commandes, puis « Chercher à nouveau ».", aiOllamaMissing: "Ollama est introuvable sur ce PC. Après l’installation, cliquer sur « Chercher à nouveau ».", aiOllamaGet: "Télécharger Ollama", aiRescan: "Chercher à nouveau", aiUse: "Utiliser", aiTesting: "Vérification de la connexion …", aiTestOk: "Configuré : $1 répond.", aiTestFail: "Cela n’a pas marché : $1", aiOwnType: "Type", aiOwnUrl: "Adresse", aiOwnKey: "Clé API (facultatif)", aiOwnModel: "Modèle de langage", aiOwnLoad: "Charger les modèles", aiOwnHint: "Exemples : http://192.168.1.20:11434 (Ollama sur un autre PC) ou https://serveur/v1 (compatible OpenAI). Les textes des messages ne vont qu’à cette adresse.", aiNoneSet: "L’IA reste désactivée. Elle peut être configurée à tout moment ici sous « Accueil » ou sous « IA ».", aiOther: "Choisir une autre voie", aiErr: {"permission": "Thunderbird n’a pas autorisé l’accès à cette adresse.", "url": "L’adresse n’est pas valide.", "nomodel": "Le Helper n’a pas encore de modèle de langage.", "model": "Ce modèle n’existe pas à cet endroit.", "nomodels": "Il n’y a aucun modèle de langage à cet endroit."},
+      searchWhereH: "Où la recherche par le sens doit-elle calculer ?", recommended: "recommandé", where: {"helper": ["NovaBird Helper", "Sur un PC avec carte graphique – en général bien plus rapide, calcule pour tous les PC de la maison ou du bureau. Le Helper fonctionne sous Windows."], "here": ["Sur ce PC", "Sans programme supplémentaire : calcule dans le module sur le processeur quand le PC n’est pas utilisé."], "none": ["Recherche par mots seulement", "Pas de recherche par le sens – la recherche par mots trouve toujours tout avec les mots exacts."]}, searchHelperOn: "La recherche par le sens calcule dans le NovaBird Helper ($1).", searchHelperUse: "Calculer avec ce Helper", searchHelperConn: "Connecté au Helper $1.", searchHelperChecking: "Vérification du Helper avec des textes de test …", searchHelperFail: "Le Helper ne calcule pas la recherche pour le moment : $1", searchToHere: "Calculer plutôt sur ce PC", searchToHelper: "Calculer avec le Helper", searchErr: {"permission": "Thunderbird n’a pas autorisé l’accès au Helper.", "url": "L’adresse du Helper n’est pas valide.", "probe": "Textes de test non réussis."}, pairHaveH: "Le NovaBird Helper tourne-t-il déjà sur un PC du réseau ?", pairHaveYes: "Oui, il tourne", pairHaveNo: "Pas encore – guide", pairInstallH: "Installer le Helper", pairInstall: ["Cliquez sur « Télécharger le Helper » et lancez le fichier sur le PC qui est le plus souvent allumé – idéalement avec une carte graphique. Pas besoin de droits administrateur.", "Au premier démarrage, sa configuration s’ouvre dans le navigateur : créez un groupe ; il propose lui-même un modèle de langage adapté.", "Pour finir, cliquez là-bas sur « Démarrer le mode appairage » – puis continuez ici."], pairInstallOther: "Le Helper n’existe que pour Windows : installez-le sur un PC Windows du réseau – ce PC s’y connecte ensuite.", pairReady: "Le Helper tourne – passer à l’appairage", pairFindH: "Appairer avec le Helper", pairFindText: "Sur le PC du Helper, dans l’interface web sous « PC », cliquez sur « Démarrer le mode appairage » (dure 5 minutes). Puis cherchez ici.", pairFind: "Chercher un Helper sur le réseau", pairFinding: "Recherche sur le réseau …", pairNone: "Aucun Helper en mode appairage trouvé. Le mode appairage est-il lancé sur le Helper ? Alors cherchez à nouveau.", pairWith: "Appairer", pairSasText: "Comparez ce nombre avec celui du Helper. Seulement s’ils sont identiques : cliquez là-bas sur « Autoriser » et ici sur « Le nombre correspond ».", pairConfirm: "Le nombre correspond", pairCancel: "Annuler", pairStarting: "Connexion au Helper …", pairWait: "En attente de « Autoriser » sur le Helper …", pairConfirmNow: "Autorisé sur le Helper – veuillez confirmer que le nombre est identique.", pairErr: {"off": "Le Helper n’est pas (plus) en mode appairage.", "old": "Ce Helper est trop ancien – mettez-le à jour vers la version 0.5.7 ou plus récente.", "denied": "Refusé sur le Helper.", "expired": "Expiré – veuillez appairer à nouveau.", "net": "Le Helper ne répond pas. Tourne-t-il (version 0.5.7 ou plus récente) ?"}, pairAgain: "Chercher à nouveau", pairManual: "Saisir l’adresse et le code à la main", pairNotInstalled: "Helper pas encore installé ?", pairDone: "Appairé avec $1.", offerTitle: "L’utiliser tout de suite pour :", offerSearch: "Recherche par le sens", offerAi: "Assistant IA ($1)", offerApply: "Appliquer", helperUsing: "Utilisé pour : $1", helperUnused: "Pas encore utilisé – choisissez ci-dessous.", useSearchShort: "recherche par le sens", useAiShort: "assistant IA ($1)", helperMore: "Calendriers d’équipe, carnets d’adresses et plus",
       lt1: "moins d’une minute", about: "environ $1",
     },
     es: {
       titleUp: "Bienvenido a NovaBird 2.0", titleNew: "Bienvenido a NovaBird", titleOverview: "Configuración",
-      leadWizard: "En unos minutos está todo configurado. Cada paso se puede omitir y hacer más tarde aquí, en «Configuración».",
+      leadWizard: "En unos minutos está todo configurado. Cada paso se puede omitir y hacer más tarde aquí, en «Inicio».",
       leadOverview: "Qué está configurado en este PC y qué falta todavía.",
       steps: { intro: "Novedades", moved: "Cambios de lugar", search: "Búsqueda por significado", helper: "NovaBird Helper", ai: "Asistente IA", done: "Listo" },
       back: "Atrás", next: "Siguiente", finish: "Listo", toOverview: "Resumen", restart: "Iniciar el asistente de nuevo", setUp: "Configurar", view: "Ver",
@@ -255,13 +261,13 @@
         ai: ["Asistente IA", "Resumir, traducir, detectar citas y plazos, redactar respuestas, «¿Qué hay de nuevo?» y lectura en voz alta, con una IA en su propio PC o red."],
         helper: ["NovaBird Helper (opcional)", "Calcula la búsqueda y la IA en la tarjeta gráfica, para todos los PC de la familia o la oficina. Para Windows."],
         four: ["Cuatro complementos en vez de ocho", "Los diseños forman parte de la Extension; barra de búsqueda e índice son un solo complemento: NovaBird-Search."],
-        tabs: ["Ajustes por tareas", "Ajustes → NovaBird se ordena por temas: Configuración, Apariencia, Búsqueda, IA, General, Herramientas."],
+        tabs: ["Ajustes por tareas", "Ajustes → NovaBird se ordena por temas: Inicio, Apariencia, Búsqueda, IA, Helper y compartir, Herramientas, General."],
         look: ["Un Thunderbird más ordenado", "Lista de mensajes, panel de calendario, vista previa de adjuntos, diseños y ajustes más claros."],
       },
       movedH: "¿Qué ha cambiado de lugar?", movedLead: "Se han conservado todos los ajustes; solo ha cambiado su lugar. Está marcado lo que le afecta.",
       mine: "le afecta", show: "Mostrar",
       mv: {
-        tabs: ["Una pestaña por complemento", "Por temas: Configuración · Apariencia · Búsqueda · IA · General · Herramientas"],
+        tabs: ["Una pestaña por complemento", "Por temas: Inicio · Apariencia · Búsqueda · IA · Helper y compartir · Herramientas · General"],
         ai: ["Resumen IA en la pestaña de la Extension", "Pestaña propia «Asistente IA»"],
         theme: ["Complementos de tema Sand, Cobalt, Springlight", "Apariencia → Colores y fuentes → Diseño"],
         search: ["NovaBird-Search y NovaBird-DB", "Una pestaña «Búsqueda» con las subpestañas Búsqueda e Índice"],
@@ -271,14 +277,14 @@
       searchYes: "Configurar y medir", searchNo: "No, solo búsqueda por palabras", searchNoSet: "Solo está activada la búsqueda por palabras.", searchUndo: "Configurar de todos modos",
       searchMissing: "NovaBird-Search no está instalado; este paso no aplica.",
       dl: "Descargando el modelo de lenguaje … $1 de $2",
-      waitIndex: "El índice de búsqueda se está creando. La medición empieza en cuanto esté listo; puede continuar y el resultado aparecerá luego aquí, en «Configuración».",
+      waitIndex: "El índice de búsqueda se está creando. La medición empieza en cuanto esté listo; puede continuar y el resultado aparecerá luego aquí, en «Inicio».",
       measuring: "Midiendo la velocidad con $1 de sus correos más recientes …", measureErr: "No se pudo medir: $1", again: "Medir de nuevo", measure: "Medir la velocidad",
       statRate: "correos por segundo", statMails: "correos en total", statTime: "tiempo de cálculo (estimado)", statDone: "ya hecho",
       engine: { addon: "Calculado en el complemento (procesador, $1 núcleos).", helper: "Calculado en el NovaBird Helper.", server: "Calculado en su propio servidor." },
       timeNote: "Tiempo de cálculo puro: NovaBird solo calcula cuando el PC no se usa y Thunderbird sigue disponible. Los correos nuevos se añaden enseguida.",
       allDone: "Todos los correos ya tienen su huella.",
       recOk: "Perfecto: este PC puede solo.", recRemote: "Ya se ejecuta en la tarjeta gráfica o en su propio servidor.",
-      recGpu: "A partir de $1 compensa la tarjeta gráfica: con el NovaBird Helper suele estar listo en una fracción del tiempo – siguiente paso.",
+      recGpu: "A partir de $1 compensa la tarjeta gráfica: con el NovaBird Helper suele estar listo en una fracción del tiempo.",
       recGpuOther: "A partir de $1 compensa un servidor propio con chip gráfico (p. ej. Ollama en un Mac): Búsqueda → Búsqueda por significado → ¿Dónde calcular?",
       recGpuMac: "A partir de $1 compensa el chip gráfico: en un Mac, Ollama calcula la búsqueda – Búsqueda → Búsqueda por significado → «Ollama en este Mac».",
       qMulti: "¿Usan NovaBird en varios PC o en un portátil?", qOn: "¿Uno de ellos está encendido casi siempre?", yes: "Sí", no: "No",
@@ -311,17 +317,20 @@
       aiNone: "No se encontró ninguna IA. Opciones: el NovaBird Helper (elegir un modelo en su interfaz web) o su propio Ollama o un servidor compatible con OpenAI.",
       openAiTab: "Abrir la pestaña «Asistente IA»", featH: "Funciones",
       feat: { summary: "Resumen", translate: "Traducir", events: "Citas y tareas", deadlines: "Plazos", overview: "¿Qué hay de nuevo?", speech: "Lectura en voz alta (solo con Helper)", compose: "Redactar", phish: "Control antiphishing (para NovaBird Protección antiphishing, cada correo nuevo)" },
-      doneH: "Listo", doneLead: "Así está configurado NovaBird ahora. Lo pendiente se puede hacer en cualquier momento aquí, en «Configuración».",
+      doneH: "Listo", doneLead: "Así está configurado NovaBird ahora. Lo pendiente se puede hacer en cualquier momento aquí, en «Inicio».",
       ovIntroUp: "Qué hay de nuevo y dónde están ahora los ajustes.", ovIntroNew: "Qué hace NovaBird.",
       sOff: "Desactivada: solo búsqueda por palabras.", sMissing: "NovaBird-Search no está instalado.", sOpen: "Aún no configurada.", sDl: "Descargando el modelo ($1 %).",
       sWait: "Esperando al índice de búsqueda.", sRun: "$1 de $2 correos ($3 %)", sEta: " · faltan unos $1", sDone: "Listo: $1 correos.", sErr: "Error: $1",
       hOk: "Conectado: $1", hOpen: "Sin conectar.", hRec: "Sin conectar: recomendado para usted.", hOther: "Solo Windows: aquí no hace falta.",
       aOpen: "Aún no configurado.",
+      lookTitle: "Apariencia", lookLead: "Así se ve la lista de mensajes. Cada elección se aplica al momento en la ventana principal: basta con probar.", lookStyleH: "Estilo", styles: {"default": ["Estándar de Betterbird", "Sin cambios: remitente, asunto y fecha en dos o tres líneas."], "soft": ["Suave", "Tarjetas redondeadas con avatar y línea de vista previa."], "clear": ["Claro", "Una fila plana por mensaje, densa y clara."], "thread": ["Hilo", "Línea de tiempo: fecha a la izquierda, tarjetas con vista previa."]}, lookDenH: "Densidad", dens: {"airy": ["Amplia", "Avatar, vista previa, espacios generosos."], "normal": ["Normal", "Dos líneas, un 40 % más de mensajes visibles."], "compact": ["Compacta", "Una fila por mensaje como una tabla."]}, lookDenNote: "La densidad vale para Suave, Claro e Hilo, no para el estándar de Betterbird.", lookThemeH: "Diseño", themes: {"": ["Thunderbird", "Colores del tema del administrador de complementos."], "sand": ["Sand", "Tranquilo, grises cálidos, azul solo como acento."], "cobalt": ["Cobalt", "Compacto, azul intenso, mucho contraste."], "springlight": ["Springlight", "Claro y neutro con azul fresco, grafito en modo oscuro."]}, lookMore: "Más ajustes de apariencia", lookNow: "Estilo: $1 · Diseño: $2", aiPathH: "¿Dónde debe calcular la IA?", paths: {"helper": ["NovaBird Helper", "En un PC con tarjeta gráfica, para todos los PC de casa o de la oficina (Windows)."], "ollama": ["Ollama en este PC", "Programa gratuito, calcula aquí en este equipo."], "own": ["Servidor propio", "Ollama en otro PC o un servicio compatible con OpenAI."], "none": ["Sin IA", "Todo lo demás de NovaBird funciona también sin ella."]}, aiHelperNotConn: "Aún no hay ningún NovaBird Helper conectado. Conéctelo primero (dirección y código de emparejamiento en su interfaz web, «Conexión») y luego siga aquí.", aiHelperConnect: "Conectar el Helper", aiOllamaModels: "Ollama está en marcha en este PC. ¿Qué modelo de lenguaje?", aiOllamaNoModel: "Ollama está en marcha pero aún no tiene modelo. Recomendado: escribir «ollama pull gemma3:12b» en el símbolo del sistema y luego «Buscar de nuevo».", aiOllamaMissing: "No se encontró Ollama en este PC. Tras instalarlo, pulse «Buscar de nuevo».", aiOllamaGet: "Descargar Ollama", aiRescan: "Buscar de nuevo", aiUse: "Usar", aiTesting: "Comprobando la conexión …", aiTestOk: "Configurado: $1 responde.", aiTestFail: "No funcionó: $1", aiOwnType: "Tipo", aiOwnUrl: "Dirección", aiOwnKey: "Clave API (opcional)", aiOwnModel: "Modelo de lenguaje", aiOwnLoad: "Cargar modelos", aiOwnHint: "Ejemplos: http://192.168.1.20:11434 (Ollama en otro PC) o https://servidor/v1 (compatible con OpenAI). Los textos de los correos solo van a esta dirección.", aiNoneSet: "La IA queda desactivada. Se puede configurar en cualquier momento aquí en «Inicio» o en «IA».", aiOther: "Elegir otra vía", aiErr: {"permission": "Thunderbird no permitió el acceso a esta dirección.", "url": "La dirección no es válida.", "nomodel": "El Helper aún no tiene modelo de lenguaje.", "model": "Ese modelo de lenguaje no existe allí.", "nomodels": "Allí no hay ningún modelo de lenguaje."},
+      searchWhereH: "¿Dónde debe calcular la búsqueda por significado?", recommended: "recomendado", where: {"helper": ["NovaBird Helper", "En un PC con tarjeta gráfica: suele ser mucho más rápido y calcula para todos los PC de casa o de la oficina. El Helper funciona en Windows."], "here": ["En este PC", "Sin programa adicional: calcula en el complemento con el procesador cuando el PC no se usa."], "none": ["Solo búsqueda por palabras", "Sin búsqueda por significado: la búsqueda por palabras sigue encontrando todo con las palabras exactas."]}, searchHelperOn: "La búsqueda por significado calcula en el NovaBird Helper ($1).", searchHelperUse: "Calcular con este Helper", searchHelperConn: "Conectado al Helper $1.", searchHelperChecking: "Comprobando el Helper con textos de prueba …", searchHelperFail: "El Helper no calcula la búsqueda ahora mismo: $1", searchToHere: "Calcular en este PC", searchToHelper: "Calcular con el Helper", searchErr: {"permission": "Thunderbird no permitió el acceso al Helper.", "url": "La dirección del Helper no es válida.", "probe": "No superó los textos de prueba."}, pairHaveH: "¿Ya funciona el NovaBird Helper en un PC de la red?", pairHaveYes: "Sí, funciona", pairHaveNo: "Todavía no – guía", pairInstallH: "Instalar el Helper", pairInstall: ["Pulse «Descargar el Helper» e inicie el archivo en el PC que suele estar encendido, idealmente uno con tarjeta gráfica. No hacen falta derechos de administrador.", "Al iniciarse por primera vez se abre su configuración en el navegador: cree un grupo; él mismo propone un modelo de lenguaje adecuado.", "Para terminar, pulse allí «Iniciar modo de emparejamiento» y siga aquí."], pairInstallOther: "El Helper solo existe para Windows: instálelo en un PC con Windows de la red; este PC se conecta luego a él.", pairReady: "El Helper funciona – ir al emparejamiento", pairFindH: "Emparejar con el Helper", pairFindText: "En el PC del Helper, en la interfaz web, en «PC», pulse «Iniciar modo de emparejamiento» (dura 5 minutos). Luego busque aquí.", pairFind: "Buscar un Helper en la red", pairFinding: "Buscando en la red …", pairNone: "No se encontró ningún Helper en modo de emparejamiento. ¿Está activo el modo de emparejamiento en el Helper? Entonces busque de nuevo.", pairWith: "Emparejar", pairSasText: "Compare este número con el del Helper. Solo si coinciden: pulse allí «Permitir» y aquí «El número coincide».", pairConfirm: "El número coincide", pairCancel: "Cancelar", pairStarting: "Conectando con el Helper …", pairWait: "Esperando «Permitir» en el Helper …", pairConfirmNow: "Permitido en el Helper: confirme que el número es el mismo.", pairErr: {"off": "El Helper no está (o ya no está) en modo de emparejamiento.", "old": "Este Helper es demasiado antiguo: actualícelo a la versión 0.5.7 o posterior.", "denied": "Rechazado en el Helper.", "expired": "Caducado: vuelva a emparejar.", "net": "El Helper no responde. ¿Está en marcha (versión 0.5.7 o posterior)?"}, pairAgain: "Buscar de nuevo", pairManual: "Introducir dirección y código a mano", pairNotInstalled: "¿Aún no ha instalado el Helper?", pairDone: "Emparejado con $1.", offerTitle: "Usarlo ya para:", offerSearch: "Búsqueda por significado", offerAi: "Asistente IA ($1)", offerApply: "Aplicar", helperUsing: "Se usa para: $1", helperUnused: "Aún no se usa para nada: elija abajo.", useSearchShort: "búsqueda por significado", useAiShort: "asistente IA ($1)", helperMore: "Calendarios de equipo, libretas de direcciones y más",
       lt1: "menos de un minuto", about: "unos $1",
     },
   };
   const lang = (messenger.i18n.getUILanguage() || "en").slice(0, 2).toLowerCase();
   const t = T[lang] || T.en;
+  t.steps = { ...t.steps, look: t.lookTitle };
   const fill = (s, ...a) => a.reduce((x, v, i) => x.replace("$" + (i + 1), v), s);
   const $ = id => document.getElementById(id);
   const num = (n, digits = 0) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(n);
@@ -345,7 +354,8 @@
   const note = (kind, ...kids) => h("div", { className: "note " + kind }, h("span", { className: "sym", textContent: kind === "ok" ? "✓" : kind === "warn" ? "!" : "i", ariaHidden: "true" }), h("div", null, ...kids.map(k => (typeof k === "string" ? h("p", { textContent: k }) : k))));
   const bar = frac => h("div", { className: "progress" }, h("div", { style: `width: ${Math.max(0, Math.min(100, frac * 100)).toFixed(1)}%` }));
   const spinner = () => h("span", { className: "spin", ariaHidden: "true" });
-  const openHub = key => messenger.settingsRedesign.openHub(key).catch(() => {});
+  // im Hub eingebettet fehlt das Experiment settingsRedesign: dann über den Hintergrund (background.js „nb:openHub“)
+  const openHub = key => (messenger.settingsRedesign?.openHub ? messenger.settingsRedesign.openHub(key) : messenger.runtime.sendMessage({ type: "nb:openHub", key })).catch(() => {});
 
   // Symbole (24×24, Strich)
   const ICONS = {
@@ -368,7 +378,13 @@
     }
     return h("span", { className: "icon", ariaHidden: "true" }, svg);
   }
-  const STEP_ICON = { intro: "four", moved: "moved", search: "semantic", helper: "helper", ai: "ai" };
+  const STEP_ICON = { intro: "four", moved: "moved", look: "look", search: "semantic", helper: "helper", ai: "ai" };
+  const OLLAMA_URL = "https://ollama.com/download";
+  const STYLES = ["default", "soft", "clear", "thread"];
+  const DENSITIES = ["airy", "normal", "compact"];
+  const THEMES = ["", "sand", "cobalt", "springlight"];
+  // Farbmuster der Designs (Leiste, Liste, Akzent) – nur für die Vorschau im Assistenten
+  const SWATCH = { "": ["#f0f0f4", "#ffffff", "#0060df"], sand: ["#e3e1dd", "#f9f6f2", "#3a6ea5"], cobalt: ["#dde3ee", "#f5f7fb", "#2559b8"], springlight: ["#eef0f2", "#ffffff", "#419bf9"] };
 
   // ---- Zustand --------------------------------------------------------------------------------------------------------
   let setup = null; // storage.local „setup“
@@ -384,9 +400,27 @@
   let measuring = false;
   let measureErr = null;
   let current = null; // Schritt im Assistenten; null = Übersicht
+  let look = null; // Stil, Dichte, Design der Nachrichtenliste (wie Reiter „Nachrichtenliste“ / „Farben und Schrift“)
+  let aiPath = null; // im KI-Schritt gewählter Weg: helper | ollama | own (nur auf dieser Seite, bis er eingerichtet ist)
+  let aiMsg = null; // { kind, text } Ergebnis des letzten Einrichtens
+  let aiBusy = false;
+  const own = { aiType: "ollama", aiUrl: "", aiKey: "", aiModel: "", models: [] }; // Formular „Eigener Server“
+  // Kopplung mit dem Helper direkt im Assistenten (Suche, Helper, KI). Liegt außerhalb der Ansicht, weil die Seite oft neu
+  // gezeichnet wird (Fortschritt der Suche, Änderungen aus anderen Reitern). stage: ask | install | find | sas | allowed
+  const pairing = { stage: "ask", found: null, finding: false, sas: "", confirmed: false, run: 0, msg: null, busy: false };
+  let helperUse = null; // { kind, text } Ergebnis „Suche/KI über den Helper“
+  let helperBusy = false;
 
   const save = () => messenger.storage.local.set({ setup });
-  const steps = () => ["intro", setup.mode === "upgrade" ? "moved" : null, "search", "helper", "ai", "done"].filter(Boolean);
+  const steps = () => ["intro", setup.mode === "upgrade" ? "moved" : null, "look", "search", "helper", "ai", "done"].filter(Boolean);
+  const STEP_KEYS = ["intro", "moved", "look", "search", "helper", "ai", "done"];
+  async function loadLook() {
+    look = await messenger.storage.local.get({ listStyle: NBX_DEFAULTS.listStyle, listDensity: NBX_DEFAULTS.listDensity, uiTheme: "" });
+  }
+  // Ollama auf diesem PC: Liste der Modelle, [] = läuft ohne Modell, null = nicht gefunden
+  async function scanOllama() {
+    ollama = await nbAI.listModels({ ...nbAI.DEFAULTS, aiType: "ollama", aiUrl: nbAI.DEFAULTS.aiUrl }).catch(() => null);
+  }
 
   async function loadSearch() {
     try {
@@ -470,7 +504,13 @@
     }
     if (key === "ai") {
       if (aiReady()) return { pill: ai.aiEnabled ? "done" : "open", text: ai.aiEnabled ? aiLabel() : t.aiOff };
+      if (setup.answers.ai === "no") return { pill: "none", text: t.aiNoneSet };
       return { pill: "open", text: t.aOpen };
+    }
+    if (key === "look") {
+      const style = (t.styles[look.listStyle] || t.styles.default)[0];
+      const theme = (t.themes[THEMES.includes(look.uiTheme) ? look.uiTheme : ""] || t.themes[""])[0];
+      return { pill: setup.steps.look ? "done" : "none", text: fill(t.lookNow, style, theme) };
     }
     return { pill: "none", text: "" };
   }
@@ -509,17 +549,22 @@
     ];
   }
 
-  function choice(key) {
-    const b = (val, text) => {
-      const e = btn(text, async () => {
-        setup.answers[key] = val;
-        await save();
-        refresh();
-      });
-      e.setAttribute("aria-pressed", String(setup.answers[key] === val));
-      return e;
-    };
-    return h("div", { className: "choice" }, b("yes", t.yes), b("no", t.no));
+  // ---- Schritt „Bedeutungssuche“: erst wo gerechnet wird (Helper empfohlen, dieser PC, nur Wortsuche), dann gleich hier einrichten –
+  // beim Helper mit Anleitung und Kopplung, ohne den Reiter zu wechseln
+  const helperName = () => (conn ? new URL(conn.url).hostname : "");
+  const searchPath = () => (setup.answers.semantic === "no" ? "none" : setup.answers.semanticPath || null);
+  function wherePicks() {
+    const sel = search?.enabled ? (search.netHelper ? "helper" : "here") : searchPath();
+    return h("div", { className: "picks wide" }, ["helper", "here", "none"].map(k =>
+      pick(sel === k, k === "helper" ? [t.where[k][0], h("span", { className: "tag", textContent: t.recommended })] : t.where[k][0], t.where[k][1], () => chooseWhere(k))));
+  }
+  async function chooseWhere(k) {
+    helperUse = null;
+    setup.answers.semantic = k === "none" ? "no" : "yes";
+    setup.answers.semanticPath = k === "none" ? null : k;
+    await save();
+    refresh();
+    if (k === "helper" && info) await useHelperSearch(); // schon verbunden: ein Klick genügt
   }
 
   function searchBody() {
@@ -527,24 +572,31 @@
     if (!s) return [note("info", t.searchMissing)];
     const out = [h("p", { textContent: t.searchWhat })];
     if (!s.enabled) {
-      if (setup.answers.semantic === "no") {
-        out.push(note("info", t.searchNoSet), row(btn(t.searchUndo, enableSearch)));
-      } else {
+      out.push(h("h3", { textContent: t.searchWhereH }), wherePicks());
+      const path = searchPath();
+      if (path === "none") {
+        out.push(note("info", t.searchNoSet));
+      } else if (path === "here") {
         out.push(h("p", { className: "muted", textContent: fill(t.searchCost, mb(s.bytes), unit(s.ramMB / 1024, "gigabyte", 1)) }));
-        out.push(row(btn(t.searchYes, enableSearch, true), btn(t.searchNo, async () => {
-          setup.answers.semantic = "no";
-          await save();
-          refresh();
-        })));
+        out.push(row(btn(t.searchYes, enableSearch, true)));
+      } else if (path === "helper") {
+        out.push(...helperSearchPart());
       }
       return out;
+    }
+    if (s.netHelper) {
+      const st = status("search");
+      if (helperBusy) out.push(h("p", null, spinner(), t.searchHelperChecking));
+      else if (helperUse?.kind === "warn") out.push(note("warn", helperUse.text));
+      else out.push(note("ok", fill(t.searchHelperOn, helperName())));
+      out.push(h("p", { className: "muted small", textContent: st.text }), st.pill === "run" && st.frac !== undefined ? bar(st.frac) : null);
+      out.push(row(btn(t.searchToHere, switchToHere)));
+      return out.filter(Boolean);
     }
     if (s.phase === "downloading") {
       const d = s.download || {};
       out.push(h("p", null, spinner(), fill(t.dl, mb(d.done || 0), mb(d.total || s.bytes))), bar(d.total ? d.done / d.total : 0));
-      return out;
-    }
-    if (s.phase === "waiting-index" || !s.wordIndex) {
+    } else if (s.phase === "waiting-index" || !s.wordIndex) {
       out.push(note("info", t.waitIndex));
     } else if (measuring) {
       out.push(h("p", null, spinner(), fill(t.measuring, num(MEASURE_MAILS))));
@@ -558,10 +610,155 @@
         out.push(note(st.pill === "done" ? "ok" : "info", st.text), st.pill === "run" && st.frac !== undefined ? bar(st.frac) : null, st.pill === "done" ? null : row(btn(t.measure, runMeasure, true)));
       }
     }
-    out.push(h("h3", { textContent: t.qMulti }), choice("multi"));
-    if (setup.answers.multi === "yes") out.push(h("h3", { textContent: t.qOn }), choice("alwaysOn"));
-    if (setup.answers.multi === "yes" && setup.answers.alwaysOn) out.push(note("info", setup.answers.alwaysOn === "yes" ? t.recMultiOn : t.recMultiOff));
+    // rechnet auf diesem PC: jederzeit auf den Helper umstellen (dann hier mit Anleitung und Kopplung)
+    if (searchPath() === "helper") out.push(h("h3", { textContent: t.where.helper[0] }), ...helperSearchPart());
+    else out.push(row(btn(t.searchToHelper, () => chooseWhere("helper"))));
     return out.filter(Boolean);
+  }
+
+  // Helper gewählt: verbunden → ein Klick; sonst Anleitung und Kopplung (danach rechnet die Suche gleich im Helper)
+  function helperSearchPart() {
+    const out = [];
+    if (info) {
+      out.push(note("info", fill(t.searchHelperConn, helperName())));
+      if (helperBusy) out.push(h("p", null, spinner(), t.searchHelperChecking));
+      else out.push(row(btn(t.searchHelperUse, useHelperSearch, true)));
+    } else {
+      if (conn && helperErr) out.push(note("warn", fill(t.helperFail, helperErr)));
+      out.push(...pairPanel("search"));
+    }
+    if (helperUse && !helperBusy) {
+      out.push(note(helperUse.kind, helperUse.text));
+      if (helperUse.kind === "warn") out.push(row(btn(t.searchToHere, () => chooseWhere("here"))));
+    }
+    return out;
+  }
+
+  // Suche über den verbundenen Helper: Zugriff für NovaBird-Search erteilen, umstellen; NovaBird-Search prüft ihn mit Probetexten
+  async function useHelperSearch() {
+    if (!conn) return;
+    helperBusy = true;
+    helperUse = null;
+    refresh();
+    try {
+      await nbPairing.exp("grantSearchOrigin", conn.url).catch(() => {});
+      const res = await messenger.runtime.sendMessage(SEARCH_ID, { type: "helper:useForSearch", use: true, url: conn.url, code: conn.code, label: conn.label || "" });
+      if (res?.error) throw new Error(res.error);
+      setup.answers.semantic = "yes";
+      setup.answers.semanticPath = "helper";
+      await save();
+      helperUse = { kind: "ok", text: fill(t.searchHelperOn, helperName()) };
+    } catch (e) {
+      const m = String(e?.message || e);
+      helperUse = { kind: "warn", text: fill(t.searchHelperFail, t.searchErr[m] || m) };
+    }
+    helperBusy = false;
+    await loadSearch();
+    refresh();
+  }
+  // Doch auf diesem PC: Helper für die Suche abwählen und lokal einschalten (lädt das Sprachmodell, falls es fehlt)
+  async function switchToHere() {
+    helperUse = null;
+    await messenger.runtime.sendMessage(SEARCH_ID, { type: "helper:useForSearch", use: false }).catch(() => {});
+    setup.answers.semanticPath = "here";
+    await enableSearch();
+  }
+
+  // ---- Kopplung mit dem Helper (Suche, Helper, KI): läuft er schon? sonst Anleitung; dann im Netz suchen, Zahl vergleichen ---
+  const linkBtn = (text, onclick) => h("button", { type: "button", className: "link", textContent: text, onclick });
+  function setPair(patch) {
+    Object.assign(pairing, patch);
+    refresh();
+  }
+  function pairPanel(intent) {
+    pairing.intent = intent;
+    const out = [];
+    const st = pairing.stage;
+    if (st === "ask") {
+      out.push(h("h3", { textContent: t.pairHaveH }), row(btn(t.pairHaveYes, () => setPair({ stage: "find", msg: null }), true), btn(t.pairHaveNo, () => setPair({ stage: "install", msg: null }))));
+    } else if (st === "install") {
+      out.push(h("h3", { textContent: t.pairInstallH }));
+      if (platform !== "win") out.push(note("info", t.pairInstallOther));
+      out.push(h("ol", { className: "how" }, t.pairInstall.map(x => h("li", { textContent: x }))));
+      out.push(row(btn(t.download, () => messenger.windows.openDefaultBrowser(HELPER_URL)), btn(t.pairReady, () => setPair({ stage: "find", msg: null }), true)));
+    } else if (st === "find") {
+      out.push(h("h3", { textContent: t.pairFindH }), h("p", { textContent: t.pairFindText }));
+      if (pairing.finding) {
+        out.push(h("p", null, spinner(), t.pairFinding));
+      } else {
+        const found = pairing.found || [];
+        if (found.length) {
+          out.push(h("ul", { className: "found" }, found.map(f => h("li", null,
+            h("span", { textContent: `${f.name || f.address} (${f.address}:${f.port}${f.version ? " · Helper " + f.version : ""})` }),
+            btn(t.pairWith, () => startPair(f.url), true)))));
+        } else if (pairing.found) {
+          out.push(note("warn", t.pairNone));
+        }
+        out.push(row(btn(pairing.found ? t.pairAgain : t.pairFind, findHelpers, !found.length)));
+      }
+      out.push(h("p", { className: "small" }, linkBtn(t.pairNotInstalled, () => setPair({ stage: "install", msg: null })), " · ", linkBtn(t.pairManual, () => openHub("helper"))));
+    } else {
+      out.push(h("h3", { textContent: t.pairFindH }), h("p", { textContent: t.pairSasText }), h("div", { className: "sas", textContent: pairing.sas || "··· ···" }));
+      out.push(h("p", null, spinner(), !pairing.sas ? t.pairStarting : st === "allowed" && !pairing.confirmed ? t.pairConfirmNow : t.pairWait));
+      const ok = btn(t.pairConfirm, () => setPair({ confirmed: true }), true);
+      ok.disabled = pairing.confirmed || !pairing.sas;
+      out.push(row(ok, btn(t.pairCancel, cancelPair)));
+    }
+    if (pairing.msg) out.push(note(pairing.msg.kind, pairing.msg.text));
+    return out;
+  }
+  async function findHelpers() {
+    setPair({ finding: true, msg: null });
+    const found = await nbPairing.discover(1500).catch(() => []);
+    setPair({ finding: false, found });
+  }
+  function cancelPair() {
+    pairing.run++;
+    setPair({ stage: "find", sas: "", confirmed: false });
+  }
+  // Koppeln; nach „Zahl stimmt“ und „Zulassen“ am Helper übernehmen und gleich für das nutzen, wofür gekoppelt wurde
+  async function startPair(url) {
+    const run = ++pairing.run;
+    const intent = pairing.intent;
+    setPair({ stage: "sas", sas: "", confirmed: false, msg: null });
+    try {
+      const res = await nbPairing.pair(url, {
+        onSas: sas => run === pairing.run && setPair({ sas }),
+        onAllowed: () => run === pairing.run && setPair({ stage: "allowed" }),
+        confirmed: () => pairing.confirmed,
+        cancelled: () => run !== pairing.run,
+      });
+      if (run !== pairing.run || res.error === "cancel") return;
+      if (res.error) {
+        setPair({ stage: "find", found: null, sas: "", msg: { kind: "warn", text: t.pairErr[res.error] || res.error } });
+        return;
+      }
+      await nbPairing.adopt(url, res.code, "");
+      await loadHelper();
+      Object.assign(pairing, { stage: "ask", found: null, sas: "", confirmed: false, msg: null });
+      helperUse = info ? { kind: "ok", text: fill(t.pairDone, helperName()) } : { kind: "warn", text: fill(t.helperFail, helperErr || "?") };
+      if (info && intent === "search") {
+        await useHelperSearch();
+      } else if (info && intent === "ai" && info.chatModel) {
+        await useHelperAi();
+        aiMsg = { kind: "ok", text: fill(t.aiTestOk, info.chatModel.replace(/^ollama:/, "")) };
+        aiPath = null;
+      }
+      await loadAi();
+      refresh();
+    } catch (e) {
+      if (run !== pairing.run) return;
+      const m = String(e?.message || e);
+      setPair({ stage: "find", found: null, sas: "", msg: { kind: "warn", text: /NetworkError|Failed to fetch|NS_ERROR/i.test(m) ? t.pairErr.net : m } });
+    }
+  }
+  // KI über den verbundenen Helper (wie das Häkchen im Reiter „Helper & Teilen“)
+  async function useHelperAi() {
+    if (!conn) return;
+    await messenger.storage.local.set({ aiEnabled: true, aiType: "nbhelper", aiUrl: conn.url, aiKey: conn.code });
+    setup.answers.ai = "yes";
+    await save();
+    await loadAi();
   }
 
   function resultView() {
@@ -604,7 +801,7 @@
   // Gemessen wird, sobald das Modell bereit und der Suchindex nutzbar ist – auch später in der Übersicht
   function maybeMeasure() {
     const s = search;
-    if (!s?.enabled || measuring || setup.measure || setup.answers.semantic !== "yes" || !s.wordIndex) return;
+    if (!s?.enabled || s.netHelper || measuring || setup.measure || setup.answers.semantic !== "yes" || !s.wordIndex) return;
     if (s.phase === "downloading" || s.phase === "no-model" || s.phase === "off") return;
     if (!s.modelReady && !["indexing", "waiting-idle", "done"].includes(s.phase)) return;
     runMeasure();
@@ -628,32 +825,89 @@
     refresh();
   }
 
+  // Gleich mitnutzen (Schritt „Helper“): was noch nicht über den Helper läuft, vorausgewählt; Auswahl übersteht das Neuzeichnen
+  const offerSel = { search: true, ai: null };
+  const aiOnHelper = () => Boolean(ai?.aiEnabled && ai.aiType === "nbhelper");
+  function offerPart() {
+    const items = [];
+    if (search && !search.netHelper) items.push(["search", t.offerSearch]);
+    if (info?.chatModel && !aiOnHelper()) items.push(["ai", fill(t.offerAi, info.chatModel.replace(/^ollama:/, ""))]);
+    if (!items.length) return [];
+    if (offerSel.ai === null) offerSel.ai = !ai?.aiEnabled; // eine schon eingerichtete andere KI nicht vorauswählen
+    const boxes = items.map(([k, text]) => {
+      const box = h("input", { type: "checkbox", checked: Boolean(offerSel[k]) });
+      box.addEventListener("change", () => (offerSel[k] = box.checked));
+      return h("label", null, box, h("span", { textContent: text }));
+    });
+    return [h("h3", { textContent: t.offerTitle }), h("div", { className: "checks" }, boxes), row(btn(t.offerApply, async () => {
+      if (offerSel.ai && items.some(([k]) => k === "ai")) await useHelperAi();
+      if (offerSel.search && items.some(([k]) => k === "search")) await useHelperSearch();
+      refresh();
+    }, true))];
+  }
+
   function helperView() {
     const out = [h("h2", { textContent: "NovaBird Helper" })];
     const why = helperReasons();
     if (info) {
-      out.push(note("ok", h("p", null, h("b", { textContent: fill(t.helperOk, new URL(conn.url).hostname) })),
+      out.push(note("ok", h("p", null, h("b", { textContent: fill(t.helperOk, helperName()) })),
         fill(t.helperOkSub, info.deviceName || info.device || "–", info.chatModel ? info.chatModel.replace(/^ollama:/, "") : t.noModel)));
-    } else if (why.length) {
-      out.push(note("warn", h("p", null, h("b", { textContent: t.helperRec })), why.join(" ")));
+      const used = [search?.netHelper ? t.useSearchShort : null, aiOnHelper() ? fill(t.useAiShort, (ai.aiHelperModel || info.chatModel || "–").replace(/^ollama:/, "")) : null].filter(Boolean);
+      out.push(h("p", { textContent: used.length ? fill(t.helperUsing, used.join(", ")) : t.helperUnused }));
+      if (helperBusy) out.push(h("p", null, spinner(), t.searchHelperChecking));
+      else out.push(...offerPart());
+      if (helperUse && !helperBusy) out.push(note(helperUse.kind, helperUse.text));
+      out.push(row(btn(t.helperMore, () => openHub("helper"))));
+      return out;
     }
+    if (why.length) out.push(note("warn", h("p", null, h("b", { textContent: t.helperRec })), why.join(" ")));
     if (conn && helperErr) out.push(note("warn", fill(t.helperFail, helperErr)));
     out.push(h("div", { className: "card flat" }, h("h3", { textContent: t.helperWhatH }), h("ul", { className: "plain" }, t.helperWhat.map(x => h("li", { textContent: x })))));
-    if (!info) {
-      if (platform !== "win") out.push(note("info", t.helperOther));
-      out.push(h("h3", { textContent: t.helperHowH }), h("ol", { className: "how" }, t.helperHow.map(x => h("li", { textContent: x }))));
-      out.push(row(platform === "win" ? btn(t.download, () => messenger.windows.openDefaultBrowser(HELPER_URL), true) : null, btn(t.openHelperTab, () => openHub("helper"))));
-      if (!why.length) out.push(h("p", { className: "muted small", textContent: t.helperOptional }));
-    } else {
-      out.push(row(btn(t.openHelperTab, () => openHub("helper"))));
-    }
+    out.push(...pairPanel("helper"));
+    if (!why.length) out.push(h("p", { className: "muted small", textContent: t.helperOptional }));
     return out;
   }
 
+  // ---- Schritt „Aussehen“: Stil, Dichte und Design der Nachrichtenliste; jede Wahl wirkt sofort ----------------------------
+  const svg = markup => {
+    const e = h("span", { ariaHidden: "true" });
+    e.innerHTML = markup; // eigene Skizzen aus options/sketches.js, keine fremden Daten
+    return e;
+  };
+  function pick(active, title, text, onclick, ...extra) {
+    const b = h("button", { type: "button", className: "pick", onclick }, ...extra, h("b", null, title), text ? h("small", { textContent: text }) : null);
+    b.setAttribute("aria-pressed", String(active));
+    return b;
+  }
+  async function setLook(patch) {
+    Object.assign(look, patch);
+    await messenger.storage.local.set(patch);
+    refresh();
+  }
+  function lookView() {
+    const out = [h("h2", { textContent: t.lookTitle }), h("p", { className: "muted", textContent: t.lookLead })];
+    out.push(h("h3", { textContent: t.lookStyleH }), h("div", { className: "picks" }, STYLES.map(k =>
+      pick(look.listStyle === k, t.styles[k][0], t.styles[k][1], () => setLook({ listStyle: k }), svg(listSvg(k))))));
+    out.push(h("h3", { textContent: t.lookDenH }));
+    if (look.listStyle === "default") out.push(h("p", { className: "muted small", textContent: t.lookDenNote }));
+    else out.push(h("div", { className: "picks" }, DENSITIES.map(k => pick(look.listDensity === k, t.dens[k][0], t.dens[k][1], () => setLook({ listDensity: k }), svg(denSvg(k))))));
+    out.push(h("h3", { textContent: t.lookThemeH }), h("div", { className: "picks" }, THEMES.map(k =>
+      pick((THEMES.includes(look.uiTheme) ? look.uiTheme : "") === k, t.themes[k][0], t.themes[k][1], () => setLook({ uiTheme: k }),
+        h("span", { className: "swatch", ariaHidden: "true" }, SWATCH[k].map(c => h("span", { style: `background: ${c}` })))))));
+    out.push(row(btn(t.lookMore, () => openHub("list"))));
+    return out;
+  }
+
+  // ---- Schritt „KI-Assistent“: erst der Weg (Helper, Ollama hier, eigener Server, ohne), dann gleich hier einrichten -------
+  const aiError = e => {
+    const m = String(e?.message || e);
+    return t.aiErr[m] || m;
+  };
   function aiView() {
     const out = [h("h2", { textContent: t.steps.ai }), h("p", { textContent: t.aiWhat })];
-    if (aiReady()) {
+    if (aiReady() && !aiPath) {
       out.push(note(ai.aiEnabled ? "ok" : "info", ai.aiEnabled ? fill(t.aiReady, aiLabel()) : t.aiOff));
+      if (aiMsg?.kind === "ok") out.push(note("ok", aiMsg.text));
       out.push(h("h3", { textContent: t.featH }), h("div", { className: "checks" }, nbAI.FEATURES.map(f => {
         const box = h("input", { type: "checkbox", checked: nbAI.feature(ai, f) });
         box.addEventListener("change", async () => {
@@ -662,25 +916,127 @@
         });
         return h("label", null, box, h("span", { textContent: t.feat[f] || f }));
       })));
-      out.push(row(btn(t.openAiTab, () => openHub("ai"))));
+      out.push(row(btn(t.openAiTab, () => openHub("ai")), btn(t.aiOther, () => choosePath(ai.aiType === "nbhelper" ? "helper" : "own"))));
       return out;
     }
-    if (info?.chatModel) {
-      const model = info.chatModel.replace(/^ollama:/, "");
-      out.push(note("info", fill(t.aiHelperReady, model)), row(btn(fill(t.aiUseHelper, model), useHelperAi, true)));
-    } else if (info) {
-      out.push(note("warn", t.aiHelperNoModel));
+    if (setup.answers.ai === "no" && !aiPath) {
+      out.push(note("info", t.aiNoneSet), row(btn(t.aiOther, () => choosePath("helper"))));
+      return out;
     }
-    if (ollama?.length) out.push(note("info", fill(t.aiOllama, ollama.slice(0, 4).join(", ") + (ollama.length > 4 ? ", …" : ""))));
-    if (!info && !ollama?.length) out.push(note("info", t.aiNone));
-    out.push(row(btn(t.openAiTab, () => openHub("ai"))));
+    // Helper verbunden und mit Sprachmodell: diesen Weg vorschlagen (ein Klick)
+    if (!aiPath && info?.chatModel) aiPath = "helper";
+    out.push(h("h3", { textContent: t.aiPathH }), h("div", { className: "picks wide" }, ["helper", "ollama", "own", "none"].map(k =>
+      pick(aiPath === k, t.paths[k][0], t.paths[k][1], () => choosePath(k)))));
+    if (aiPath === "helper") out.push(...helperPath());
+    else if (aiPath === "ollama") out.push(...ollamaPath());
+    else if (aiPath === "own") out.push(...ownPath());
+    if (aiBusy) out.push(h("p", null, spinner(), t.aiTesting));
+    else if (aiMsg) out.push(note(aiMsg.kind, aiMsg.text));
     return out;
   }
-
-  // Wie der Haken „KI-Assistent“ im Reiter „NovaBird Helper“
-  async function useHelperAi() {
-    await messenger.storage.local.set({ aiEnabled: true, aiType: "nbhelper", aiUrl: conn.url, aiKey: conn.code });
-    await loadAi();
+  async function choosePath(k) {
+    aiMsg = null;
+    if (k === "none") {
+      setup.answers.ai = "no";
+      aiPath = null;
+      await save();
+      refresh();
+      return;
+    }
+    setup.answers.ai = "yes";
+    aiPath = k;
+    if (k === "ollama") await scanOllama();
+    if (k === "own" && !own.aiUrl) Object.assign(own, ai.aiType === "nbhelper" ? {} : { aiType: ai.aiType === "openai" ? "openai" : "ollama", aiUrl: ai.aiUrl || "", aiKey: ai.aiKey || "", aiModel: ai.aiModel || "" });
+    await save();
+    refresh();
+  }
+  function helperPath() {
+    const out = [];
+    if (info?.chatModel) {
+      const model = info.chatModel.replace(/^ollama:/, "");
+      out.push(note("info", fill(t.aiHelperReady, model)), row(btn(fill(t.aiUseHelper, model), async () => {
+        await useHelperAi();
+        aiMsg = { kind: "ok", text: fill(t.aiTestOk, model) };
+        aiPath = null;
+        refresh();
+      }, true)));
+    } else if (info) {
+      out.push(note("warn", t.aiHelperNoModel));
+    } else {
+      // noch kein Helper: gleich hier koppeln; danach nutzt die KI sein Sprachmodell
+      out.push(...pairPanel("ai"));
+    }
+    return out;
+  }
+  function ollamaPath() {
+    if (ollama === null) {
+      return [note("warn", t.aiOllamaMissing), row(btn(t.aiOllamaGet, () => messenger.windows.openDefaultBrowser(OLLAMA_URL), true), btn(t.aiRescan, () => choosePath("ollama")))];
+    }
+    if (!ollama.length) return [note("warn", t.aiOllamaNoModel), row(btn(t.aiRescan, () => choosePath("ollama")))];
+    const sel = h("select", null, ollama.map(m => h("option", { value: m, textContent: m })));
+    return [h("p", { textContent: t.aiOllamaModels }), row(sel, btn(t.aiUse, () => applyAi({ aiType: "ollama", aiUrl: nbAI.DEFAULTS.aiUrl, aiModel: sel.value, aiUser: "", aiKey: "" }), true), btn(t.aiRescan, () => choosePath("ollama")))];
+  }
+  function ownPath() {
+    const type = h("select", { onchange: () => (own.aiType = type.value) }, h("option", { value: "ollama", textContent: "Ollama" }), h("option", { value: "openai", textContent: "OpenAI-API" }));
+    type.value = own.aiType;
+    const url = h("input", { type: "text", value: own.aiUrl, spellcheck: false, placeholder: "http://192.168.1.20:11434", oninput: () => (own.aiUrl = url.value.trim()) });
+    const key = h("input", { type: "password", value: own.aiKey, autocomplete: "off", oninput: () => (own.aiKey = key.value.trim()) });
+    const list = h("datalist", { id: "ownModels" }, own.models.map(m => h("option", { value: m })));
+    const model = h("input", { type: "text", value: own.aiModel, spellcheck: false, oninput: () => (own.aiModel = model.value.trim()) });
+    model.setAttribute("list", "ownModels");
+    const cfg = () => ({ aiType: own.aiType, aiUrl: own.aiUrl, aiKey: own.aiKey, aiUser: "", aiModel: own.aiModel });
+    return [
+      h("div", { className: "form" },
+        h("label", { textContent: t.aiOwnType }), type,
+        h("label", { textContent: t.aiOwnUrl }), url,
+        h("label", { textContent: t.aiOwnKey }), key,
+        h("label", { textContent: t.aiOwnModel }), h("div", null, model, list)),
+      h("p", { className: "muted small", textContent: t.aiOwnHint }),
+      row(btn(t.aiOwnLoad, () => loadOwnModels(cfg())), btn(t.aiUse, () => applyAi(cfg()), true)),
+    ];
+  }
+  // Zugriff auf eine Adresse außerhalb dieses PCs erst nach Erlaubnis (muss direkt aus dem Klick kommen)
+  async function allow(url) {
+    if (!/^https?:\/\//i.test(url)) throw new Error("url");
+    if (!nbAI.needsPermission(url)) return;
+    // eingebettet im Hub fehlt permissions.request: Rückfrage über den Hintergrund (Experiment requestOrigin)
+    const asked = messenger.permissions?.request ? messenger.permissions.request({ origins: [nbAI.origin(url)] }) : nbPairing.exp("requestOrigin", url);
+    if (!(await asked)) throw new Error("permission");
+  }
+  async function loadOwnModels(cfg) {
+    aiMsg = null;
+    try {
+      await allow(cfg.aiUrl);
+      own.models = await nbAI.listModels({ ...nbAI.DEFAULTS, ...cfg });
+      if (!own.models.length) throw new Error("nomodels");
+      if (!own.aiModel) own.aiModel = own.models[0];
+    } catch (e) {
+      aiMsg = { kind: "warn", text: fill(t.aiTestFail, aiError(e)) };
+    }
+    refresh();
+  }
+  // Einrichten: erreichbar? Modell vorhanden? Dann speichern und einschalten
+  async function applyAi(cfg) {
+    aiMsg = null;
+    try {
+      await allow(cfg.aiUrl);
+      aiBusy = true;
+      refresh();
+      const models = await nbAI.listModels({ ...nbAI.DEFAULTS, ...cfg });
+      if (!cfg.aiModel) cfg.aiModel = models[0] || "";
+      if (!cfg.aiModel) throw new Error("nomodels");
+      if (!models.includes(cfg.aiModel)) throw new Error("model");
+      await messenger.storage.local.set({ ...cfg, aiEnabled: true });
+      setup.answers.ai = "yes";
+      await save();
+      await loadAi();
+      aiMsg = { kind: "ok", text: fill(t.aiTestOk, cfg.aiModel) };
+      aiPath = null;
+    } catch (e) {
+      aiMsg = { kind: "warn", text: fill(t.aiTestFail, aiError(e)) };
+    } finally {
+      aiBusy = false;
+    }
     refresh();
   }
 
@@ -693,28 +1049,36 @@
       st.frac !== undefined && st.pill === "run" ? bar(st.frac) : null,
       h("div", { className: "actions" }, btn(st.pill === "done" || key === "intro" ? t.view : t.setUp, () => go(key))));
   }
-  const overviewGrid = () => h("div", { className: "overview" }, ["search", "helper", "ai", "intro"].map(item));
+  const overviewGrid = () => h("div", { className: "overview" }, ["look", "search", "helper", "ai", "intro"].map(item));
   const doneView = () => [h("h2", { textContent: t.doneH }), h("p", { className: "muted", textContent: t.doneLead }), overviewGrid()];
 
-  const VIEWS = { intro: introView, moved: movedView, search: searchView, helper: helperView, ai: aiView, done: doneView };
+  const VIEWS = { intro: introView, moved: movedView, look: lookView, search: searchView, helper: helperView, ai: aiView, done: doneView };
 
   // ---- Darstellung --------------------------------------------------------------------------------------------------------
   function go(key) {
+    leaveStep(key);
     current = key;
     render();
     window.scrollTo(0, 0);
+  }
+
+  // Schritt wechseln: eine laufende Kopplung abbrechen (sie wartet sonst auf „Zahl stimmt“ in einer Ansicht, die nicht mehr da ist)
+  function leaveStep(key) {
+    if (key !== current && (pairing.stage === "sas" || pairing.stage === "allowed")) {
+      pairing.run++;
+      Object.assign(pairing, { stage: "find", sas: "", confirmed: false });
+    }
+    if (key !== current) helperUse = null;
   }
 
   async function next() {
     setup.steps[current] = "seen";
     const list = steps();
     const i = list.indexOf(current);
-    if (i >= list.length - 1) {
-      setup.wizard = false;
-      current = null;
-    } else {
-      current = list[i + 1];
-    }
+    const to = i >= list.length - 1 ? null : list[i + 1];
+    leaveStep(to);
+    if (to === null) setup.wizard = false;
+    current = to;
     await save();
     render();
     window.scrollTo(0, 0);
@@ -748,7 +1112,7 @@
       live.replaceChildren(...searchBody());
     } else if (current === null || current === "done") {
       $("view").replaceChildren(...(current === null ? [overviewGrid()] : doneView()));
-    } else if (current === "helper" || current === "ai") {
+    } else if (current === "helper" || current === "ai" || current === "look") {
       $("view").replaceChildren(...VIEWS[current]());
     }
   }
@@ -769,9 +1133,30 @@
     }, busy ? 1500 : 10000);
   }
 
+  // Sprung von einer Einstellungsseite („Einrichten“): {step, at}; gilt 30 s, danach ist es ein alter Wunsch
+  function wantedStep(goto) {
+    return goto && STEP_KEYS.includes(goto.step) && Date.now() - (goto.at || 0) < 30_000 ? goto.step : null;
+  }
+  async function takeGoto(goto) {
+    const step = wantedStep(goto);
+    if (!step) return false;
+    await messenger.storage.local.remove("setupGoto");
+    if (step === "ai" && !aiReady()) {
+      aiPath = null;
+      aiMsg = null;
+    }
+    go(step === "moved" && setup.mode !== "upgrade" ? "intro" : step);
+    return true;
+  }
+
   // Verbindet jemand den Helper oder richtet die KI ein (anderer Reiter), steht das hier gleich
   messenger.storage.onChanged.addListener(async (changes, area) => {
     if (area !== "local") return;
+    if (changes.setupGoto?.newValue && setup) await takeGoto(changes.setupGoto.newValue);
+    if (changes.listStyle || changes.listDensity || changes.uiTheme) {
+      await loadLook();
+      if (current === null || current === "look") refresh();
+    }
     if (changes.helperConn) await loadHelper();
     // nur KI-Einstellungen, nicht der Vorrat der vorbereiteten Mails (aiDigests ändert sich mit jeder neuen Mail)
     if (changes.helperConn || Object.keys(changes).some(k => k in nbAI.DEFAULTS)) {
@@ -781,15 +1166,33 @@
   });
 
   (async () => {
-    const stored = await messenger.storage.local.get({ setup: null, uiTheme: "" });
+    const stored = await messenger.storage.local.get({ setup: null, uiTheme: "", setupGoto: null });
     setup = { mode: "new", wizard: false, steps: {}, answers: {}, ...(stored.setup || {}) };
     uiTheme = stored.uiTheme;
     // runtime.getPlatformInfo fehlt der Seite im Hub (eingebettet wie eine Optionsseite)
     platform = /^Win/.test(navigator.platform) ? "win" : /^Mac/.test(navigator.platform) ? "mac" : "linux";
-    await Promise.all([loadSearch(), loadHelper(), loadAi()]);
-    if (search?.enabled && !(search.wordIndex && search.total)) folderTotal = await countFolders().catch(() => null);
+    // Erst die schnellen, lokalen Werte; was über Netz oder andere Add-ons kommt (Suche während eines Neuaufbaus, ein Helper unter
+    // einer falschen Adresse, Ollama), höchstens 2,5 s abwarten – sonst blieb die Seite leer, bis alles geantwortet hatte (oder nie).
+    // Was später kommt, wird nachgetragen.
+    ai = { ...nbAI.DEFAULTS, ...(await messenger.storage.local.get(nbAI.DEFAULTS)) };
+    await loadLook();
+    const slow = Promise.all([
+      loadSearch().catch(() => {}),
+      loadHelper().catch(() => {}),
+      loadAi().catch(() => {}),
+    ]);
+    await Promise.race([slow, new Promise(r => setTimeout(r, 2500))]);
+    slow.then(() => {
+      maybeMeasure();
+      refresh();
+    });
+    if (search?.enabled && !(search.wordIndex && search.total)) countFolders().then(n => ((folderTotal = n), refresh())).catch(() => {});
     current = setup.wizard ? steps()[0] : null;
+    // direkt auf einen Schritt: setup.html?step=ai (Tests, Verweise) oder „Einrichten“ auf einer Einstellungsseite
+    const param = new URLSearchParams(location.search).get("step");
+    if (STEP_KEYS.includes(param)) current = param;
     render();
+    if (stored.setupGoto) await takeGoto(stored.setupGoto);
     maybeMeasure();
     poll();
   })();

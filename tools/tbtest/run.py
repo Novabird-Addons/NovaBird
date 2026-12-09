@@ -100,7 +100,7 @@ def main():
     ap.add_argument("--tb", required=True)
     ap.add_argument("--profile", required=True)
     ap.add_argument("--mbox", required=True)
-    ap.add_argument("--js", required=True)
+    ap.add_argument("--js", required=True, action="append", help="Testskript; mehrfach: nacheinander in derselben Sitzung (ein Dialog beendet ein Skript mit null, das nächste macht weiter)")
     ap.add_argument("--out")
     ap.add_argument("--shot")
     ap.add_argument("--log", help="Ausgabe von Thunderbird (Konsole) in diese Datei")
@@ -108,6 +108,7 @@ def main():
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--headed", action="store_true", help="mit Fenster (macOS in GitHub Actions: ohne Fenster öffnet das Hauptfenster nicht)")
     ap.add_argument("--env", action="append", default=[])
+    ap.add_argument("--ignore-prompts", action="store_true", help="Dialoge (Services.prompt) nicht von Marionette schließen lassen – das Testskript bedient sie selbst")
     ap.add_argument("xpis", nargs="*")
     a = ap.parse_args()
 
@@ -138,7 +139,10 @@ def main():
     try:
         m = Marionette(a.port, 120)  # Start und Einrichtung: höchstens 2 min je Schritt
         say("Marionette verbunden")
-        m.call("WebDriver:NewSession", {"capabilities": {"timeouts": {"script": a.timeout * 1000}}})
+        caps = {"timeouts": {"script": a.timeout * 1000}}
+        if a.ignore_prompts:
+            caps["unhandledPromptBehavior"] = "ignore"
+        m.call("WebDriver:NewSession", {"capabilities": {"alwaysMatch": caps} if a.ignore_prompts else caps})
         say("Sitzung steht")
         m.call("WebDriver:SetTimeouts", {"script": a.timeout * 1000})
         m.call("Marionette:SetContext", {"value": "chrome"})
@@ -157,8 +161,13 @@ def main():
             say("Fensterwahl nicht möglich:", e)
         m.sock.settimeout(a.timeout)
         say("Testskript läuft")
-        with open(a.js, encoding="utf-8") as f:
-            res = m.call("WebDriver:ExecuteAsyncScript", {"script": f.read(), "args": [], "newSandbox": False}).get("value")
+        for i, js in enumerate(a.js):
+            if i:
+                time.sleep(2)  # ein offener Dialog (der Grund für mehrere Skripte) wird inzwischen vom Testskript bedient
+            with open(js, encoding="utf-8") as f:
+                res = m.call("WebDriver:ExecuteAsyncScript", {"script": f.read(), "args": [], "newSandbox": False}).get("value")
+            if len(a.js) > 1:
+                say(f"Skript {i + 1}/{len(a.js)}:", "null (Dialog)" if res is None else "Ergebnis")
         say("Testskript fertig")
         if a.shot:
             png = m.call("WebDriver:TakeScreenshot", {"full": False, "hash": False})["value"]

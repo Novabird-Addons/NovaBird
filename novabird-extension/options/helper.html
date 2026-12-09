@@ -66,6 +66,7 @@
   <div class="card state" id="state">
     <span class="dot" aria-hidden="true"></span>
     <div class="txt"><b id="stateTitle"></b><span class="sub" id="stateSub"></span></div>
+    <button type="button" id="guideBtn" hidden></button>
     <button type="button" id="openWeb" hidden></button>
     <button type="button" id="disconnect" hidden></button>
   </div>
@@ -122,6 +123,8 @@
       <p class="sub" id="pairText"></p>
       <div class="sas" id="pairSas"></div>
       <div class="row"><span class="note" id="pairNote"></span> <button type="button" class="primary" id="pairConfirm" hidden></button> <button type="button" id="pairCancel"></button></div>
+      <!-- nach der Kopplung: gleich mitnutzen für Suche und KI (ein Klick statt zwei Haken weiter oben) -->
+      <div id="pairUse" hidden></div>
     </div>
     <p class="sub" id="manualTitle"></p>
     <p class="sub" id="connText"></p>
@@ -136,6 +139,7 @@
   <script src="../shared/hubnote.js"></script>
   <script src="../shared/nbnet.js"></script>
   <script src="../ai/ai.js"></script>
+  <script src="pairing.js"></script>
   <script src="helper.js"></script>
 </body>
 </html>

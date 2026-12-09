@@ -87,7 +87,7 @@ export default {
         until: `${B}(?:jusqu['’]\\s*(?:à|a|au|en)|avant)\\s+(?:le\\s+|fin\\s+)?(${ANCHOR})${E}`,
         monthIn: `${B}(?:(?:en|durant|pendant|dans|au\\s+mois\\s+de|au\\s+mois\\s+d['’]|de|du|d['’])\\s*(${MONTH})(?:\\s+((?:19|20)\\d{2}))?|(${MONTH})\\s+((?:19|20)\\d{2}))${E}`,
         onDate: `${B}(?:le\\s+|du\\s+)?(${NUMDATE}|\\d{4}-\\d{2}-\\d{2})(?![\\p{L}\\p{N}])`,
-        year: `${B}(?:(?:en|de|dans|durant|l['’]année)\\s+)?((?:19|20)\\d{2})${E}`,
+        year: `${B}(?:(?:en|de|dans|durant|l['’]année)\\s+)?((?<!\\d[-./])(?:19|20)\\d{2})${E}(?![-./]\\d)`, // nicht Teil einer Nummer wie 2026-4711
       },
       attach: {
         without: `${B}sans\\s+(?:une?\\s+|de\\s+)?${ATT}${E}`,

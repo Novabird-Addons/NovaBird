@@ -29,6 +29,7 @@
     .st-kpi span { font-size: 0.85em; opacity: .7; display: block; }
     .st-kpi b { font-size: 1.7em; font-weight: 600; display: block; }
     .st-acc { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+    button.primary { background: AccentColor; color: AccentColorText; border: 1px solid AccentColor; border-radius: 0.3em; }
     .st-ah { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .st-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
     .st-am { margin-inline-start: auto; display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9em; opacity: .85; }
@@ -344,6 +345,13 @@
   <section id="aiTab" hidden>
     <h3 id="aiTitle"></h3>
     <p id="aiDesc" class="st-sub"></p>
+    <!-- Noch nicht eingerichtet: Assistent (Hub „Start“, Schritt KI) oder von Hand -->
+    <div class="st-acc" id="aiSetupBox" hidden>
+      <p id="aiSetupText" class="st-sub" style="margin:0 0 0.6em"></p>
+      <button type="button" id="aiSetupBtn" class="primary"></button>
+      <button type="button" id="aiManualBtn"></button>
+    </div>
+    <div id="aiManual">
     <label><input type="checkbox" id="aiEnabled"> <span id="aiEnabledLabel"></span></label>
     <div id="aiBody">
     <!-- Rechnet der NovaBird Helper (Reiter „NovaBird Helper“), steht hier nur, wie es läuft; sonst der eigene Server -->
@@ -411,6 +419,7 @@
     </details>
     <p id="aiNote" class="st-sub"></p>
     </div>
+    </div>
   </section>
 
   <section id="screenTab" hidden>
@@ -468,6 +477,7 @@
   <script src="../shared/nbnet.js"></script>
   <script src="../ai/ai.js"></script>
   <script src="defaults.js"></script>
+  <script src="sketches.js"></script>
   <script src="options.js"></script>
   <script src="looks.js"></script>
   <script src="../updates/updates.js"></script>

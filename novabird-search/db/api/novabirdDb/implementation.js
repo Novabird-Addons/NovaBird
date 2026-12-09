@@ -87,6 +87,9 @@ var novabirdDb = class extends ExtensionCommon.ExtensionAPI {
         });
         conn = await Sqlite.wrapStorageConnection({ connection: raw });
         this.fts5Loaded = true;
+        // Der Wrapper schließt die Verbindung darunter beim close() nicht: selbst schließen (closeConnection), sonst bleibt die
+        // Datei unter Windows gesperrt und Neuaufbau/Löschen scheitern („Could not move … NS_ERROR_FILE_IS_LOCKED“)
+        this.raw = raw;
       } catch (e) {
         console.warn("[novabird-db] FTS5 konnte nicht geladen werden, nutze FTS4:", e);
         try {
@@ -157,6 +160,22 @@ var novabirdDb = class extends ExtensionCommon.ExtensionAPI {
         /* Datei beschädigt oder meta fehlt: egal */
       }
       await conn.close();
+    }
+    const raw = this.raw;
+    this.raw = null;
+    if (raw) {
+      await new Promise((resolve) => {
+        try {
+          raw.asyncClose(() => resolve());
+        } catch {
+          try {
+            raw.close();
+          } catch {
+            /* schon geschlossen */
+          }
+          resolve();
+        }
+      });
     }
   }
 

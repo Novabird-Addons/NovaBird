@@ -24,8 +24,10 @@ Start menu entry **"NovaBird Helper (Netz)"** – if it is already running, the 
 ## 2. Connect Thunderbird (on every PC, including the Helper PC itself)
 
 1. **On the Helper:** web interface → **PCs** → **"Start pairing mode"**. It runs for 5 minutes.
-2. **In Thunderbird:** Settings → NovaBird → AI → **NovaBird Helper** → "Connect" → **"Search the network for a helper"** →
+2. **In Thunderbird:** Settings → NovaBird → **Helper & sharing** → "Connect" → **"Search the network for a helper"** →
    **"Pair"**. In the field "Name of this PC" further down you can first enter a name for the list of PCs.
+   Or in the setup assistant (Settings → NovaBird → **Start**): step *Meaning search* → "NovaBird Helper" → "Yes, it is
+   running" → "Search the network for a helper" – afterwards the search computes in the helper right away.
 3. Thunderbird shows a **6-digit number**:
 
    ![Thunderbird: number while pairing](images/helper-tb-pair-en.png)

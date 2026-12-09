@@ -42,16 +42,17 @@ export function clearCompoundCache() {
   scans = new WeakMap();
 }
 
-export async function compoundsOf(db, term, { max = MAX_EXPANSIONS, now = Date.now(), table = VOCAB_VIEW } = {}) {
+export async function compoundsOf(db, term, { max = MAX_EXPANSIONS, now = Date.now(), table = VOCAB_VIEW, minDoc = 2 } = {}) {
   const t = norm(term);
   if (t.length < MIN_LEN || !/^[\p{L}\p{N}]+$/u.test(t)) return [];
   const src = sourceOf(table);
-  const key = `${src}|${t}|${max}`;
+  const md = minDoc === 1 ? 1 : 2; // 1: auch Wörter aus nur einer Mail (nur bei 0 Treffern, siehe search.js)
+  const key = `${src}|${t}|${max}|${md}`;
   let cache = caches.get(db);
   if (!cache) caches.set(db, (cache = new Map()));
   const hit = cache.get(key);
   if (hit && now - hit.at < CACHE_TTL_MS) return hit.list;
-  const list = await computeCompounds(db, src, t, max, now);
+  const list = await computeCompounds(db, src, t, max, now, md);
   cache.set(key, { at: now, list });
   if (cache.size > 500) cache.delete(cache.keys().next().value);
   return list;
@@ -61,39 +62,39 @@ export async function compoundsOf(db, term, { max = MAX_EXPANSIONS, now = Date.n
  * Wörter der Wortliste (doc ≥ 2), die t enthalten und NICHT mit t beginnen, häufigste zuerst (bei Gleichstand alphabetisch),
  * höchstens limit. Nutzt die Wörter eines kürzeren, zwischengespeicherten Tippstands, wenn es einen gibt.
  */
-async function candidates(db, src, t, limit, now) {
+async function candidates(db, src, t, limit, now, md = 2) {
   let store = scans.get(db);
   if (!store) scans.set(db, (store = new Map()));
   let base = null;
   for (const v of store.values()) {
-    if (v.src === src && now - v.at < CACHE_TTL_MS && t.includes(v.t) && (!base || v.t.length > base.t.length)) base = v;
+    if (v.src === src && v.md === md && now - v.at < CACHE_TTL_MS && t.includes(v.t) && (!base || v.t.length > base.t.length)) base = v;
   }
   let words;
   if (base) {
     words = base.rows.filter((r) => r.term.includes(t));
   } else {
     const rows = await db.select(
-      `SELECT term, doc FROM ${src} WHERE term LIKE ? AND doc >= 2 ORDER BY doc DESC, term LIMIT ?`,
-      [`%${t}%`, SCAN_MAX + 1],
+      `SELECT term, doc FROM ${src} WHERE term LIKE ? AND doc >= ? ORDER BY doc DESC, term LIMIT ?`,
+      [`%${t}%`, md, SCAN_MAX + 1],
       ["term", "doc"],
     );
     if (rows.length > SCAN_MAX) {
       // sehr viele Wörter (kurzer, häufiger Begriff): nicht zwischenspeichern, gezielt abfragen
       return db.select(
-        `SELECT term, doc FROM ${src} WHERE term LIKE ? AND substr(term, 1, ?) <> ? AND doc >= 2 ORDER BY doc DESC, term LIMIT ?`,
-        [`%${t}%`, t.length, t, limit],
+        `SELECT term, doc FROM ${src} WHERE term LIKE ? AND substr(term, 1, ?) <> ? AND doc >= ? ORDER BY doc DESC, term LIMIT ?`,
+        [`%${t}%`, t.length, t, md, limit],
         ["term", "doc"],
       );
     }
     words = rows;
-    store.set(`${src}|${t}`, { src, t, at: now, rows });
+    store.set(`${src}|${t}|${md}`, { src, t, md, at: now, rows });
     if (store.size > 50) store.delete(store.keys().next().value);
   }
   return words.filter((r) => !r.term.startsWith(t)).slice(0, limit);
 }
 
-async function computeCompounds(db, src, t, max, now) {
-  const rows = await candidates(db, src, t, max * 4, now);
+async function computeCompounds(db, src, t, max, now, md = 2) {
+  const rows = await candidates(db, src, t, max * 4, now, md);
   // Nur echte Zusammensetzungen: Der Vorsatz (Teil vor dem Suchbegriff) muss selbst ein Wort der Wortliste sein.
   // Das blendet Zufallstreffer aus („meldung“ → anmeldung), ohne ein Wörterbuch zu brauchen.
   const cand = rows.map((r) => ({ term: r.term, pres: new Set() }));
@@ -118,7 +119,7 @@ async function computeCompounds(db, src, t, max, now) {
   const known = new Set();
   for (let i = 0; i < all.length; i += 400) {
     const part = all.slice(i, i + 400);
-    const rows = await db.select(`SELECT term FROM ${src} WHERE term IN (${part.map(() => "?").join(",")}) AND doc >= 2`, part, ["term"]);
+    const rows = await db.select(`SELECT term FROM ${src} WHERE term IN (${part.map(() => "?").join(",")}) AND doc >= ?`, [...part, md], ["term"]);
     rows.forEach((r) => known.add(r.term));
   }
   const isWord = (w, depth = 0) => {
@@ -136,14 +137,14 @@ async function computeCompounds(db, src, t, max, now) {
 }
 
 /** Kopie der Anfrage, bei der jede ODER-Gruppe der Suchbegriffe um passende Komposita erweitert ist. */
-export async function expandCompounds(db, caps, query) {
+export async function expandCompounds(db, caps, query, { minDoc = 2 } = {}) {
   if (caps.ftsMode === "fts4" || !query.terms?.length) return query;
   const table = caps.vocabWords ? VOCAB_TABLE : VOCAB_VIEW;
   const terms = [];
   let changed = false;
   for (const group of query.terms) {
     const extra = new Set();
-    for (const t of group) for (const c of await compoundsOf(db, t, { table })) extra.add(c);
+    for (const t of group) for (const c of await compoundsOf(db, t, { table, minDoc })) extra.add(c);
     const have = new Set(group.map((x) => norm(x)));
     const add = [...extra].filter((c) => !have.has(c));
     if (add.length) changed = true;
@@ -161,7 +162,9 @@ export async function refreshVocabWords(db) {
   await db.batch([
     { sql: `CREATE TABLE IF NOT EXISTS ${VOCAB_TABLE} (term TEXT PRIMARY KEY, doc INTEGER NOT NULL) WITHOUT ROWID`, params: [] },
     { sql: `DELETE FROM ${VOCAB_TABLE}`, params: [] },
-    { sql: `INSERT INTO ${VOCAB_TABLE}(term, doc) SELECT term, doc FROM ${VOCAB_VIEW} WHERE doc >= 2`, params: [] },
+    // doc ≥ 2 für die normale Suche; dazu Wörter aus nur einer Mail, wenn sie wie Wörter aussehen (5–30 Buchstaben, keine Ziffern):
+    // für Wortmitte und Tippfehler bei 0 Treffern (seltene Wörter, search.js). Zufallsketten (Base64, IDs) bleiben draußen.
+    { sql: `INSERT INTO ${VOCAB_TABLE}(term, doc) SELECT term, doc FROM ${VOCAB_VIEW} WHERE doc >= 2 OR (doc = 1 AND length(term) BETWEEN 5 AND 30 AND term NOT GLOB '*[0-9]*')`, params: [] },
     { sql: "INSERT OR REPLACE INTO meta(key, value) VALUES ('vocab_words_at', ?)", params: [String(Date.now())] },
   ]);
   clearCompoundCache();

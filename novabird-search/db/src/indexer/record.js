@@ -1,7 +1,8 @@
 // Abbildung der Betterbird-Objekte (MessageHeader, MailFolder, Anhänge)
 // auf den Index-Datensatz. Reine Funktionen -> in Node testbar.
 
-import { cleanBody } from "../text/clean.js";
+import { cleanBody, splitBody } from "../text/clean.js";
+import { numberTokens } from "../text/numbers.js";
 
 /** "Jonas Müller <jonas@x.de>" -> { name, email } */
 export function parseAddress(s) {
@@ -114,7 +115,11 @@ export function quickHash(s) {
 export function toRecord(header, { content = {}, attachments = [], tagNames = new Map(), attachmentText = "", refs } = {}) {
   const author = parseAddress(header.author);
   const recipients = [...(header.recipients ?? []), ...(header.ccList ?? [])].join(", ");
-  const body = cleanBody(content);
+  const own = cleanBody(content); // eigener Text wie bisher: Prüfsumme, Textanfang (Konversation)
+  // Index: eigener Text + Weitergeleitetes; Zitate und Signatur nachrangig (more_fts); Nummern zusammengezogen
+  const parts = splitBody(content, { subject: header.subject });
+  const body = [parts.own, parts.forwarded].filter(Boolean).join("\n\n");
+  const quoted = [parts.quoted, parts.signature].filter(Boolean).join("\n\n");
   const real = attachments.filter((a) => a && a.name);
   const types = [...new Set(real.map(attachmentTypeOf))];
   return {
@@ -135,9 +140,11 @@ export function toRecord(header, { content = {}, attachments = [], tagNames = ne
     isRead: Boolean(header.read),
     isFlagged: Boolean(header.flagged),
     body,
+    quoted,
+    nums: numberTokens([header.subject ?? "", body, quoted].join("\n")),
     attachmentText,
-    bodyHash: quickHash(body),
-    snippet: snippetOf(body),
+    bodyHash: quickHash(own),
+    snippet: snippetOf(own),
     subjectKey: subjectKey(header.subject),
     refs: refs === undefined ? undefined : normalizeRefs(refs, header.headerMessageId),
   };

@@ -7,6 +7,8 @@ Eine Suchleiste statt zwei für **Betterbird** / Thunderbird ESR (ab 128): erset
 - **Zahnrad-Menü:** Von / An / Betreff / Nachricht, Mit Anhang, Nur ungelesen, Papierkorb, Spam. **Zeitfenster-Chips:** Alle, Heute, 3, 7, 30 Tage.
 - **Kurzschreibweise:** `von:` `an:` `betreff:` `text:` `anh:ja` `seit:7t` `bis:` `ungelesen` `markiert` `hier` (auch `from:`/`to:`, `de:`/`à:`/`objet:`, `para:`/`asunto:` …); Datum als 2026-01-31, 31.01.2026 oder relativ (7t, 3w, 6m, 1j). Mit dem eigenen Suchindex auch Sätze wie „Rechnungen von Petra aus den letzten 6 Monaten“.
 - **„Meinten Sie …?“** bei 0 Treffern, **Suchverlauf** (einzeln löschbar), **Strg+K** springt ins Feld.
+- **Wenn nichts oder wenig passt:** Enthält keine Mail alle Wörter, zeigt die Leiste die Treffer, denen genau ein Wort fehlt, und nennt das Wort. Unter „Verstanden:“ stehen bei wenigen Treffern Knöpfe „Mehr Treffer: im Papierkorb/Spam · außerhalb des Zeitfensters · in anderen Ordnern · in allen Feldern“ (ein Klick schaltet um) und ein Hinweis, wenn Mails im durchsuchten Bereich nur mit Kopfdaten im Index sind.
+- **Gefunden wird auch:** weitergeleiteter Inhalt, zitierter Text und Signaturen (nachrangig), Nummern in jeder Schreibweise („99-123-456“ = „99123456“, Telefonnummern mit +49 oder 0), Wörter, die nur in einer Mail vorkommen, und Text aus Anhängen (PDF, Word, Excel, PowerPoint, LibreOffice, RTF, Text).
 - **Enter** fragt (merkbar): *Filtern* (Treffer in neuem Tab, dort weiter eingrenzen) oder *Auswerten* (Analyseseite mit Zeitleiste, Filtern und Vorschau).
 - **Gemeinsame Ordner:** Gemeinsamer Eingang, Alle ungelesenen, Wiedervorlage; Rechtsklick „Alle als gelesen markieren“.
 - **Mehrere Hauptfenster** (je Fenster eigene Suche), Farben folgen dem Theme (hell/dunkel).

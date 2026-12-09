@@ -1,10 +1,11 @@
 // Suchindex von NovaBird-Search (bis 1.x eigenes Add-on NovaBird-DB, dessen ID das gemeinsame Add-on behält).
 // Indexer, Suche, Wartung und Schnittstelle für die Suchleiste (direkt) und andere Add-ons (NovaBird-Conversation).
 import { createExperimentAdapter } from "./src/db/adapter.js";
-import { migrate, resetTermsTables, createAuthorIndex } from "./src/db/schema.js";
+import { migrate, resetTermsTables, createAuthorIndex, createAttachIndex } from "./src/db/schema.js";
 import * as repo from "./src/db/repository.js";
 import { Indexer } from "./src/indexer/indexer.js";
-import { search, filterIds, clearCompoundCache, refreshVocabWords, vocabWordsBuiltAt, fuseBest, bestThenDate, sortSemByAge } from "./src/search.js";
+import { AttachWorker, attachPass, attachStats } from "./attach/reader.js";
+import { search, searchHints, filterIds, clearCompoundCache, refreshVocabWords, vocabWordsBuiltAt, fuseBest, bestThenDate, sortSemByAge } from "./src/search.js";
 import { removeChip } from "./src/parser/chips.js";
 import { TEXT_NORM_VERSION } from "./src/util/normalize.js";
 import { CONV_DATA_VERSION } from "./src/db/schema.js";
@@ -58,6 +59,7 @@ const LOG_MAX = 2000;
 
 // Zusammensetzungen: "query" = Wortlisten-Erweiterung bei der Suche (Standard), "index" = Zerlegung beim Indexieren (terms_de)
 let compoundMode = "query";
+let attachText = true; // Text aus Anhängen lesen (Einstellung „Anhänge durchsuchen“, Standard an)
 // Sprachen des Parsers für Freitext („Rechnungen von Jonas letzte Woche“): Standard = Sprache der Oberfläche plus Englisch, einstellbar
 const PARSER_LANGS = ["de", "en", "fr", "es"];
 const uiLang = () => (messenger.i18n.getUILanguage() || "en").toLowerCase();
@@ -78,7 +80,8 @@ function sanitizeLangs(list) {
 }
 
 async function loadSettings() {
-  const s = await messenger.storage.local.get({ includeFolders: null, includeAccounts, logSearches, debugLog, compoundMode: "query", parserLangs: null });
+  const s = await messenger.storage.local.get({ includeFolders: null, includeAccounts, logSearches, debugLog, compoundMode: "query", parserLangs: null, attachText: true });
+  attachText = s.attachText !== false;
   logSearches = s.logSearches;
   debugLog = Boolean(s.debugLog);
   parserLangs = sanitizeLangs(s.parserLangs) ?? defaultParserLangs();
@@ -544,6 +547,63 @@ async function buildAuthorIndex() {
 }
 setInterval(() => buildAuthorIndex().catch(() => {}), 10 * 60_000);
 
+// Anhang-Durchgang (attach/reader.js): Text aus Anhängen lokal gespeicherter Mails, neueste zuerst, nur im Leerlauf (≥ 60 s ohne
+// Eingabe), seriell mit dem Schreiben des Indexers. Solange es offene Mails gibt, alle 30 s ein Paket, sonst alle 5 Minuten nachsehen.
+let attachBusy = false;
+let attachWorker = null;
+let attachTimer = null;
+let attachIndexReady = false; // Teilindex für offene Anhänge in dieser Sitzung angelegt
+let attachFailedAt = 0; // letzter Worker-Fehler (dann eine Stunde Pause)
+async function attachTick(force = false) {
+  clearTimeout(attachTimer);
+  let left = false;
+  try {
+    if (!caps?.attachFts || !attachText || !indexer || brokenInfo || !initialDone || attachBusy) return;
+    if (status.phase === "folder" || status.phase === "stopped") return;
+    if (!force) {
+      let idle = null;
+      try {
+        idle = await db.idleSeconds();
+      } catch {
+        /* ohne Leerlauferkennung: nicht im Hintergrund */
+      }
+      if (!(typeof idle === "number" && idle >= TIMING.idleNeeded)) {
+        left = true;
+        return;
+      }
+    }
+    attachBusy = true;
+    if (!attachIndexReady) {
+      await indexer.enqueue(() => createAttachIndex(db)); // Teilindex erst jetzt (nicht beim Start)
+      attachIndexReady = true;
+    }
+    attachWorker ??= new AttachWorker(messenger.runtime.getURL("db/attach/worker.js"));
+    const api = {
+      resolveMessages: (items) => messenger.novabirdDb.resolveMessages(items),
+      listAttachments: (id) => messenger.messages.listAttachments(id),
+      getAttachmentFile: (id, part) => messenger.messages.getAttachmentFile(id, part),
+    };
+    const r = await attachPass(db, api, attachWorker, (stmts) => indexer.enqueue(() => db.batch(stmts)), {
+      log: dlog,
+      shouldStop: () => !attachText || status.phase === "folder" || status.phase === "stopped" || Boolean(brokenInfo),
+    });
+    left = r.left;
+    if (r.failed) {
+      // Worker geht gerade nicht (pdf.js nicht ladbar …): Mails bleiben offen, neuer Versuch erst in einer Stunde
+      attachFailedAt = Date.now();
+      dlog.warn(L("[novabird-db] Anhänge: Lesen ging nicht, neuer Versuch in einer Stunde", "[novabird-db] Attachments: reading failed, next try in an hour"));
+    }
+    if (r.read && debugLog) dlog.info(L(`[novabird-db] Anhänge: ${r.done} Mails, ${r.read} Anhänge gelesen`, `[novabird-db] Attachments: ${r.done} mails, ${r.read} attachments read`));
+  } catch (e) {
+    dlog.error(L("[novabird-db] Anhänge", "[novabird-db] Attachments"), e);
+  } finally {
+    attachBusy = false;
+    const failedRecently = Date.now() - attachFailedAt < 60 * 60_000;
+    attachTimer = setTimeout(() => attachTick().catch(() => {}), failedRecently ? 60 * 60_000 : left ? 30_000 : 5 * 60_000);
+  }
+}
+attachTimer = setTimeout(() => attachTick().catch(() => {}), 3 * 60_000);
+
 // Ein Lauf zur Zeit: ein zweiter Aufruf (Doppelklick auf „Fortsetzen“, Saat-Durchgang während des Laufs) wartet auf den
 // laufenden statt jeden Ordner parallel ein zweites Mal durchzugehen
 let runningIndex = null;
@@ -669,6 +729,8 @@ async function fullStatus() {
     termsFts: Boolean(caps?.termsFts),
     termsVocab: termsVocab?.size ?? 0,
     vocabWords: Boolean(caps?.vocabWords),
+    attachText,
+    attach: caps?.attachFts ? await attachStats(db).catch(() => null) : null,
     logSearches,
     debugLog,
     lastCatchUp,
@@ -820,6 +882,12 @@ messenger.runtime.onMessage.addListener((msg) => {
         return externalStatus();
       case "novabird-db:setCompoundMode":
         return setCompoundMode(msg.mode);
+      case "novabird-db:setAttachText": {
+        attachText = msg.on !== false;
+        await messenger.storage.local.set({ attachText });
+        if (attachText) setTimeout(() => attachTick(true).catch(() => {}), 1000);
+        return { ok: true, attachText };
+      }
       case "novabird-db:getEvents":
         return events.filter((e) => e.n > (Number(msg.since) || 0));
       case "novabird-db:clearEvents":
@@ -959,7 +1027,26 @@ function handleExternal(msg, senderId) {
           bestIds: res.bestIds ?? [],
           relevant: (res.relevant ?? []).map((r) => ({ header_msg_id: r.header_msg_id, folder_id: r.folder_id, date: r.date, score: r.score })),
           age: res.age, // { level, neutral }: dieselbe Abwertung älterer Mails für die Bedeutungstreffer
+          partial: res.partial ? { missing: res.partial.missing } : null, // 0 Treffer mit allen Wörtern: Treffer ohne je ein Wort
         };
+      }
+      case "hints": {
+        // „Warum nicht mehr?“: gäbe es Treffer im Papierkorb/Spam, außerhalb des Zeitfensters, in anderen Ordnern, in allen Feldern
+        const f = msg.filters && typeof msg.filters === "object" ? msg.filters : {};
+        const hints = await searchHints(db, caps, String(msg.text ?? ""), {
+          ...searchOptions,
+          includeTrash: Boolean(msg.includeTrash),
+          folderId: msg.folderId ? String(msg.folderId) : null,
+          fields: Array.isArray(msg.fields) ? msg.fields : null,
+          drop: Array.isArray(msg.drop) ? msg.drop.slice(0, 50).map(String) : [],
+          filters: {
+            unread: f.unread === true,
+            attachment: f.attachment === true,
+            dateFrom: Number.isFinite(Number(f.dateFrom)) && f.dateFrom != null ? Number(f.dateFrom) : undefined,
+            dateTo: Number.isFinite(Number(f.dateTo)) && f.dateTo != null ? Number(f.dateTo) : undefined,
+          },
+        });
+        return { ok: true, hints };
       }
       case "conversation": {
         // Konversation einer Nachricht aus dem Index (für den NovaBird-Conversation); nur bei nutzbarem Index

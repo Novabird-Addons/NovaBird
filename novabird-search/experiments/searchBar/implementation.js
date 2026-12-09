@@ -103,6 +103,7 @@ const DEFAULT_STRINGS = {
   openSettings: "Settings …",
   suggest: "Did you mean: {text}?",
   chipsLabel: "Understood:",
+  hintsLabel: "More results:",
   chipOff: "Click to ignore this part",
   chipOn: "Ignored – click to use it again",
   chipAmbiguous: "Several senders match",
@@ -125,7 +126,7 @@ const DEFAULT_STRINGS = {
 const DEFAULT_STATE = {
   scope: "all",
   from: true,
-  to: false,
+  to: true, // Empfänger immer mit abgleichen („müller rechnung ofen“ findet auch Mails an Müller)
   subject: true,
   body: true,
   attachment: false,
@@ -274,6 +275,12 @@ tr.card-layout.nbs-best-last td { padding-bottom: 0.35em; }
 #${ROOT_ID} .nbs-chips button.nbs-qchip.nbs-dropped .nbs-qchip-text { text-decoration: line-through; }
 #${ROOT_ID} .nbs-chips .nbs-qchip-text { overflow: hidden; text-overflow: ellipsis; }
 #${ROOT_ID} .nbs-chips .nbs-qchip-x { opacity: 0.7; }
+#${ROOT_ID} .nbs-hints { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em 0.3em; margin-top: 0.3em; }
+#${ROOT_ID} .nbs-hints[hidden] { display: none; }
+#${ROOT_ID} .nbs-hints button.nbs-hint { font: inherit; font-size: 0.85em; padding: 0.05em 0.6em; border: 1px dashed var(--nbs-line); border-radius: 999px;
+  background: transparent; color: inherit; cursor: pointer; }
+#${ROOT_ID} .nbs-hints button.nbs-hint:hover { border-style: solid; }
+#${ROOT_ID} .nbs-hints .nbs-hint-info { font-size: 0.85em; color: var(--nbs-menu-muted); }
 #${ROOT_ID} .nbs-chips button.nbs-qchip:hover .nbs-qchip-x { opacity: 1; }
 #${ROOT_ID}[data-refine] .nbs-chips { display: none !important; }
 #${ROOT_ID} .nbs-note { margin-inline-start: auto; font-size: 1.05em; font-weight: 700; color: #b3261e; padding: 1px 6px; }
@@ -1134,7 +1141,46 @@ var searchBar = class extends ExtensionCommon.ExtensionAPI {
         chipRow.hidden = false;
       };
 
-      root.append(field, suggestBtn, rangeRow, chipRow, scopeMenu, optMenu, histMenu);
+      // Hinweise „Mehr Treffer: im Papierkorb/Spam · außerhalb des Zeitfensters · …“: ein Klick schaltet die Leiste um und sucht neu
+      const hintRow = el("div", "nbs-hints");
+      hintRow.hidden = true;
+      root._setHints = hints => {
+        hintRow.replaceChildren();
+        if (!hints?.length || !input.value.trim()) {
+          hintRow.hidden = true;
+          return;
+        }
+        const label = el("span", "nbs-chips-label");
+        label.textContent = strings.hintsLabel;
+        hintRow.append(label);
+        for (const h of hints) {
+          if (h.id === "headers") {
+            const info = el("span", "nbs-hint-info");
+            info.textContent = h.label;
+            info.title = h.title || "";
+            hintRow.append(info);
+            continue;
+          }
+          const b = el("button", "nbs-hint");
+          b.type = "button";
+          b.textContent = h.label;
+          b.title = h.title || "";
+          b.addEventListener("click", () => {
+            const st = stateOf(root);
+            if (h.id === "trash") Object.assign(st, { trash: true, spam: true });
+            else if (h.id === "range") st.range = "all";
+            else if (h.id === "folder") st.scope = "all";
+            else if (h.id === "fields") Object.assign(st, { from: true, to: true, subject: true, body: true });
+            else return;
+            for (const r of roots()) if (r._nbsState === st || r === root) refresh(r);
+            emitQuery(root);
+          });
+          hintRow.append(b);
+        }
+        hintRow.hidden = false;
+      };
+
+      root.append(field, suggestBtn, rangeRow, chipRow, hintRow, scopeMenu, optMenu, histMenu);
 
       const closeMenus = () => {
         scopeMenu.hidden = true;
@@ -2510,6 +2556,9 @@ var searchBar = class extends ExtensionCommon.ExtensionAPI {
         },
         async setChips(barId, chips) {
           barOf(barId)?.root?._setChips?.(chips ?? []);
+        },
+        async setHints(barId, hints) {
+          barOf(barId)?.root?._setHints?.(hints ?? []);
         },
         async setSuggestion(barId, text) {
           for (const root of [barOf(barId)?.root].filter(Boolean)) {

@@ -4,6 +4,7 @@
 // Parameter übergeben.
 
 import { escapeLike, foldDe, norm, sanitizeTerm } from "../util/normalize.js";
+import { joinedNumber } from "../text/numbers.js";
 
 export const RESULT_COLUMNS = [
   "id", "header_msg_id", "account_id", "folder_id", "folder_name", "folder_type", "date",
@@ -134,6 +135,14 @@ export function buildSearchSql(q, caps, options = {}) {
   // Suchbegriffe: jede ODER-Gruppe muss treffen (Volltext ODER Teilwort im Betreff ODER Zerlegung terms_de)
   const TERMS_IN = "m.id IN (SELECT rowid FROM terms_fts WHERE terms_fts MATCH ?)";
   const termsOn = Boolean(termsIndex && caps.termsFts && mode === "fts5" && (!restrict || chosen.includes("body")));
+  // Zusatztexte (nachrangig, ohne bm25): Zitate/Signatur/Nummern (more_fts) und Anhang-Text (attach_fts) gehören zum „Text“
+  const bodyOn = mode === "fts5" && (!restrict || chosen.includes("body"));
+  const MORE_IN = "m.id IN (SELECT rowid FROM more_fts WHERE more_fts MATCH ?)";
+  const ATT_IN = "m.id IN (SELECT rowid FROM attach_fts WHERE attach_fts MATCH ?)";
+  const sideAlts = (expr) => [
+    ...(bodyOn && caps.moreFts ? [{ sql: MORE_IN, params: [expr] }] : []),
+    ...(bodyOn && caps.attachFts ? [{ sql: ATT_IN, params: [expr] }] : []),
+  ];
   for (const group of q.terms) {
     const raw = ftsGroup(group, mode);
     if (!raw) continue;
@@ -148,6 +157,7 @@ export function buildSearchSql(q, caps, options = {}) {
       if (like) alts.push({ sql: `(${like})`, params: likeParams.splice(0) });
     }
     if (termsOn) alts.push({ sql: TERMS_IN, params: [raw] });
+    alts.push(...sideAlts(raw));
     where.push(alts.length > 1 ? `(${alts.map((a) => a.sql).join(" OR ")})` : alts[0].sql);
     params.push(...alts.flatMap((a) => a.params));
   }
@@ -156,8 +166,12 @@ export function buildSearchSql(q, caps, options = {}) {
     if (!raw) continue;
     const expr = withCols(raw);
     positive.push(expr);
-    where.push(FTS_IN);
-    params.push(expr);
+    const alts = [{ sql: FTS_IN, params: [expr] }, ...sideAlts(raw)];
+    // Nummer („99-123-456“, „0170/1234567“): auch zusammengezogen, im Text oder in den Zusatzindizes (text/numbers.js)
+    const joined = mode === "fts5" ? joinedNumber(p) : null;
+    if (joined) alts.push({ sql: FTS_IN, params: [withCols(`"${joined}"*`)] }, ...sideAlts(`"${joined}"*`));
+    where.push(alts.length > 1 ? `(${alts.map((a) => a.sql).join(" OR ")})` : alts[0].sql);
+    params.push(...alts.flatMap((a) => a.params));
   }
   for (const t of q.subjectTerms) {
     const expr = ftsSubject(t, mode);

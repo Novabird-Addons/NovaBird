@@ -81,7 +81,7 @@ export default {
         until: `${B}(?:until|before|till|by)\\s+(?:the\\s+)?(?:end\\s+of\\s+)?(${ANCHOR})${E}`,
         monthIn: `${B}(?:(?:in|during|from|of)\\s+(?:the\\s+month\\s+of\\s+)?(${MONTH})(?:\\s+((?:19|20)\\d{2}))?|(${MONTH})\\s+((?:19|20)\\d{2}))${E}`,
         onDate: `${B}(?:on\\s+|from\\s+)?(${NUMDATE}|\\d{4}-\\d{2}-\\d{2})(?![\\p{L}\\p{N}])`,
-        year: `${B}(?:(?:in\\s+(?:the\\s+year\\s+)?|from|during|of)\\s+)?((?:19|20)\\d{2})${E}`,
+        year: `${B}(?:(?:in\\s+(?:the\\s+year\\s+)?|from|during|of)\\s+)?((?<!\\d[-./])(?:19|20)\\d{2})${E}(?![-./]\\d)`, // nicht Teil einer Nummer wie 2026-4711
       },
       attach: {
         without: `${B}without\\s+(?:an?\\s+)?${ATT}${E}`,

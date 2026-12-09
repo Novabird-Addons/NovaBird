@@ -13,6 +13,7 @@ CLAUDE.md
 
 # Laufzeit der semantischen Suche (tools/vendor-semantic.py legt sie an)
 novabird-search/semantic/lib/
+novabird-search/db/lib/
 
 # Build-Ausgabe des NovaBird Helpers
 novabird-helper/bin/

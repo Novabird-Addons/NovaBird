@@ -146,6 +146,7 @@ const TEXTS = {
     avSemHead: "Bedeutungssuche",
     avSemText: "Die Suche nach Bedeutung statt nur nach Wörtern gehört zu NovaBird-Search und hat ihre Einstellungen unter „Suche“ → „Bedeutungssuche“.",
     avNote: "Mailtext verlässt den Rechner nur an die oben gezeigte Adresse, und nur wenn du eine Funktion anstößt oder „Vorbereiten“ einschaltest.",
+    aiSetupText: "Die KI ist noch nicht eingerichtet. Der Assistent fragt, wo sie rechnen soll – im NovaBird Helper, mit Ollama auf diesem PC oder auf einem eigenen Server – und richtet sie gleich ein.", aiSetupBtn: "Einrichten", aiManualBtn: "Von Hand einstellen",
     aiTitle: "KI-Assistent",
     aiViaHelper: "Der KI-Assistent rechnet im NovaBird Helper ($1). Ein- und ausschalten, Sprachmodell und alles, was den Helper betrifft, stehen im Reiter „NovaBird Helper“; hier stehen nur die Funktionen.", aiOpenHelper: "Reiter „NovaBird Helper“ öffnen", aiHelperTip: "Ohne eigenen Server: Der NovaBird Helper bringt ein Sprachmodell mit, einzuschalten im Reiter „NovaBird Helper“.",
     aiDesc: "Fasst Nachrichten zusammen, übersetzt sie, findet Termine und Aufgaben (zum Prüfen im Termin-Dialog) und gibt mit „Was gibt's Neues?“ oben in der Leiste einen Überblick über die neuen Mails. Ohne „Vorbereiten“ (unten) geschieht nichts automatisch: Erst ein Klick auf „KI-Assistent“ in der Nachrichtenansicht oder auf „Was gibt's Neues?“ sendet Mailtexte an die Adresse unten. Gedacht für ein Modell auf dem eigenen Rechner (Ollama, NovaBird Helper) oder einen OpenAI-kompatiblen Dienst.",
@@ -444,6 +445,7 @@ const TEXTS = {
     avSemHead: "Meaning search",
     avSemText: "Searching by meaning instead of words belongs to NovaBird-Search and has its settings under “Search” → “Meaning search”.",
     avNote: "Mail text leaves this computer only to the address shown above, and only when you trigger a feature or enable “Prepare”.",
+    aiSetupText: "The AI is not set up yet. The assistant asks where it should compute – in the NovaBird Helper, with Ollama on this PC or on your own server – and sets it up right away.", aiSetupBtn: "Set up", aiManualBtn: "Set up manually",
     aiTitle: "AI assistant",
     aiViaHelper: "The AI assistant computes in the NovaBird Helper ($1). Switching it on or off, the language model and everything about the helper are in the “NovaBird Helper” tab; only the features are here.", aiOpenHelper: "Open the “NovaBird Helper” tab", aiHelperTip: "Without your own server: the NovaBird Helper brings a language model, switched on in the “NovaBird Helper” tab.",
     aiDesc: "Summarises and translates messages, finds appointments and tasks (to review in the event dialog) and, with “What's new?” in the toolbar, gives an overview of new mail. Without “Prepare” (below) nothing happens automatically: only a click on “AI assistant” in the message view or on “What's new?” sends mail text to the address below. Meant for a model on your own computer (Ollama, NovaBird Helper) or an OpenAI-compatible service.",
@@ -742,6 +744,7 @@ const TEXTS = {
     avSemHead: "Recherche par sens",
     avSemText: "La recherche par sens plutôt que par mots fait partie de NovaBird-Search ; ses réglages sont sous « Recherche » → « Recherche par sens ».",
     avNote: "Le texte des courriels ne quitte cet ordinateur que vers l’adresse indiquée ci-dessus, et seulement quand vous déclenchez une fonction ou activez « Préparer ».",
+    aiSetupText: "L’IA n’est pas encore configurée. L’assistant demande où elle doit calculer – dans le NovaBird Helper, avec Ollama sur ce PC ou sur votre propre serveur – et la configure aussitôt.", aiSetupBtn: "Configurer", aiManualBtn: "Régler à la main",
     aiTitle: "Assistant IA",
     aiViaHelper: "L’assistant IA calcule dans le NovaBird Helper ($1). L’activer ou le désactiver, le modèle de langage et tout ce qui concerne le Helper se trouvent dans l’onglet « NovaBird Helper » ; ici, seulement les fonctions.", aiOpenHelper: "Ouvrir l’onglet « NovaBird Helper »", aiHelperTip: "Sans serveur à vous : le NovaBird Helper fournit un modèle de langage, à activer dans l’onglet « NovaBird Helper ».",
     aiDesc: "Résume et traduit les messages, repère les rendez-vous et les tâches (à vérifier dans la fenêtre d’événement) et donne avec « Quoi de neuf ? » dans la barre un aperçu des nouveaux messages. Sans « Préparer » (ci-dessous), rien n’est automatique : seul un clic sur « Assistant IA » dans l’affichage du message ou sur « Quoi de neuf ? » envoie des textes à l’adresse ci-dessous. Prévu pour un modèle sur votre propre ordinateur (Ollama, NovaBird Helper) ou un service compatible OpenAI.",
@@ -1040,6 +1043,7 @@ const TEXTS = {
     avSemHead: "Búsqueda por significado",
     avSemText: "Buscar por significado en lugar de por palabras pertenece a NovaBird-Search; sus ajustes están en «Búsqueda» → «Búsqueda por significado».",
     avNote: "El texto de los correos solo sale de este equipo hacia la dirección mostrada arriba, y solo cuando inicias una función o activas «Preparar».",
+    aiSetupText: "La IA aún no está configurada. El asistente pregunta dónde debe calcular – en el NovaBird Helper, con Ollama en este PC o en su propio servidor – y la configura al momento.", aiSetupBtn: "Configurar", aiManualBtn: "Ajustar a mano",
     aiTitle: "Asistente IA",
     aiViaHelper: "El asistente IA calcula en el NovaBird Helper ($1). Activarlo o desactivarlo, el modelo de lenguaje y todo lo relativo al Helper están en la pestaña «NovaBird Helper»; aquí solo las funciones.", aiOpenHelper: "Abrir la pestaña «NovaBird Helper»", aiHelperTip: "Sin servidor propio: el NovaBird Helper trae un modelo de lenguaje, se activa en la pestaña «NovaBird Helper».",
     aiDesc: "Resume y traduce mensajes, encuentra citas y tareas (para revisarlas en la ventana de evento) y, con «¿Qué hay de nuevo?» en la barra, da un resumen del correo nuevo. Sin «Preparar» (abajo) nada ocurre automáticamente: solo un clic en «Asistente IA» en la vista del mensaje o en «¿Qué hay de nuevo?» envía textos a la dirección de abajo. Pensado para un modelo en su propio ordenador (Ollama, NovaBird Helper) o un servicio compatible con OpenAI.",
@@ -1317,64 +1321,23 @@ try {
 } catch {}
 showTab(VIEW_TAB || startTab);
 
-// Skizzen der drei Stile der Nachrichtenliste
-function listSvg(style) {
-  let o = `<rect x="1.5" y="1.5" width="117" height="77" rx="5" class="fr"/>`;
-  for (let i = 0; i < 3; i++) {
-    const y = style === "clear" ? 8 + i * 15 : 7 + i * 24;
-    if (style === "soft") {
-      o += `<rect x="6" y="${y}" width="108" height="20" rx="5" class="fr"/><circle cx="17" cy="${y + 10}" r="5" class="${i === 0 ? "accl" : "band"}"/>`;
-      o += `<rect x="27" y="${y + 3}" width="${40 + i * 6}" height="3.5" rx="1.7" class="bar"/><rect x="95" y="${y + 3}" width="12" height="3" rx="1.5" class="bar" fill-opacity=".18"/>`;
-      o += `<rect x="27" y="${y + 9}" width="${60 - i * 8}" height="3" rx="1.5" class="bar" fill-opacity=".45"/><rect x="27" y="${y + 14}" width="${70 + i * 4}" height="2.5" rx="1.2" class="bar" fill-opacity=".18"/>`;
-    } else if (style === "thread") {
-      o += `<line x1="30" y1="${y - 4}" x2="30" y2="${y + 24}" class="fr" stroke-opacity=".5"/><circle cx="30" cy="${y + 8}" r="3" class="${i === 0 ? "acc" : "band"}"/>`;
-      o += `<rect x="6" y="${y + 5}" width="14" height="3" rx="1.5" class="bar" fill-opacity=".3"/><rect x="6" y="${y + 11}" width="10" height="2.5" rx="1.2" class="bar" fill-opacity=".2"/>`;
-      o += `<rect x="38" y="${y}" width="76" height="20" rx="5" class="fr"/><rect x="43" y="${y + 4}" width="${34 + i * 6}" height="3.5" rx="1.7" class="bar"/><rect x="43" y="${y + 11}" width="${54 - i * 6}" height="3" rx="1.5" class="bar" fill-opacity=".45"/>`;
-    } else if (style === "clear") {
-      o += `<line x1="2" y1="${y + 12}" x2="118" y2="${y + 12}" class="fr" stroke-opacity=".25"/>`;
-      if (i === 0) o += `<rect x="2" y="${y}" width="2" height="12" class="acc"/>`;
-      o += `<rect x="8" y="${y + 4}" width="26" height="3.5" rx="1.7" class="bar"/><rect x="40" y="${y + 4}" width="${34 - i * 4}" height="3.5" rx="1.7" class="bar" fill-opacity=".4"/><rect x="${78 - i * 4}" y="${y + 4.2}" width="24" height="3" rx="1.5" class="bar" fill-opacity=".18"/><rect x="104" y="${y + 4}" width="10" height="3" rx="1.5" class="bar" fill-opacity=".18"/>`;
-    } else {
-      o += `<rect x="6" y="${y}" width="108" height="20" rx="5" class="fr"/><rect x="11" y="${y + 4}" width="${36 + i * 6}" height="3.5" rx="1.7" class="bar"/><rect x="11" y="${y + 11}" width="${64 - i * 6}" height="3" rx="1.5" class="bar" fill-opacity=".45"/><rect x="92" y="${y + 4}" width="16" height="3" rx="1.5" class="bar" fill-opacity=".18"/>`;
-    }
-  }
-  return `<svg viewBox="0 0 120 80" role="img" aria-label="${style}" style="width:120px">${o}</svg>`;
-}
-
-// Skizzen für Dichte und Kontofarbe
-function denSvg(kind) {
-  let o = `<rect x="1.5" y="1.5" width="117" height="77" rx="5" class="fr"/>`;
-  const h = { airy: 24, normal: 17, compact: 9 }[kind], n = Math.floor(70 / h);
-  for (let i = 0; i < n; i++) {
-    const y = 6 + i * h;
-    if (kind === "compact") {
-      o += `<line x1="2" y1="${y + h}" x2="118" y2="${y + h}" class="fr" stroke-opacity=".25"/><rect x="8" y="${y + 3}" width="22" height="3" rx="1.5" class="bar"/><rect x="36" y="${y + 3}" width="${40 - (i % 3) * 6}" height="3" rx="1.5" class="bar" fill-opacity=".4"/><rect x="100" y="${y + 3}" width="12" height="3" rx="1.5" class="bar" fill-opacity=".18"/>`;
-    } else {
-      o += `<rect x="6" y="${y}" width="108" height="${h - 3}" rx="4" class="fr"/>`;
-      if (kind === "airy") o += `<circle cx="17" cy="${y + 10}" r="5" class="band"/>`;
-      const x = kind === "airy" ? 27 : 12;
-      o += `<rect x="${x}" y="${y + 4}" width="${40 + (i % 3) * 6}" height="3.5" rx="1.7" class="bar"/><rect x="${x}" y="${y + 10}" width="${56 - (i % 3) * 8}" height="3" rx="1.5" class="bar" fill-opacity=".45"/>`;
-      if (kind === "airy") o += `<rect x="${x}" y="${y + 15}" width="${66 + (i % 3) * 4}" height="2.5" rx="1.2" class="bar" fill-opacity=".18"/>`;
-    }
-  }
-  return `<svg viewBox="0 0 120 80" role="img" aria-label="${kind}" style="width:120px">${o}</svg>`;
-}
-const ACCT_COLORS = ["#378ADD", "#1D9E75", "#D85A30"];
-function acctSvg(kind) {
-  let o = `<rect x="1.5" y="1.5" width="117" height="47" rx="5" class="fr"/>`;
-  for (let i = 0; i < 3; i++) {
-    const y = 5 + i * 14, c = ACCT_COLORS[i];
-    o += `<rect x="6" y="${y}" width="108" height="12" rx="3" class="fr" stroke-opacity=".25"/>`;
-    if (kind === "bar") o += `<rect x="6" y="${y}" width="3" height="12" fill="${c}"/>`;
-    if (kind === "ring") o += `<circle cx="16" cy="${y + 6}" r="4" fill="none" stroke="${c}" stroke-width="1.8"/>`;
-    if (kind === "dot") o += `<circle cx="14" cy="${y + 6}" r="2.6" fill="${c}"/><rect x="19" y="${y + 4.5}" width="14" height="3" rx="1.5" class="bar" fill-opacity=".3"/>`;
-    const x = kind === "dot" ? 38 : 24;
-    o += `<rect x="${x}" y="${y + 4.5}" width="${46 - i * 6}" height="3" rx="1.5" class="bar"/><rect x="98" y="${y + 4.5}" width="10" height="3" rx="1.5" class="bar" fill-opacity=".18"/>`;
-  }
-  return `<svg viewBox="0 0 120 52" role="img" aria-label="${kind}" style="width:120px">${o}</svg>`;
-}
+// Skizzen der Nachrichtenliste (listSvg, denSvg, acctSvg): options/sketches.js, auch im Einrichtungs-Assistenten
 
 const save = patch => messenger.storage.local.set(patch);
+// Reiter in Einstellungen → NovaBird öffnen. In den Seiten, die der Hub einbettet, fehlt das Experiment settingsRedesign:
+// dann übernimmt der Hintergrund (background.js, Nachricht „nb:openHub“).
+const nbOpenHub = key => (messenger.settingsRedesign?.openHub ? messenger.settingsRedesign.openHub(key) : messenger.runtime.sendMessage({ type: "nb:openHub", key })).catch(() => {});
+// Zugriff auf eine Adresse außerhalb dieses PCs erfragen (direkt im Klick); eingebettet fehlt permissions.request – dann fragt der
+// Hintergrund mit einem Dialog nach (Experiment requestOrigin)
+const nbAskOrigin = url =>
+  (messenger.permissions?.request
+    ? messenger.permissions.request({ origins: [nbAI.origin(url)] })
+    : messenger.runtime.sendMessage({ type: "nb:experiment", name: "requestOrigin", args: [url] })).catch(() => false);
+// Einrichtungs-Assistent an einem Schritt öffnen (Hub-Reiter „Start“; setup.js liest „setupGoto“ und springt dorthin)
+async function nbGoSetup(step) {
+  await messenger.storage.local.set({ setupGoto: { step, at: Date.now() } });
+  await nbOpenHub("setup");
+}
 
 (async () => {
   const s = await messenger.storage.local.get(DEFAULTS);
@@ -1752,6 +1715,18 @@ document.getElementById("statsRefresh").addEventListener("click", loadStats);
   // Rechnet der NovaBird Helper (eingeschaltet im Reiter „NovaBird Helper“), steht hier nur, wie es läuft – Adresse, Code und
   // Sprachmodell gehören dorthin. Sonst der eigene Server (Ollama, OpenAI-kompatibel) mit Hinweis auf den Helper.
   const { helperConn } = await messenger.storage.local.get({ helperConn: null });
+  // Noch nicht eingerichtet (wie setup.js aiReady): oben „Einrichten“ (Assistent, Schritt KI) statt des leeren Formulars;
+  // „Von Hand einstellen“ zeigt das Formular wie bisher
+  const ready = Boolean(conf.aiUrl && (conf.aiModel || conf.aiType === "nbhelper") && (conf.aiType !== "nbhelper" || conf.aiKey));
+  const setupBox = document.getElementById("aiSetupBox");
+  const manual = document.getElementById("aiManual");
+  setupBox.hidden = ready;
+  manual.hidden = !ready;
+  document.getElementById("aiSetupBtn").addEventListener("click", () => nbGoSetup("ai"));
+  document.getElementById("aiManualBtn").addEventListener("click", () => {
+    manual.hidden = false;
+    document.getElementById("aiManualBtn").hidden = true;
+  });
   // nur solange die KI über den Helper eingeschaltet ist (ältere Stände ließen aiType „nbhelper“ nach dem Abschalten stehen)
   const viaHelper = conf.aiType === "nbhelper" && conf.aiEnabled === true;
   document.getElementById("aiViaHelperBox").hidden = !viaHelper; // nicht „aiViaHelper“: gleichnamiger Text würde den Inhalt ersetzen
@@ -1765,7 +1740,7 @@ document.getElementById("statsRefresh").addEventListener("click", loadStats);
   }
   for (const b of document.querySelectorAll("#aiTab .ai-open-helper")) {
     b.textContent = t.aiOpenHelper;
-    b.addEventListener("click", () => messenger.settingsRedesign.openHub("helper").catch(() => {}));
+    b.addEventListener("click", () => nbOpenHub("helper"));
   }
   // Im Hub ändert der Reiter „NovaBird Helper“ dieselben Werte: Ansicht „KI-Assistent“ dann neu laden
   messenger.storage.onChanged.addListener((changes, area) => {
@@ -1825,7 +1800,7 @@ document.getElementById("statsRefresh").addEventListener("click", loadStats);
     let asked = null;
     try {
       if (/^https?:/i.test(c.aiUrl) && nbAI.needsPermission(c.aiUrl)) {
-        asked = messenger.permissions.request({ origins: [nbAI.origin(c.aiUrl)] }).catch(() => false);
+        asked = nbAskOrigin(c.aiUrl);
       }
     } catch {
       /* ungültige Adresse: listModels meldet es */
@@ -1898,7 +1873,7 @@ document.getElementById("statsRefresh").addEventListener("click", loadStats);
     let asked = null;
     try {
       if (/^https?:/i.test(conf.aiUrl) && nbAI.needsPermission(conf.aiUrl)) {
-        asked = messenger.permissions.request({ origins: [nbAI.origin(conf.aiUrl)] }).catch(() => false);
+        asked = nbAskOrigin(conf.aiUrl);
       }
     } catch { /* ungültige Adresse: listModels meldet es */ }
     aiOut.textContent = t.aiTesting;
@@ -1936,7 +1911,7 @@ document.getElementById("statsRefresh").addEventListener("click", loadStats);
   for (const [id, key] of [["avAiOpen", "ai"], ["avHOpen", "helper"], ["avSemOpen", "semantic"]]) {
     const btn = document.getElementById(id);
     btn.textContent = t.avOpen;
-    btn.addEventListener("click", () => messenger.settingsRedesign.openHub(key).catch(() => {}));
+    btn.addEventListener("click", () => nbOpenHub(key));
   }
 })();
 

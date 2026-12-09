@@ -24,8 +24,10 @@ Startmenü **„NovaBird Helper (Netz)“** – läuft er schon, öffnet sich di
 ## 2. Thunderbird verbinden (auf jedem PC, auch auf dem Helper-PC selbst)
 
 1. **Am Helper:** Web-Oberfläche → **PCs** → **„Kopplungsmodus starten“**. Er läuft 5 Minuten.
-2. **In Thunderbird:** Einstellungen → NovaBird → KI → **NovaBird Helper** → „Verbinden“ → **„Helper im Netz suchen“** →
+2. **In Thunderbird:** Einstellungen → NovaBird → **Helper & Teilen** → „Verbinden“ → **„Helper im Netz suchen“** →
    **„Koppeln“**. Im Feld „Name dieses PCs“ weiter unten kannst du vorher einen Namen für die PC-Liste eintragen.
+   Oder im Einrichtungs-Assistenten (Einstellungen → NovaBird → **Start**): Schritt *Bedeutungssuche* → „NovaBird Helper“
+   → „Ja, er läuft“ → „Helper im Netz suchen“ – danach rechnet die Suche gleich im Helper.
 3. Thunderbird zeigt eine **6-stellige Zahl**:
 
    ![Thunderbird: Zahl beim Koppeln](images/helper-tb-koppeln.png)

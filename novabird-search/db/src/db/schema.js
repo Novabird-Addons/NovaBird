@@ -105,6 +105,18 @@ export const MIGRATIONS = [
     `ALTER TABLE messages ADD COLUMN subject_key TEXT NOT NULL DEFAULT ''`,
     `CREATE INDEX idx_messages_subject_key ON messages(subject_key)`,
   ],
+  // v6: Zusatztexte, durchsuchbar aber nachrangig (nicht in bm25 der Haupttabelle): zitierte Vorgängermails + Signatur und
+  // zusammengezogene Nummern (more_fts), Text aus Anhängen (attach_fts, eigener Durchgang nach dem Index: attach_state
+  // 0 = offen, 1 = gelesen, 2 = nichts Lesbares/Fehler). Nur FTS5.
+  (caps) => [
+    `ALTER TABLE messages ADD COLUMN attach_state INTEGER NOT NULL DEFAULT 0`,
+    ...(caps.ftsMode === "fts4"
+      ? []
+      : [
+          `CREATE VIRTUAL TABLE more_fts USING fts5(quoted, nums, ${caps.contentlessDelete ? "content='', contentless_delete=1, " : ""}tokenize='unicode61 remove_diacritics 2', prefix='2 3')`,
+          `CREATE VIRTUAL TABLE attach_fts USING fts5(text, ${caps.contentlessDelete ? "content='', contentless_delete=1, " : ""}tokenize='unicode61 remove_diacritics 2', prefix='2 3')`,
+        ]),
+  ],
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
@@ -159,7 +171,7 @@ export async function migrate(db, options = {}) {
     authorIndex = await createAuthorIndex(db);
   }
   // nicht gespeichert: gilt, solange die Zusatztabelle existiert (FTS5)
-  return { ...caps, termsFts: caps.ftsMode !== "fts4", authorIndex };
+  return { ...caps, termsFts: caps.ftsMode !== "fts4", moreFts: caps.ftsMode !== "fts4", attachFts: caps.ftsMode !== "fts4", authorIndex };
 }
 
 /**
@@ -179,6 +191,15 @@ export async function createAuthorIndex(db) {
 export async function hasAuthorIndex(db) {
   const rows = await db.select("SELECT name FROM sqlite_master WHERE type = 'index' AND name = ?", [AUTHOR_INDEX], ["name"]);
   return rows.length > 0;
+}
+
+/**
+ * Teilindex für den Anhang-Durchgang (Mails mit Anhang, noch nicht gelesen), ohne Schemaversion wie die anderen Teilindizes.
+ * Nicht beim Start (ein alter großer Index wird gleich neu aufgebaut), sondern beim ersten Anhang-Durchgang im Leerlauf.
+ */
+export const ATTACH_INDEX = "idx_messages_attach_open";
+export async function createAttachIndex(db) {
+  await db.execute(`CREATE INDEX IF NOT EXISTS ${ATTACH_INDEX} ON messages(date) WHERE attach_state = 0 AND has_attachment = 1`);
 }
 
 /** Zusatzindex der Zerlegung (terms_de) leeren: Tabelle neu anlegen, Saatliste löschen (beim Zurückschalten auf „Bei der Suche“). */

@@ -117,3 +117,31 @@ ol.how li { margin: 0.35em 0; }
 .bar { display: flex; gap: 0.6em; align-items: center; margin-top: 1.1em; padding-top: 0.9em; border-top: 1px solid var(--line); }
 .bar .space { flex: 1; }
 .bar:empty { display: none; }
+
+/* Auswahlkarten (Schritt „Aussehen“, Weg der KI): ganze Karte klickbar, gewählte hervorgehoben */
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5em), 1fr)); gap: 0.6em; margin: 0.3em 0 1em; }
+.picks.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); }
+.pick { display: flex; flex-direction: column; gap: 0.35em; text-align: start; padding: 0.7em 0.8em; border: 1px solid var(--line); border-radius: 0.75em;
+  background: none; color: inherit; cursor: pointer; font: inherit; }
+.pick:hover { background: var(--soft); }
+.pick[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+.pick b { font-weight: 600; }
+.pick small { color: var(--muted); font-size: 0.88em; line-height: 1.35; }
+.pick svg { width: 100%; max-width: 10em; height: auto; border-radius: 0.5em; background: color-mix(in srgb, currentColor 5%, transparent); }
+.pick .head { display: flex; align-items: center; gap: 0.6em; }
+.swatch { display: flex; gap: 0.25em; }
+.swatch span { width: 1.4em; height: 1.4em; border-radius: 0.35em; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.form { display: grid; grid-template-columns: max-content minmax(0, 22em); gap: 0.45em 0.8em; align-items: center; margin: 0.5em 0; }
+.form input, .form select { font: inherit; padding: 0.25em 0.4em; }
+/* Skizzen (wie options/options.html) */
+.fr { fill: none; stroke: currentColor; stroke-opacity: .4; stroke-width: 1; }
+.bar { fill: currentColor; fill-opacity: .28; }
+.band { fill: currentColor; fill-opacity: .14; }
+.acc { fill: var(--accent); }
+.accl { fill: var(--accent); fill-opacity: .25; }
+
+/* Kopplung mit dem Helper im Assistenten */
+.sas { font-size: 2em; font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; margin: 0.2em 0 0.4em; }
+ul.found { list-style: none; margin: 0.4em 0; padding: 0; }
+ul.found li { display: flex; gap: 0.8em; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 0.5em 0.7em; border: 1px solid var(--line); border-radius: 0.6em; margin: 0 0 0.4em; }
+.pick b .tag { font-weight: 600; }

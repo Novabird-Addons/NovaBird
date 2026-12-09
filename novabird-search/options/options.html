@@ -62,8 +62,10 @@
     #semTryOut { margin: .4em 0 0 1.2em; padding: 0; }
     #semanticTab h3 { font-size: 1em; margin: 1.2em 0 .4em; }
     #semanticTab input.wide { flex: 1 1 22em; }
+    .sem-hidden { display: none !important; }
     .sem-card { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: .6em; padding: .6em 1em; margin: .4em 0 1em; }
     .sem-card p { margin: 0 0 .5em; }
+    button.primary { background: AccentColor; color: AccentColorText; border: 1px solid AccentColor; border-radius: 0.3em; }
     .sem-way { margin: .2em 0 .8em 1.6em; }
     #semServerBox { margin-top: .8em; }
     #semServerBox summary { cursor: pointer; }
@@ -176,6 +178,12 @@
   </div>
   <p class="hint" data-i18n="optLogHint"></p>
 
+  <h2 data-i18n="optHAttach"></h2>
+  <div class="row">
+    <label><input type="checkbox" id="attachText"> <span data-i18n="optAttachLabel"></span></label>
+  </div>
+  <p class="hint" data-i18n="optAttachHint"></p>
+
   <h2 data-i18n="optHCompound"></h2>
   <div class="row">
     <label for="compoundMode" data-i18n="optCompoundLabel"></label>
@@ -229,6 +237,12 @@
 
   <section id="semanticTab" hidden>
     <p class="hint sem-intro" data-i18n="semIntro"></p>
+    <!-- Noch aus und die Extension ist da: Einrichtungs-Assistent (misst die Geschwindigkeit, empfiehlt Helper/Ollama) oder von Hand -->
+    <div id="semSetupBox" class="sem-card" hidden>
+      <p data-i18n="semSetupText"></p>
+      <button type="button" class="primary" id="semSetupBtn" data-i18n="semSetupBtn"></button>
+      <button type="button" id="semManualBtn" data-i18n="semManualBtn"></button>
+    </div>
     <div class="row"><input type="checkbox" id="semEnabled"><label for="semEnabled" data-i18n="semEnable"></label></div>
 
     <h2 data-i18n="semWayHeading"></h2>

@@ -62,6 +62,12 @@ try {
   ok("Q3b preflightPairNoCors", pre.headers.get("access-control-allow-origin") === null, pre.headers.get("access-control-allow-origin"));
   const pre2 = await fetch(`http://127.0.0.1:${netPort}/nbhelper`, { method: "OPTIONS" });
   ok("Q3c mainPathStillCors (Hinweis)", pre2.headers.get("access-control-allow-origin") === "*", pre2.headers.get("access-control-allow-origin"));
+  // Q3d: Thunderbird-Add-ons (Origin moz-extension://<UUID>) bekommen die Freigabe – sonst scheitert die Kopplung über eine Netzadresse
+  const ext = "moz-extension://0b5c8e1f-3a7d-4c2e-9f10-6d4e2b7a9c31";
+  const pre3 = await fetch(url, { method: "OPTIONS", headers: { Origin: ext, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type" } });
+  ok("Q3d preflightPairExtension", pre3.headers.get("access-control-allow-origin") === ext && /content-type/i.test(pre3.headers.get("access-control-allow-headers") || ""), pre3.headers.get("access-control-allow-origin"));
+  const pre4 = await fetch(url, { method: "OPTIONS", headers: { Origin: "moz-extension://nicht-uuid.evil.example", "Access-Control-Request-Method": "POST" } });
+  ok("Q3e preflightPairFakeExtensionNoCors", pre4.headers.get("access-control-allow-origin") === null, pre4.headers.get("access-control-allow-origin"));
   // Q4: festgelegt, aber ohne reveal: nicht in der Liste (keine Zahl)
   const c0 = await newClient();
   const st0 = await post({ op: "start", v: 2, commit: c0.commit, label: "nur-start" });

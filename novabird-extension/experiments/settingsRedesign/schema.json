@@ -66,6 +66,24 @@
         "parameters": [{ "name": "url", "type": "string" }]
       },
       {
+        "name": "grantHelperOrigin",
+        "type": "function",
+        "async": true,
+        "description": "Nach bestätigter Kopplung: erlaubt der Extension und NovaBird-Search die Adresse des gekoppelten NovaBird Helpers (http(s)://Host/*).",
+        "parameters": [{ "name": "url", "type": "string" }]
+      },
+      {
+        "name": "requestOrigin",
+        "type": "function",
+        "async": true,
+        "description": "Für eingebettete Seiten ohne permissions.request: fragt mit einem Dialog nach und erlaubt den genannten NovaBird-Add-ons (ohne Angabe: der Extension) die Adresse (http(s)://Host/*) und optionale Berechtigungen.",
+        "parameters": [
+          { "name": "url", "type": "string" },
+          { "name": "ids", "type": "array", "items": { "type": "string" }, "optional": true },
+          { "name": "permissions", "type": "array", "items": { "type": "string" }, "optional": true }
+        ]
+      },
+      {
         "name": "setAiButton",
         "type": "function",
         "async": true,

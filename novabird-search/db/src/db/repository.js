@@ -9,6 +9,7 @@ import { FTS_COLUMNS } from "./schema.js";
 export const HEADERS_ONLY = "headers-only";
 export const MAX_BODY_CHARS = 100_000;
 export const MAX_ATTACHMENT_TEXT_CHARS = 200_000;
+export const MAX_QUOTED_CHARS = 100_000;
 
 const ID_OF = "(SELECT id FROM messages WHERE header_msg_id = ? AND folder_id = ?)";
 
@@ -42,6 +43,7 @@ export function upsertStatements(caps, r, now = Date.now()) {
           has_attachment=excluded.has_attachment, attachment_types=excluded.attachment_types,
           attachment_names=excluded.attachment_names, tags=excluded.tags,
           is_read=excluded.is_read, is_flagged=excluded.is_flagged,
+          attach_state=CASE WHEN messages.body_hash = excluded.body_hash THEN messages.attach_state ELSE 0 END,
           body_hash=excluded.body_hash, indexed_at=excluded.indexed_at,
           snippet=excluded.snippet, subject_key=excluded.subject_key`,
       params: [
@@ -99,6 +101,13 @@ export function upsertStatements(caps, r, now = Date.now()) {
     stmts.push({ sql: `DELETE FROM terms_fts WHERE rowid = ${ID_OF}`, params: key });
     if (r.termsDe) stmts.push({ sql: `INSERT INTO terms_fts (rowid, terms) VALUES (${ID_OF}, ?)`, params: [...key, r.termsDe] });
   }
+  if (caps.moreFts && (r.quoted !== undefined || r.nums !== undefined)) {
+    // Zitate/Signatur und zusammengezogene Nummern (nachrangig durchsuchbar, siehe schema.js v6)
+    const quoted = String(r.quoted ?? "").slice(0, MAX_QUOTED_CHARS);
+    const nums = String(r.nums ?? "");
+    stmts.push({ sql: `DELETE FROM more_fts WHERE rowid = ${ID_OF}`, params: key });
+    if (quoted || nums) stmts.push({ sql: `INSERT INTO more_fts (rowid, quoted, nums) VALUES (${ID_OF}, ?, ?)`, params: [...key, foldDe(quoted), nums] });
+  }
   if (caps.trigram) {
     stmts.push(
       { sql: `DELETE FROM subject_trigram WHERE rowid = ${ID_OF}`, params: key },
@@ -115,6 +124,8 @@ function deleteStatements(caps, headerMessageId, folderId) {
   const key = [headerMessageId, folderId];
   const stmts = [{ sql: `DELETE FROM messages_fts WHERE rowid = ${ID_OF}`, params: key }];
   if (caps.termsFts) stmts.push({ sql: `DELETE FROM terms_fts WHERE rowid = ${ID_OF}`, params: key });
+  if (caps.moreFts) stmts.push({ sql: `DELETE FROM more_fts WHERE rowid = ${ID_OF}`, params: key });
+  if (caps.attachFts) stmts.push({ sql: `DELETE FROM attach_fts WHERE rowid = ${ID_OF}`, params: key });
   if (caps.trigram) {
     stmts.push({ sql: `DELETE FROM subject_trigram WHERE rowid = ${ID_OF}`, params: key });
   }
@@ -180,6 +191,8 @@ export async function deleteFolder(db, caps, folderId) {
   const sub = "(SELECT id FROM messages WHERE folder_id = ?)";
   const stmts = [{ sql: `DELETE FROM messages_fts WHERE rowid IN ${sub}`, params: [folderId] }];
   if (caps.termsFts) stmts.push({ sql: `DELETE FROM terms_fts WHERE rowid IN ${sub}`, params: [folderId] });
+  if (caps.moreFts) stmts.push({ sql: `DELETE FROM more_fts WHERE rowid IN ${sub}`, params: [folderId] });
+  if (caps.attachFts) stmts.push({ sql: `DELETE FROM attach_fts WHERE rowid IN ${sub}`, params: [folderId] });
   if (caps.trigram) {
     stmts.push({ sql: `DELETE FROM subject_trigram WHERE rowid IN ${sub}`, params: [folderId] });
   }
@@ -282,6 +295,8 @@ export async function countsByFolder(db) {
 export async function cleanupOrphans(db, caps) {
   const stmts = [
     { sql: "DELETE FROM messages_fts WHERE rowid NOT IN (SELECT id FROM messages)", params: [] },
+    ...[caps.moreFts && "more_fts", caps.attachFts && "attach_fts"].filter(Boolean)
+      .map((t) => ({ sql: `DELETE FROM ${t} WHERE rowid NOT IN (SELECT id FROM messages)`, params: [] })),
   ];
   if (caps.trigram) {
     stmts.push({

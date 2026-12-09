@@ -65,6 +65,10 @@ const nbAI = (() => {
     if (!needsPermission(url)) {
       return;
     }
+    // eingebettet in Einstellungen → NovaBird fehlt die permissions-API: dann zeigt die Anfrage selbst, ob der Zugriff erteilt ist
+    if (!messenger.permissions?.contains) {
+      return;
+    }
     if (!(await messenger.permissions.contains({ origins: [origin(url)] }))) {
       throw new Error("permission");
     }

@@ -1119,5 +1119,71 @@
   },
   "optNoTextOpen": {
     "message": "Abrir carpeta"
+  },
+  "hintsLabel": {
+    "message": "Más resultados:"
+  },
+  "hintTrash": {
+    "message": "en la papelera/spam"
+  },
+  "hintTrashTip": {
+    "message": "La papelera y el spam no se buscan por defecto. Clic: incluirlos."
+  },
+  "hintRange": {
+    "message": "fuera del periodo"
+  },
+  "hintRangeTip": {
+    "message": "El periodo elegido oculta mensajes que coinciden. Clic: periodo «Todo»."
+  },
+  "hintFolder": {
+    "message": "en otras carpetas"
+  },
+  "hintFolderTip": {
+    "message": "Solo se busca en la carpeta actual. Clic: buscar en todas las carpetas."
+  },
+  "hintFields": {
+    "message": "en todos los campos"
+  },
+  "hintFieldsTip": {
+    "message": "No están marcados todos los campos (De, Para, Asunto, Mensaje) en el menú del engranaje. Clic: buscar en todo."
+  },
+  "hintHeaders": {
+    "message": "$1 mensajes aquí solo con encabezados en el índice"
+  },
+  "hintHeadersTip": {
+    "message": "Su texto no está guardado en este PC (carpeta IMAP sin copia sin conexión) y por eso no se puede buscar – solo asunto, remitente y destinatarios. Solución: en la configuración de la cuenta de Thunderbird, en «Sincronización y almacenamiento», elegir las carpetas para usar sin conexión."
+  },
+  "notePartial": {
+    "message": "Ningún mensaje contiene todas las palabras – se muestran resultados sin $1."
+  },
+  "notePartialTip": {
+    "message": "Cada resultado contiene todas las palabras menos una. La palabra indicada no aparece en estos mensajes – quizá escrita de otra forma o no mencionada."
+  },
+  "optHAttach": {
+    "message": "Adjuntos"
+  },
+  "optAttachLabel": {
+    "message": "Buscar en el texto de los adjuntos (PDF, Word, Excel, PowerPoint, LibreOffice, texto)"
+  },
+  "optAttachHint": {
+    "message": "Solo se leen los adjuntos de mensajes guardados en este PC – no se descarga nada para ello. Se hace cuando el PC está inactivo, primero los mensajes más recientes; se omiten adjuntos de más de 25 MB y PDF escaneados (solo imágenes). Igual que el texto del mensaje, se guarda sin cifrar en el índice de este perfil."
+  },
+  "optRowAttach": {
+    "message": "Adjuntos"
+  },
+  "optAttachFmt": {
+    "message": "$1 mensajes con texto legible · $2 sin texto · $3 pendientes"
+  },
+  "optAttachOff": {
+    "message": "desactivado"
+  },
+  "semSetupText": {
+    "message": "La búsqueda por significado aún está desactivada. El asistente descarga el modelo, mide con sus correos cuánto tarda el cálculo y recomienda dónde calcular (este PC, NovaBird Helper u Ollama)."
+  },
+  "semSetupBtn": {
+    "message": "Configurar"
+  },
+  "semManualBtn": {
+    "message": "Ajustar a mano"
   }
 }

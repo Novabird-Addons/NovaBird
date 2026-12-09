@@ -689,6 +689,31 @@
         ]
       },
       {
+        "name": "setHints",
+        "type": "function",
+        "async": true,
+        "description": "Hinweise unter den Chips, warum es nicht (mehr) Treffer gibt: Knöpfe „im Papierkorb/Spam“, „außerhalb des Zeitfensters“, „in anderen Ordnern“, „in allen Feldern“ schalten die Leiste entsprechend um und suchen neu; id \"headers\" ist nur ein Hinweis. Leere Liste: ausblenden.",
+        "parameters": [
+          {
+            "name": "barId",
+            "type": "string",
+            "description": "Kennung der Suchleiste (aus dem Ereignis)."
+          },
+          {
+            "name": "hints",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "title": { "type": "string", "optional": true }
+              }
+            }
+          }
+        ]
+      },
+      {
         "name": "setSuggestion",
         "type": "function",
         "async": true,

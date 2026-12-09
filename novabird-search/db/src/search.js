@@ -5,7 +5,8 @@ import { parseQuery, isEmptyQuery } from "./parser/parseQuery.js";
 import { toChips, removeChip } from "./parser/chips.js";
 import { resolvePeople } from "./query/resolvePeople.js";
 import { buildSearchSql } from "./query/buildSql.js";
-import { rerank, splitBest, bestThenDate, ageOptions } from "./query/rank.js";
+import { rerank, splitBest, bestThenDate, ageOptions, BEST_MAX } from "./query/rank.js";
+import { norm } from "./util/normalize.js";
 import { suggestForQuery } from "./query/suggest.js";
 import { expandCompounds } from "./query/compounds.js";
 
@@ -17,6 +18,7 @@ import { expandCompounds } from "./query/compounds.js";
  * @param options { now, myEmails, sort, limit, offset, lookupContacts, includeTrash, langs, dateOrder, filters, ageLevel }
  *                ageLevel: Abwertung älterer Mails bei Relevanz ("off" | "normal" | "strong", Standard normal; query/rank.js)
  *                langs: Sprachen des Parsers (Standard ["de"]); dateOrder: "dmy" | "mdy" für 3/4/2026
+ *                partial: false = bei 0 Treffern keinen Rückfall „ein Wort weniger“ versuchen (Standard: an)
  *                filters: { unread, attachment, dateFrom, dateTo } aus der Oberfläche (Haken, Zeitfenster) – wirken in der
  *                Abfrage selbst, also vor der Höchstzahl (wie getippte Angaben „ungelesen“, „anh:ja“, „seit:“)
  * Ergebnis zusätzlich more: true, wenn es mehr Treffer als limit gibt (die Liste ist dann gekürzt).
@@ -31,16 +33,99 @@ export async function search(db, caps, input, options = {}) {
   // Relevanz: breiter holen, dann mit Bonus für neuere Mails neu ordnen und kürzen
   const relevance = options.sort === "relevance" && caps.ftsMode !== "fts4";
   const limit = options.limit ?? 200;
-  // Komposita im Text: Suchbegriffe um Wörter aus der Wortliste erweitern, die den Begriff enthalten (nur für die SQL-Abfrage; Chips bleiben unverändert)
   // Filter der Oberfläche nur in die Abfrage, nicht in die Chips (die Leiste zeigt ihre Haken selbst)
-  let sqlQuery = withFilters(query, options.filters);
+  const base = withFilters(query, options.filters);
   // Modus „Beim Indexieren“ (terms_de): die Zerlegung steckt im Index, keine Erweiterung aus der Wortliste nötig
   const termsIndex = options.compoundMode === "index" && caps.termsFts;
-  try {
-    if (!termsIndex) sqlQuery = await expandCompounds(db, caps, sqlQuery);
-  } catch {
-    // Wortliste fehlt (alter Index): ohne Erweiterung, Filter bleiben
+  // Komposita im Text: Suchbegriffe um Wörter aus der Wortliste erweitern, die den Begriff enthalten (nur für die SQL-Abfrage;
+  // Chips bleiben unverändert)
+  // Mit eigener Wortliste auch Wörter, die nur in einer Mail stehen („vertrag“ → „Wartungsvertrag“): gerade seltene Wörter sucht
+  // man gezielt. Die Prüfung „Vorsatz ist selbst ein Wort“ (compounds.js) hält Zufallstreffer draußen.
+  const minDoc = caps.vocabWords ? 1 : 2;
+  const expand = async (q) => {
+    if (termsIndex) return q;
+    try {
+      return await expandCompounds(db, caps, q, { minDoc });
+    } catch {
+      return q; // Wortliste fehlt (alter Index): ohne Erweiterung, Filter bleiben
+    }
+  };
+  const age = ageOptions(base, options.ageLevel);
+  const run = (sqlQuery, want = limit) => runQuery(db, caps, sqlQuery, { ...options, termsIndex, relevance, limit: want, age });
+  let res = await run(await expand(base));
+  // Keine Treffer: Treffer, denen genau ein Suchwort fehlt („Rechnung Dezember Strom bezahlt“ → mit 3 von 4 Wörtern, ohne
+  // „bezahlt“). Personen, Zeitraum und Filter bleiben dabei immer bestehen.
+  let partial = null;
+  // Keine Treffer mit allen Wörtern: Tippfehler-Vorschlag aus der Wortliste (nur FTS5) – auch wenn der Rückfall danach Treffer
+  // ohne ein Wort findet („Rechnug Dezember Strom“: Vorschlag „Rechnung“ UND Treffer ohne „rechnug“)
+  const strictEmpty = !res.rows.length;
+  // options.partial === false: ohne Rückfall (z. B. Android beim Tippen – dort lässt sich eine laufende Suche nicht abbrechen)
+  if (strictEmpty && options.partial !== false && typeof input === "string" && caps.ftsMode !== "fts4") {
+    const r = await partialMatches(base, expand, run, limit);
+    if (r) ({ res, partial } = { res: r.res, partial: r.partial });
   }
+  let suggest = null;
+  if (strictEmpty && typeof input === "string") {
+    try {
+      suggest = await suggestForQuery(db, caps, query, input);
+    } catch {
+      suggest = null; // Wortliste fehlt (alter Index) -> kein Vorschlag
+    }
+  }
+  const { rows, bestIds, relevant, more } = res;
+  return { query, chips, rows, bestIds, relevant, more, empty: isEmptyQuery(query), suggest, age, partial };
+}
+
+/** Höchstzahl der Suchwörter für den Rückfall „ein Wort weniger“ (je Wort eine Abfrage). */
+export const PARTIAL_MAX_WORDS = 8;
+
+/**
+ * Rückfall bei 0 Treffern: je Suchwort (ODER-Gruppe bzw. Phrase) die Suche ohne dieses Wort. Nur, wenn es mindestens zwei
+ * Suchwörter gibt. Ergebnis: { res, partial: { missing: [Wort, …] } } mit den Treffern aller Varianten (Wörter, ohne die es
+ * Treffer gibt, nach Trefferzahl) oder null.
+ */
+async function partialMatches(base, expand, run, limit) {
+  const items = [
+    ...base.terms.map((g, i) => ({ kind: "terms", i, label: labelOf(base, g) })),
+    ...base.phrases.map((p, i) => ({ kind: "phrases", i, label: p })),
+  ];
+  if (items.length < 2 || items.length > PARTIAL_MAX_WORDS) return null;
+  const variants = [];
+  for (const it of items) {
+    const q = { ...base, [it.kind]: base[it.kind].filter((_, j) => j !== it.i) };
+    const r = await run(await expand(q), limit);
+    if (r.rows.length) variants.push({ label: it.label, r });
+  }
+  if (!variants.length) return null;
+  variants.sort((a, b) => b.r.rows.length - a.r.rows.length);
+  // zusammenführen: nach Datum (neueste zuerst), jede Mail einmal; beste Treffer aus allen Varianten nach Bewertung
+  const seen = new Map();
+  for (const v of variants) for (const row of v.r.rows) if (!seen.has(row.header_msg_id)) seen.set(row.header_msg_id, row);
+  const rows = [...seen.values()].sort((a, b) => b.date - a.date || b.id - a.id).slice(0, limit);
+  const relevant = variants.flatMap((v) => v.r.relevant).sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
+  const keep = new Set(rows.map((r) => r.header_msg_id));
+  const bestIds = [...new Set(variants.flatMap((v) => v.r.bestIds))].filter((id) => keep.has(id)).slice(0, BEST_MAX);
+  // „Beste zuerst“: die besten oben, wie bei der normalen Suche
+  const ordered = bestIds.length ? [...bestIds.map((id) => seen.get(id)), ...rows.filter((r) => !bestIds.includes(r.header_msg_id))] : rows;
+  return {
+    res: { rows: ordered, bestIds, relevant: relevant.slice(0, 100), more: variants.some((v) => v.r.more) },
+    partial: { missing: variants.map((v) => v.label) },
+  };
+}
+
+/** Anzeigewort einer ODER-Gruppe: das getippte Wort, zu dem einer ihrer Stämme passt (sonst der erste Stamm). */
+function labelOf(q, group) {
+  const words = q.words ?? [];
+  const hit = words.find((w) => group.some((s) => norm(w).startsWith(norm(s))));
+  return hit ?? group[0];
+}
+
+/**
+ * Eine Abfrage samt „Beste zuerst“ bzw. Relevanz-Sortierung (Kern von search, auch für die Rückfälle).
+ * Ergebnis: { rows, bestIds, relevant, more }.
+ */
+async function runQuery(db, caps, sqlQuery, options) {
+  const { limit, relevance, termsIndex, age } = options;
   // einen Treffer mehr holen als erlaubt: so ist ohne teures Zählen bekannt, ob die Liste gekürzt ist
   const mainOpts = { ...options, sort: relevance ? "relevance" : "date", termsIndex, dedupe: false }; // Kopien: selectUnique
   const skip = Math.max(0, Math.floor(Number(options.offset) || 0)); // Seiten: erst nach dem Entfernen der Kopien überspringen
@@ -48,8 +133,6 @@ export async function search(db, caps, input, options = {}) {
   const got = await selectUnique(db, (n, offset) => buildSearchSql(sqlQuery, caps, { ...mainOpts, limit: n, offset }), skip + (relevance ? Math.max(limit * 3, 600) : limit + 1), copies);
   let rows = got.rows.slice(skip);
   const more = rows.length > limit || got.cut;
-  // Zeitraum in der Anfrage oder in der Leiste, „vor langer Zeit“: ältere Mails nicht abwerten
-  const age = ageOptions(sqlQuery, options.ageLevel);
   rows = relevance ? rerank(rows, options.now ? +options.now : Date.now(), age).slice(0, limit) : rows.slice(0, limit);
   // „Beste zuerst“: die Liste nach Datum wie sonst, dazu eine kleine Relevanz-Abfrage über alle Treffer; deren starke
   // Treffer stehen oben. relevant (die besten 100 nach Relevanz) brauchen die Aufrufer, um Bedeutungstreffer einzumischen.
@@ -63,16 +146,62 @@ export async function search(db, caps, input, options = {}) {
     relevant = rerank((await selectUnique(db, relBuild, 300, copies)).rows, now, age).slice(0, 100);
     ({ rows, bestIds } = bestThenDate(splitBest(relevant, { now, age }), rows));
   }
-  // Keine Treffer: Tippfehler-Vorschlag aus der Wortliste (nur FTS5)
-  let suggest = null;
-  if (!rows.length && typeof input === "string") {
-    try {
-      suggest = await suggestForQuery(db, caps, query, input);
-    } catch {
-      suggest = null; // Wortliste fehlt (alter Index) -> kein Vorschlag
-    }
+  return { rows, bestIds, relevant, more };
+}
+
+/**
+ * „Warum nicht (mehr) gefunden?“ – nach der Suche, für die Hinweise unter der Leiste: gäbe es Treffer, wenn …
+ *   trash:   … Papierkorb und Spam mit durchsucht würden
+ *   range:   … das Zeitfenster der Leiste (Heute, 3/7/30 Tage) auf „Alle“ stünde
+ *   folder:  … alle Ordner statt nur des aktuellen durchsucht würden
+ *   fields:  … alle Felder (Von, An, Betreff, Text) durchsucht würden
+ * headersOnly: Mails im durchsuchten Bereich, deren Text nicht im Index ist (IMAP ohne Offline-Kopie), höchstens 10.000.
+ * Jede Probe fragt nur, ob es eine Mail gibt (LIMIT 1), die Treffer der Suche selbst zählen nicht mit (andere Bedingung).
+ */
+export async function searchHints(db, caps, input, options = {}) {
+  const parsed = typeof input === "string" ? parseQuery(input, { now: options.now, langs: options.langs, dateOrder: options.dateOrder }) : input;
+  const query = applyDrop(await resolvePeople(db, parsed, { ...options, authorIndex: caps.authorIndex }), options.drop);
+  const out = { trash: false, range: false, folder: false, fields: false, headersOnly: 0 };
+  if (isEmptyQuery(query)) return out;
+  let base = withFilters(query, options.filters);
+  try {
+    if (!(options.compoundMode === "index" && caps.termsFts)) base = await expandCompounds(db, caps, base, { minDoc: caps.vocabWords ? 1 : 2 });
+  } catch {
+    // ohne Erweiterung
   }
-  return { query, chips, rows, bestIds, relevant, more, empty: isEmptyQuery(query), suggest, age };
+  const termsIndex = options.compoundMode === "index" && caps.termsFts;
+  const probe = async (q, opts) => {
+    const { sql, params, columns } = buildSearchSql(q, caps, { ...options, termsIndex, ...opts, sort: "date", dedupe: false, limit: 1, offset: 0 });
+    return (await db.select(sql, params, columns)).length > 0;
+  };
+  const folderId = options.folderId || null;
+  if (!options.includeTrash && !folderId && !query.folder) {
+    out.trash = (await probe({ ...base, folder: { type: "trash" } }, { includeTrash: true })) || (await probe({ ...base, folder: { type: "junk" } }, { includeTrash: true }));
+  }
+  const f = options.filters ?? {};
+  if (f.dateFrom != null || f.dateTo != null) {
+    out.range = await probe(withFilters(await expandSafe(db, caps, query, termsIndex), { ...f, dateFrom: undefined, dateTo: undefined }), { folderId });
+  }
+  if (folderId) out.folder = await probe(base, { folderId: null });
+  const chosen = Array.isArray(options.fields) ? new Set(options.fields) : null;
+  if (chosen && chosen.size && chosen.size < 4) out.fields = await probe(base, { folderId, fields: null });
+  // Mails ohne Text im Index (Teilindex idx_messages_headers_only); gezählt bis 10.000
+  const rows = await db.select(
+    `SELECT count(*) AS n FROM (SELECT 1 FROM messages WHERE body_hash = 'headers-only'${folderId ? " AND folder_id = ?" : ""} LIMIT 10000)`,
+    folderId ? [String(folderId)] : [],
+    ["n"],
+  );
+  out.headersOnly = Number(rows[0]?.n) || 0;
+  return out;
+}
+
+async function expandSafe(db, caps, q, termsIndex) {
+  if (termsIndex) return q;
+  try {
+    return await expandCompounds(db, caps, q, { minDoc: caps.vocabWords ? 1 : 2 });
+  } catch {
+    return q;
+  }
 }
 
 // Kopien derselben Nachricht (gleiche Message-ID in mehreren Ordnern): bevorzugt Posteingang > Archiv > Gesendet > Rest >

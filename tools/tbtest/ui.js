@@ -150,16 +150,43 @@ setTimeout(() => finish({ ...out, pass: false, error: `Zeitlimit nach ${secs()} 
         hub.querySelector(".nbx-hub-subtabs").scrollIntoView();
         await sleep(300);
         await shot(win, shotName);
+        subBtns.page = br?.contentDocument; // Inhalt der Unterseite (Prüfungen unten)
+        subBtns.row = hub.querySelector(".nbx-hub-subtabs");
         return subBtns;
       };
       const looks = await openSub(["Aussehen", "Appearance"], null, "Nachrichtenliste", "2b-einstellungen-hub");
       if (looks) check("Hub: Unterreiter Aussehen", looks.length >= 3, looks.map(b => b.textContent).join(" | "));
-      const ki = await openSub(["KI", "AI", "IA"], null, "KI-Überblick", "2c-einstellungen-ki-ueberblick");
-      if (ki) check("Hub: Unterreiter KI", ki.length >= 2, ki.map(b => b.textContent).join(" | "));
-      await openSub(["KI", "AI", "IA"], ["KI-Assistent", "AI assistant"], "KI-Assistent", "2d-einstellungen-ki-assistent");
-      await openSub(["KI", "AI", "IA"], ["NovaBird Helper"], "NovaBird Helper", "2e-einstellungen-helper");
+      // Gliederung RC4: Start (Einrichtung + Übersicht), KI nur KI-Assistent, Helper als eigene Gruppe – Gruppen mit einer Seite ohne Unterreiter
+      const start = await openSub(["Start", "Accueil", "Inicio"], null, "Start", "2c-einstellungen-start");
+      // frisches Profil: der Assistent (mit Schritt „Aussehen“), sonst die Übersicht (mit der Karte „Aussehen“)
+      if (start) {
+        const steps = [...(start.page?.querySelectorAll("#stepper button") ?? [])].map(b => b.textContent);
+        check("Hub: Start zeigt Assistent bzw. Übersicht mit „Aussehen“", start.row?.hidden && (Boolean(start.page?.getElementById("ov-look")) || steps.some(x => /Aussehen|Appearance/.test(x))), steps.join(" | ") || "Übersicht");
+      }
+      const ki = await openSub(["KI", "AI", "IA"], null, "KI-Assistent", "2d-einstellungen-ki-assistent");
+      if (ki) check("Hub: KI ohne Unterreiter, „Einrichten“ statt leerem Formular", ki.row?.hidden && ki.page?.getElementById("aiSetupBox")?.hidden === false && ki.page?.getElementById("aiManual")?.hidden === true,
+        `Unterreiter ${ki.row?.hidden ? "aus" : "an"} · Einrichten ${ki.page?.getElementById("aiSetupBox")?.hidden === false}`);
+      const hp = await openSub(["Helper & Teilen", "Helper & sharing", "Helper et partage", "Helper y compartir"], null, "NovaBird Helper", "2e-einstellungen-helper");
+      if (hp) check("Hub: Helper-Seite mit Knopf zur Erklärung", hp.page?.getElementById("guideBtn")?.hidden === false, hp.page ? "guideBtn " + !hp.page.getElementById("guideBtn")?.hidden : "keine Seite");
+      // „Einrichten“ auf der KI-Seite springt in den Assistenten (Start, Schritt KI) mit der Wahl des Wegs
+      if (ki?.page) {
+        ki.page.getElementById("aiSetupBtn").click();
+        let ok = false;
+        let txt = "";
+        for (let i = 0; i < 20 && !ok; i++) {
+          await sleep(500);
+          const br = [...hub.querySelectorAll(".nbx-hub-box:not([hidden]) browser")][0];
+          const d = br?.contentDocument;
+          txt = d?.querySelector(".picks")?.textContent || d?.querySelector("h2")?.textContent || "";
+          ok = Boolean(d?.querySelectorAll(".picks.wide .pick").length === 4);
+        }
+        check("Hub: „Einrichten“ öffnet den KI-Schritt mit vier Wegen", ok, txt.slice(0, 120));
+        await shot(win, "2g-einstellungen-ki-einrichten");
+      }
       if (WebExtensionPolicy.getByID("novabird-db@novabird")) {
-        await openSub(["Suche", "Search"], ["Bedeutungssuche", "Meaning search"], "Bedeutungssuche", "2f-einstellungen-bedeutungssuche");
+        const sem = await openSub(["Suche", "Search"], ["Bedeutungssuche", "Meaning search"], "Bedeutungssuche", "2f-einstellungen-bedeutungssuche");
+        // Bedeutungssuche aus, Extension da: „Einrichten“ (Assistent) statt des ganzen Formulars
+        if (sem?.page) check("Hub: Bedeutungssuche zeigt „Einrichten“", sem.page.getElementById("semSetupBox")?.hidden === false, "semSetupBox " + !sem.page.getElementById("semSetupBox")?.hidden);
       }
       win.resizeTo(...oldSize);
       await sleep(500);

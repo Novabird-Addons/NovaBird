@@ -206,6 +206,20 @@ jobs:
             --env NBSHOTS="$GITHUB_WORKSPACE/out/bilder" --env NBPROGRESS="$GITHUB_WORKSPACE/out/ui-progress.json" --env NBDEADLINE=600 \
             out/*.xpi
 
+      - name: Suche und Einrichtung (2.0) – Weiterleitung, Zitat, Nummern, Rückfall, Hinweise, Anhänge, Assistent
+        if: always() && matrix.line == '2.0'
+        run: |
+          python tools/tbtest/fakeollama.py 18799 &
+          python -u tools/tbtest/run.py --tb "$RUNNER_TEMP/Thunderbird.app/Contents/MacOS/thunderbird" \
+            --timeout 460 --port 2830 --profile "$RUNNER_TEMP/profile-new-recall" --mbox tools/tbtest/recall.mbox --js tools/tbtest/recall.js \
+            --out out/recall.json --log out/recall.log out/novabird-extension.xpi out/novabird-search.xpi
+          python -u tools/tbtest/run.py --tb "$RUNNER_TEMP/Thunderbird.app/Contents/MacOS/thunderbird" \
+            --timeout 260 --port 2831 --profile "$RUNNER_TEMP/profile-new-setup" --mbox tools/tbtest/sem.mbox --js tools/tbtest/setup.js \
+            --out out/setup.json --log out/setup.log --env NBFAKE=18799 out/novabird-extension.xpi
+          # eingebettete Einstellungsseiten: Zugriff auf eine eingetragene Adresse mit Rückfrage (Dialog → mehrere Skriptabschnitte)
+          H=tools/tbtest/hubperm.js
+          python -u tools/tbtest/run.py --ignore-prompts --tb "$RUNNER_TEMP/Thunderbird.app/Contents/MacOS/thunderbird"             --timeout 200 --port 2832 --profile "$RUNNER_TEMP/profile-new-hubperm" --mbox tools/tbtest/sem.mbox --js $H --js $H --js $H --js $H --js $H             --out out/hubperm.json --log out/hubperm.log out/novabird-extension.xpi out/novabird-search.xpi
+
       - name: Gegenprobe ohne Mac-Fix (muss bei „Senden unter den Fensterknöpfen“ scheitern)
         if: always()
         run: |
@@ -228,6 +242,9 @@ jobs:
         run: |
           python tools/tbtest/summary.py "Oberfläche ${{ matrix.line }} · Thunderbird ${{ matrix.tb }}" out/ui.json out/ui-progress.json >> "$GITHUB_STEP_SUMMARY"
           python tools/tbtest/summary.py "Gegenprobe ohne Mac-Fix ${{ matrix.line }} · Thunderbird ${{ matrix.tb }} (❌ bei „Senden“ erwartet)" out/ohnefix/ui.json >> "$GITHUB_STEP_SUMMARY"
+          if [ -f out/recall.json ]; then python tools/tbtest/summary.py "Suche (Recall) · Thunderbird ${{ matrix.tb }}" out/recall.json >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f out/setup.json ]; then python tools/tbtest/summary.py "Einrichtungs-Assistent · Thunderbird ${{ matrix.tb }}" out/setup.json >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f out/hubperm.json ]; then python tools/tbtest/summary.py "Zugriff mit Rückfrage (eingebettet) · Thunderbird ${{ matrix.tb }}" out/hubperm.json >> "$GITHUB_STEP_SUMMARY"; fi
 
       - uses: actions/upload-artifact@v4
         if: always()

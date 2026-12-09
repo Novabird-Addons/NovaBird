@@ -1,0 +1,133 @@
+From - Mon Dec 01 10:00:00 2026
+Message-ID: <fwd1@test.invalid>
+Date: Mon, 01 Dec 2026 10:00:00 +0100
+From: Petra Klein <petra@firma.invalid>
+To: Ich <ich@home.invalid>
+Subject: WG: Unterlagen
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hallo, siehe unten.
+
+-------- Weitergeleitete Nachricht --------
+Betreff: Strom
+Datum: 1.12.2026
+
+Ihre Vertragsnummer lautet 4711. Stromlieferung ab Januar.
+
+From - Mon Dec 01 10:00:00 2026
+Message-ID: <fwd2@test.invalid>
+Date: Tue, 02 Dec 2026 10:00:00 +0100
+From: Petra Klein <petra@firma.invalid>
+To: Ich <ich@home.invalid>
+Subject: WG: Angebot
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Zur Info
+
+Von: Hans Huber <hans@lieferant.invalid>
+Gesendet: Montag, 1. Dezember 2026 09:00
+An: Petra Klein
+Betreff: Angebot
+
+Angebot über 12 Hochbeete aus Lärchenholz.
+
+From - Mon Dec 01 10:00:00 2026
+Message-ID: <re1@test.invalid>
+Date: Wed, 03 Dec 2026 10:00:00 +0100
+From: Max Muster <max@muster.invalid>
+To: Ich <ich@home.invalid>
+Subject: AW: Termin
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Passt mir.
+
+Am 01.12.2026 um 10:00 schrieb Ich:
+> Treffen wir uns im Gasthaus Krone?
+
+From - Mon Dec 01 10:00:00 2026
+Message-ID: <num1@test.invalid>
+Date: Thu, 04 Dec 2026 10:00:00 +0100
+From: Stadtwerke <info@sw.invalid>
+To: Ich <ich@home.invalid>
+Subject: Rechnung Dezember
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Anbei die Stromrechnung für Dezember, Kundennummer 99-123-456. Rückfragen: +49 170 1234567
+
+From - Mon Dec 01 10:00:00 2026
+Message-ID: <rcpt1@test.invalid>
+Date: Fri, 05 Dec 2026 10:00:00 +0100
+From: Ich <ich@home.invalid>
+To: Anna Müller <anna@ofenbau.invalid>
+Subject: Heizung
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Der Ofen wird am Montag geliefert. Rechnung folgt.
+
+From - Mon Dec 01 10:00:00 2026
+Message-ID: <att1@test.invalid>
+Date: Sat, 06 Dec 2026 10:00:00 +0100
+From: Kaminbau <info@kamin.invalid>
+To: Ich <ich@home.invalid>
+Subject: Ihre Unterlagen
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="XX"
+
+--XX
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Im Anhang die Rechnung und das Angebot.
+--XX
+Content-Type: application/pdf; name="rechnung.pdf"
+Content-Disposition: attachment; filename="rechnung.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2Jq
+CjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2Jq
+CjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIg
+NzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4g
+Pj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA2NSA+PgpzdHJlYW0KQlQgL0YxIDEyIFRm
+IDcyIDcyMCBUZCAoUmVjaG51bmcgTnIuIDgxNSBLYW1pbm9mZW4gTW9udGFnZSkgVGogRVQKZW5k
+c3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFz
+ZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAow
+MDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBu
+IAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDAzNTYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6
+ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo0MjYKJSVFT0YK
+--XX
+Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document; name="angebot.docx"
+Content-Disposition: attachment; filename="angebot.docx"
+Content-Transfer-Encoding: base64
+
+UEsDBBQAAAAIAICYh13HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3
+AwBQSwMEFAAAAAgAgJiHXXaxqHybAAAA7QAAABEAAAB3b3JkL2RvY3VtZW50LnhtbLOxr8jNUShL
+LSrOzM+zVTLUM1Cyt7Mpt0rJTy7NTc0rUQBK5xVbldsqVSiBxJPyUypBdAGIKAIRJXaOeempSfkl
+CmlqykamRtZFCh75yRlJqaklqTb6IHkQWQQmCzC0lqaVFCWmF+eV5uamFikYGRiZ6ZqYGxqiaAQy
+E5P0kXT5HF5SlJyRqqCWmFtgreCcj8UafZhT9RF+sQMAUEsBAhQAFAAAAAgAgJiHXcccFzwKAAAA
+CAAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAAUAAAACACAmIdd
+drGofJsAAADtAAAAEQAAAAAAAAAAAAAAgAE7AAAAd29yZC9kb2N1bWVudC54bWxQSwUGAAAAAAIA
+AgCAAAAABQEAAAAA
+--XX--
+
+From - Mon Dec 01 10:00:00 2026
+Message-ID: <wart1@test.invalid>
+Date: Sun, 07 Dec 2026 08:00:00 +0100
+From: Admin <admin@it.invalid>
+To: Ich <ich@home.invalid>
+Subject: Projekt
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Der Wartungsvertrag für die ERP-Software läuft aus. Die Wartung am Samstag ist erledigt.
+

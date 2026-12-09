@@ -7,9 +7,9 @@ VERSION="$(python3 -c "import json;print(json.load(open('manifest.json'))['versi
 OUTDIR="$(cd "$PWD/../../builds/release/Kandidaten" && pwd)"
 OUT="$OUTDIR/novabird-search-$VERSION.xpi"
 rm -f "$OUT"
-# Laufzeit der semantischen Suche (transformers.js, onnxruntime-web; nicht in Git): prüfen bzw. holen
+# Laufzeit der semantischen Suche (transformers.js, onnxruntime-web) und pdf.js (nicht in Git): prüfen bzw. holen
 python3 ../tools/vendor-semantic.py >/dev/null
-zip -r -q "$OUT" manifest.json background.html settings.js parser.js background.js _locales icons experiments options analysis db/background.js db/src db/api db/debug semantic
+zip -r -q "$OUT" manifest.json background.html settings.js parser.js background.js _locales icons experiments options analysis db/background.js db/src db/api db/debug db/lib db/attach semantic
 # Gemeinsamer Code aus Source/shared (im Paket unter shared/)
 (cd .. && zip -q "$OUT" shared/nbnet.js shared/selftest.js shared/selftest-bg.js shared/selftest-ui.js shared/hubnote.js)
 echo "Gebaut: $OUT"

@@ -214,6 +214,28 @@ messenger.webRequest.onBeforeSendHeaders.addListener(
   ["blocking", "requestHeaders"]
 );
 
+// Eigene Seiten im Hub (Einstellungen, Helper, Einrichtung): dort fehlt das Experiment settingsRedesign, also öffnet der Hintergrund
+// den gewünschten Reiter. Nur Nachrichten von Seiten dieses Add-ons; nur bekannte Schlüssel (siehe HUB_PAGES im Experiment).
+// Ebenso die Experiment-Aufrufe der Helper-Seite (nur diese, nur von eigenen Seiten): Helper suchen, Zugriff erteilen, Team-Kalender
+const EXP_RELAY = {
+  settingsRedesign: ["discoverHelpers", "grantSearchOrigin", "grantHelperOrigin", "requestOrigin"],
+  novaCalendar: ["helperCalendars", "addHelperCalendars"],
+};
+messenger.runtime.onMessage.addListener((message, sender) => {
+  const ns = message?.ns || "settingsRedesign";
+  if (message?.type !== "nb:experiment" || sender?.id !== messenger.runtime.id || !EXP_RELAY[ns]?.includes(message.name)) {
+    return undefined;
+  }
+  return messenger[ns][message.name](...(Array.isArray(message.args) ? message.args : []));
+});
+const HUB_OPEN_KEYS = ["setup", "list", "attach", "conversation", "colors", "semantic", "stdsearch", "index", "ai", "helper", "stats", "updates", "screen", "rules", "pilot", "extension", "db", "general", "aiview"];
+messenger.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type !== "nb:openHub" || sender?.id !== messenger.runtime.id || !HUB_OPEN_KEYS.includes(message.key)) {
+    return undefined;
+  }
+  return messenger.settingsRedesign.openHub(message.key).then(() => ({ ok: true }));
+});
+
 // Andere NovaBird-Add-ons: ihre Einstellungen in Einstellungen → NovaBird (volle Breite) statt in der Add-on-Verwaltung öffnen
 const HUB_KEYS = { "novabird-db@novabird": "db", "novabird-conversation@novabird": "conversation", "novabird-send@novabird": "send", "phishing-addon@novabird": "phishing" };
 messenger.runtime.onMessageExternal.addListener((message, sender) => {
@@ -223,7 +245,13 @@ messenger.runtime.onMessageExternal.addListener((message, sender) => {
   if (message.probe) {
     return Promise.resolve({ ok: true }); // nur fragen, ob es die NovaBird-Seite gibt
   }
-  // key: einen anderen Reiter öffnen (Suche → „Reiter NovaBird Helper öffnen“); nur diese
+  // key: einen anderen Reiter öffnen (Suche → „Reiter NovaBird Helper öffnen“); nur diese. „setup“ mit step: den
+  // Einrichtungs-Assistenten an diesem Schritt (Suche → Bedeutungssuche → „Einrichten“)
+  if (message.key === "setup") {
+    const step = ["search", "helper", "ai", "look"].includes(message.step) ? message.step : null;
+    return messenger.storage.local.set(step ? { setupGoto: { step, at: Date.now() } } : {})
+      .then(() => messenger.settingsRedesign.openHub("setup")).then(() => ({ ok: true }));
+  }
   const key = ["helper", "ai"].includes(message.key) ? message.key : HUB_KEYS[sender.id];
   return messenger.settingsRedesign.openHub(key).then(() => ({ ok: true }));
 });
@@ -236,6 +264,14 @@ messenger.runtime.onMessageExternal.addListener((message, sender) => {
   }
   return messenger.storage.local.get({ helperConn: null }).then(({ helperConn }) =>
     helperConn?.url ? { url: helperConn.url, code: helperConn.code, label: helperConn.label || "" } : null);
+});
+
+// NovaBird-Search, eingebettet im Hub ohne permissions.request („Wo rechnen?“ → eigener Server): Zugriff mit Rückfrage, nur für Search
+messenger.runtime.onMessageExternal.addListener((message, sender) => {
+  if (sender?.id !== "novabird-db@novabird" || message?.type !== "nb:requestOrigin") {
+    return undefined;
+  }
+  return messenger.settingsRedesign.requestOrigin(String(message.url || ""), ["novabird-db@novabird"], Array.isArray(message.permissions) ? message.permissions : []);
 });
 
 // NovaBird-Conversation: Knopf „Zusammenfassen (KI)“ nur anbieten, wenn die KI eingerichtet ist; die Zusammenfassung öffnet hier

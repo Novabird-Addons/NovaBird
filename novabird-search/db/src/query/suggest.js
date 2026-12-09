@@ -36,10 +36,11 @@ async function hasPrefix(db, term) {
 }
 
 /** Ähnliche Wörter aus dem Index für ein (normalisiertes) Suchwort, beste zuerst. */
-export async function similarWords(db, term, { limit = 3 } = {}) {
+export async function similarWords(db, term, { limit = 3, minDoc = 2, table = "messages_vocab" } = {}) {
   const maxDist = maxDistanceFor(term.length);
   const [lo, hi] = rangeOf(term[0]);
-  const rows = await db.select("SELECT term, doc FROM messages_vocab WHERE term >= ? AND term < ? AND doc >= 2", [lo, hi], ["term", "doc"]);
+  const src = table === "vocab_words" ? "vocab_words" : "messages_vocab";
+  const rows = await db.select(`SELECT term, doc FROM ${src} WHERE term >= ? AND term < ? AND doc >= ?`, [lo, hi, minDoc === 1 ? 1 : 2], ["term", "doc"]);
   const found = [];
   for (const r of rows) {
     if (r.term === term || Math.abs(r.term.length - term.length) > maxDist) continue;
@@ -57,11 +58,14 @@ export async function similarWords(db, term, { limit = 3 } = {}) {
  */
 export async function suggestForQuery(db, caps, query, raw) {
   if (caps.ftsMode === "fts4") return null;
-  const words = [...query.terms.flat(), ...query.subjectTerms].map((t) => norm(t)).filter((t) => t.length >= 4 && /^[\p{L}\p{N}]+$/u.test(t));
+  // Zahlen sind keine Tippfehler-Kandidaten (Rechnungs-, Kundennummern …)
+  const words = [...query.terms.flat(), ...query.subjectTerms].map((t) => norm(t)).filter((t) => t.length >= 4 && /^[\p{L}\p{N}]+$/u.test(t) && !/^\d+$/.test(t));
+  // Mit eigener Wortliste auch Wörter aus nur einer Mail („Wartungsvetrag“ → „Wartungsvertrag“, auch wenn nur einmal vorhanden)
+  const opts = caps.vocabWords ? { minDoc: 1, table: "vocab_words" } : {};
   const options = new Map();
   for (const w of new Set(words)) {
     if (await hasPrefix(db, w)) continue; // Wort (oder Wortanfang) kommt im Index vor: kein Tippfehler
-    const similar = await similarWords(db, w);
+    const similar = await similarWords(db, w, opts);
     if (similar.length) options.set(w, similar);
   }
   if (!options.size) return null;

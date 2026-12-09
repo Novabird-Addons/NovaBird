@@ -1203,5 +1203,71 @@
   },
   "optNoTextOpen": {
     "message": "Ordner öffnen"
+  },
+  "hintsLabel": {
+    "message": "Mehr Treffer:"
+  },
+  "hintTrash": {
+    "message": "im Papierkorb/Spam"
+  },
+  "hintTrashTip": {
+    "message": "Papierkorb und Spam werden sonst nicht durchsucht. Klick: mit durchsuchen."
+  },
+  "hintRange": {
+    "message": "außerhalb des Zeitfensters"
+  },
+  "hintRangeTip": {
+    "message": "Das gewählte Zeitfenster blendet passende Mails aus. Klick: Zeitfenster „Alle“."
+  },
+  "hintFolder": {
+    "message": "in anderen Ordnern"
+  },
+  "hintFolderTip": {
+    "message": "Gesucht wird nur im aktuellen Ordner. Klick: alle Ordner durchsuchen."
+  },
+  "hintFields": {
+    "message": "in allen Feldern"
+  },
+  "hintFieldsTip": {
+    "message": "Im Zahnrad-Menü sind nicht alle Felder (Von, An, Betreff, Nachricht) angehakt. Klick: überall suchen."
+  },
+  "hintHeaders": {
+    "message": "$1 Mails hier nur mit Kopfdaten im Index"
+  },
+  "hintHeadersTip": {
+    "message": "Ihr Text ist nicht auf diesem PC gespeichert (IMAP-Ordner ohne Offline-Kopie) und kann deshalb nicht durchsucht werden – nur Betreff, Absender und Empfänger. Abhilfe: in Thunderbird bei den Konto-Einstellungen unter „Synchronisation & Speicherplatz“ die Ordner für die Offline-Nutzung auswählen."
+  },
+  "notePartial": {
+    "message": "Keine Mail enthält alle Wörter – gezeigt werden Treffer ohne $1."
+  },
+  "notePartialTip": {
+    "message": "Jeder Treffer enthält alle Suchwörter bis auf eines. Das genannte Wort kommt in diesen Mails nicht vor – vielleicht anders geschrieben oder gar nicht erwähnt."
+  },
+  "optHAttach": {
+    "message": "Anhänge"
+  },
+  "optAttachLabel": {
+    "message": "Text aus Anhängen durchsuchen (PDF, Word, Excel, PowerPoint, LibreOffice, Text)"
+  },
+  "optAttachHint": {
+    "message": "Gelesen werden nur Anhänge von Mails, die auf diesem PC gespeichert sind – nichts wird dafür aus dem Netz geladen. Das läuft im Leerlauf, neueste Mails zuerst; Anhänge über 25 MB und eingescannte PDFs (nur Bilder) werden übersprungen. Der Text landet wie der Mailtext unverschlüsselt im Suchindex dieses Profils."
+  },
+  "optRowAttach": {
+    "message": "Anhänge"
+  },
+  "optAttachFmt": {
+    "message": "$1 Mails mit lesbarem Text · $2 ohne · $3 noch offen"
+  },
+  "optAttachOff": {
+    "message": "ausgeschaltet"
+  },
+  "semSetupText": {
+    "message": "Die Bedeutungssuche ist noch aus. Der Einrichtungs-Assistent lädt das Sprachmodell, misst an deinen Mails, wie lange das Rechnen dauert, und empfiehlt, wo gerechnet werden soll (dieser PC, NovaBird Helper oder Ollama)."
+  },
+  "semSetupBtn": {
+    "message": "Einrichten"
+  },
+  "semManualBtn": {
+    "message": "Von Hand einstellen"
   }
 }

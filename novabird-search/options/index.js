@@ -21,6 +21,8 @@ async function refresh() {
     [t("optRowCatchUp"), s.lastCatchUp ? t("optCatchUpFmt", [new Date(s.lastCatchUp.at).toLocaleString(lang), String(s.lastCatchUp.added), String(s.lastCatchUp.checked)]) : t("optNotYet")],
     [t("optRowPhase"), s.status?.phase === "folder" ? t("optPhaseFolder", [s.status.folder]) : (s.status?.phase ?? "–")],
   ];
+  // Anhänge: gelesen (mit Text) / ohne lesbaren Text / noch offen (nur Mails mit Anhang)
+  if (s.attach) rows.push([t("optRowAttach"), s.attachText ? t("optAttachFmt", [num(s.attach.read), num(s.attach.none), num(s.attach.open)]) : t("optAttachOff")]);
   if (s.failedFolders?.length) rows.push([t("optRowFailedFolders"), s.failedFolders.join(", ")]);
   $("status").replaceChildren(
     ...rows.flatMap(([k, v]) => {
@@ -33,6 +35,8 @@ async function refresh() {
   );
   $("noText").hidden = !s.headersOnly;
   $("logging").checked = Boolean(s.logSearches);
+  $("attachText").checked = s.attachText !== false;
+  $("attachText").disabled = !s.attach;
   $("debugLog").checked = Boolean(s.debugLog);
   const cm = $("compoundMode");
   if (document.activeElement !== cm) cm.value = s.compoundMode === "index" ? "index" : "query";
@@ -73,6 +77,10 @@ $("pause").addEventListener("click", async () => {
   const s = await send({ type: "novabird-db:status" });
   await send({ type: s.status?.phase === "folder" ? "novabird-db:stop" : "novabird-db:resume" });
   setTimeout(refresh, 600);
+});
+$("attachText").addEventListener("change", async () => {
+  await send({ type: "novabird-db:setAttachText", on: $("attachText").checked });
+  refresh();
 });
 $("compoundMode").addEventListener("change", async () => {
   const mode = $("compoundMode").value;

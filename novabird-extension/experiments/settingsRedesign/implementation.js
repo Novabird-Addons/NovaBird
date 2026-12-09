@@ -459,7 +459,6 @@ const HUB_PAGES = {
   semantic: { addon: "db", view: "semanticTab", label: tr("Bedeutungssuche (Beta)", "Meaning search (beta)", "Recherche par sens (bêta)", "Búsqueda por significado (beta)") },
   stdsearch: { addon: "db", view: "searchTab", label: tr("Suchleiste", "Search bar", "Barre de recherche", "Barra de búsqueda") },
   index: { addon: "db", view: "indexTab", label: tr("Suchindex", "Search index", "Index de recherche", "Índice de búsqueda") },
-  aiview: { addon: "extension", path: "options/options.html?hub=1&view=aiview", label: tr("Überblick", "Overview", "Aperçu", "Resumen") },
   ai: { addon: "extension", path: "options/options.html?hub=1&view=ai", label: tr("KI-Assistent", "AI assistant", "Assistant IA", "Asistente IA") },
   helper: { addon: "extension", path: "options/helper.html?hub=1", label: "NovaBird Helper" },
   stats: { addon: "extension", path: "options/options.html?hub=1&view=stats", label: tr("Postfach", "Mailbox", "Boîte mail", "Buzón") },
@@ -473,17 +472,20 @@ const HUB_PAGES = {
 };
 // Themen-Reiter oben; Seiten erscheinen nur, wenn das liefernde Add-on aktiv ist.
 // Die letzte Gruppe sammelt zusätzlich alle unbekannten NovaBird-Add-ons mit Optionsseite.
+// Gliederung (RC4): „Start“ = Einrichtung und Übersicht (ersetzt den KI-Überblick), KI nur noch der KI-Assistent, der Helper als
+// eigene Gruppe (er rechnet auch Suche, teilt Kalender und Adressbücher). Gruppen mit einer Seite zeigen keine Unterreiter.
 const HUB_GROUPS = [
-  { label: tr("Einrichtung", "Setup", "Configuration", "Configuración"), pages: ["setup"] },
+  { label: tr("Start", "Start", "Accueil", "Inicio"), pages: ["setup"] },
   { label: tr("Aussehen", "Appearance", "Apparence", "Apariencia"), pages: ["list", "attach", "conversation", "colors"] },
   { label: tr("Suche", "Search", "Recherche", "Búsqueda"), pages: ["semantic", "stdsearch", "index"] },
-  { label: tr("KI", "AI", "IA", "IA"), pages: ["aiview", "ai", "helper"] },
-  { label: tr("Allgemein", "General", "Général", "General"), pages: ["stats", "updates"] },
+  { label: tr("KI", "AI", "IA", "IA"), pages: ["ai"] },
+  { label: tr("Helper & Teilen", "Helper & sharing", "Helper et partage", "Helper y compartir"), pages: ["helper"] },
   { label: tr("Werkzeuge", "Tools", "Outils", "Herramientas"), pages: ["screen", "rules", "pilot"] },
+  { label: tr("Allgemein", "General", "Général", "General"), pages: ["stats", "updates"] },
   { label: "Add-ons", pages: ["send", "phishing", "search"] },
 ];
-// Alte Schlüssel aus openHub (andere Add-ons, Setup-Seite) auf die neuen Unterreiter abbilden
-const HUB_ALIAS = { extension: "list", db: "semantic", general: "stats" };
+// Alte Schlüssel aus openHub (andere Add-ons, Setup-Seite) auf die neuen Unterreiter abbilden; aiview: früherer KI-Überblick
+const HUB_ALIAS = { extension: "list", db: "semantic", general: "stats", aiview: "setup" };
 let hubLast = null; // zuletzt gewählter Unterreiter (bleibt beim erneuten Öffnen erhalten)
 const hubGroupLast = new Map(); // je Gruppe (erster Seitenschlüssel) der zuletzt gewählte Unterreiter
 const hubSelects = new Set(); // Reiterwahl der offenen NovaBird-Seiten (openHub)
@@ -1636,6 +1638,72 @@ return class extends ExtensionCommon.ExtensionAPI {
             return false;
           }
           await ExtensionPermissions.add(policy.id, { permissions: [], origins: [`${u.scheme}://${u.asciiHost}/*`] }, policy.extension);
+          return true;
+        },
+        // Nach bestätigter Kopplung (Zahl verglichen, am Helper zugelassen): Zugriff auf genau diesen Helper (Rechner, alle Ports)
+        // für die Extension (KI, Vorlesen) und NovaBird-Search (Bedeutungssuche) – statt eines Dialogs, den die eingebettete
+        // Einstellungsseite nicht zeigen kann.
+        async grantHelperOrigin(url) {
+          const { ExtensionPermissions } = ChromeUtils.importESModule("resource://gre/modules/ExtensionPermissions.sys.mjs");
+          const u = Services.io.newURI(url);
+          if (!/^https?$/.test(u.scheme)) {
+            return false;
+          }
+          for (const id of [context.extension.id, "novabird-db@novabird"]) {
+            const policy = WebExtensionPolicy.getByID(id);
+            if (policy) {
+              await ExtensionPermissions.add(policy.id, { permissions: [], origins: [`${u.scheme}://${u.asciiHost}/*`] }, policy.extension);
+            }
+          }
+          return true;
+        },
+        // Zugriff auf eine selbst eingetragene Adresse (eigene KI, eigener Server, Helper von Hand) für eingebettete Seiten im Hub:
+        // dort fehlt permissions.request. Fragt wie Thunderbird mit einem Dialog nach und erteilt den Zugriff (Rechner, alle Ports)
+        // nur den genannten NovaBird-Add-ons; Berechtigungen nur, soweit das Add-on sie als optional angibt (z. B. webRequest).
+        async requestOrigin(url, ids, permissions) {
+          const { ExtensionPermissions } = ChromeUtils.importESModule("resource://gre/modules/ExtensionPermissions.sys.mjs");
+          let u;
+          try {
+            u = Services.io.newURI(String(url).replace(/\/\*$/, "/"));
+          } catch {
+            return false;
+          }
+          if (!/^https?$/.test(u.scheme) || !u.asciiHost) {
+            return false;
+          }
+          const origin = `${u.scheme}://${u.asciiHost}/*`;
+          const known = [context.extension.id, "novabird-db@novabird"];
+          const targets = (ids?.length ? ids : [context.extension.id]).filter(id => known.includes(id)).map(id => WebExtensionPolicy.getByID(id)).filter(Boolean);
+          if (!targets.length) {
+            return false;
+          }
+          const want = p => (p.extension.manifest.optional_permissions || []).filter(x => (permissions || []).includes(x));
+          const has = async p => {
+            const cur = await ExtensionPermissions.get(p.id);
+            return cur.origins.includes(origin) && want(p).every(x => cur.permissions.includes(x));
+          };
+          if ((await Promise.all(targets.map(has))).every(Boolean)) {
+            return true;
+          }
+          const TEXT = {
+            de: "NovaBird soll auf „$1“ zugreifen dürfen.\n\nDorthin gehen Mailtexte (KI, Suche). Nur zulassen, wenn das dein eigener Server oder Helper ist.",
+            en: "Allow NovaBird to access “$1”?\n\nMessage texts are sent there (AI, search). Only allow this if it is your own server or helper.",
+            fr: "Autoriser NovaBird à accéder à « $1 » ?\n\nLes textes des messages y sont envoyés (IA, recherche). N’autorisez que s’il s’agit de votre propre serveur ou Helper.",
+            es: "¿Permitir que NovaBird acceda a «$1»?\n\nAllí se envían los textos de los correos (IA, búsqueda). Permítalo solo si es su propio servidor o Helper.",
+          };
+          const ALLOW = { de: "Zulassen", en: "Allow", fr: "Autoriser", es: "Permitir" };
+          // nicht blockierend (Services.prompt.confirm hielte Thunderbird in einer eigenen Ereignisschleife an)
+          const win = Services.wm.getMostRecentWindow("mail:3pane");
+          const P = Services.prompt;
+          const res = await P.asyncConfirmEx(win.browsingContext, P.MODAL_TYPE_WINDOW, "NovaBird", (TEXT[LANG] || TEXT.en).replace("$1", u.asciiHost),
+            P.BUTTON_POS_0 * P.BUTTON_TITLE_IS_STRING + P.BUTTON_POS_1 * P.BUTTON_TITLE_CANCEL + P.BUTTON_POS_1_DEFAULT,
+            ALLOW[LANG] || ALLOW.en, null, null, null, false);
+          if (res.getProperty("buttonNumClicked") !== 0) {
+            return false;
+          }
+          for (const p of targets) {
+            await ExtensionPermissions.add(p.id, { permissions: want(p), origins: [origin] }, p.extension);
+          }
           return true;
         },
         async setAiButton(visible, parts) {

@@ -59,6 +59,7 @@ export function stripQuotes(text, options = {}) {
   const lines = String(text ?? "").split(/\r?\n/);
   const out = [];
   let inQuoteBlock = 0;
+  let fwdAt = 0; // Zeilenzahl der Weiterleitung beim letzten Weiterleitungskopf
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const t = line.trim();
@@ -82,6 +83,75 @@ export function stripQuotes(text, options = {}) {
     out.push(line);
   }
   return out.join("\n").trim();
+}
+
+// Weiterleitung im Betreff (am Anfang, auch nach „Re:“ o. Ä. nicht): WG, Fw, Fwd, TR, RV, VS, ENC, Doorst., PD
+const FORWARD_SUBJECT = /^\s*(?:\[[^\]]{0,40}\]\s*)?(wg|fwd?|tr|rv|vs|enc|doorst|pd)\s*(\[\d+\])?\s*:/i;
+const FORWARD_HEADER = /^-{2,}\s*(weitergeleitete nachricht|forwarded message|message transféré|message transfere|mensaje reenviado)\s*-{2,}/i;
+
+/** Ist die Mail eine Weiterleitung (Betreff beginnt mit WG:/Fwd:/TR: …)? */
+export function isForwardSubject(subject) {
+  return FORWARD_SUBJECT.test(String(subject ?? ""));
+}
+
+/**
+ * Mailtext für den Index in Teile zerlegen (Index-Datenversion 3, siehe TEXT_NORM_VERSION):
+ * - own:       eigener Text der Mail
+ * - forwarded: weitergeleiteter Inhalt (Kopf „Weitergeleitete Nachricht“, bei WG:/Fwd: auch Outlook-Kopf „Von:/Gesendet:“
+ *              und „Am … schrieb“) – gehört zum Inhalt der Mail, kommt in den Text des Index
+ * - quoted:    zitierte Vorgängermails (">", blockquote cite, ab Zitatkopf) – durchsuchbar, aber nachrangig
+ * - signature: ab "-- " bis zum nächsten Zitat-/Weiterleitungskopf – durchsuchbar, aber nachrangig
+ * cleanBody bleibt unverändert (Bedeutungssuche, Textanfang, Prüfsumme nutzen den eigenen Text wie bisher).
+ */
+export function splitBody({ plain, html }, { subject } = {}) {
+  const base = plain && plain.trim() ? plain : htmlToText(html ?? "");
+  const lines = base.replace(/\r\n?/g, "\n").split("\n");
+  const fwdSubject = isForwardSubject(subject);
+  const out = { own: [], forwarded: [], quoted: [], signature: [] };
+  let state = "own"; // own | forwarded | quoted | signature
+  let inQuoteBlock = 0;
+  let fwdAt = 0; // Zeilenzahl der Weiterleitung beim letzten Weiterleitungskopf
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const t = line.trim();
+    if (t === "[[QUOTE]]") { inQuoteBlock++; continue; }
+    if (t === "[[/QUOTE]]") { inQuoteBlock = Math.max(0, inQuoteBlock - 1); continue; }
+    if (inQuoteBlock || /^>/.test(t)) {
+      out.quoted.push(t.replace(/^(>\s?)+/, ""));
+      continue;
+    }
+    if (FORWARD_HEADER.test(t)) {
+      state = "forwarded";
+      fwdAt = out.forwarded.length;
+      continue;
+    }
+    // Kopfzeilen direkt nach „Weitergeleitete Nachricht“ (Betreff/Datum/Von/An) bleiben Teil der Weiterleitung
+    if (state === "forwarded" && out.forwarded.length - fwdAt < 8 && /^(von|from|de|gesendet|sent|datum|date|an|to|à|para|betreff|subject|objet|asunto|cc|kopie|envoyé|enviado|fecha)\s*:/i.test(t)) {
+      out.forwarded.push(line);
+      continue;
+    }
+    if (state !== "quoted" && QUOTE_HEADERS.some((re) => re.test(t))) {
+      let header = true;
+      if (/^(von|from):/i.test(t)) {
+        // Outlook-Kopf nur, wenn kurz darauf "Gesendet:/Sent:" folgt
+        header = /^(gesendet|sent|datum|date):/im.test(lines.slice(i + 1, i + 4).join("\n"));
+      }
+      if (header) {
+        // Weiterleitung (Betreff WG:/Fwd:, noch nichts weitergeleitet): der Kopf gehört zum weitergeleiteten Inhalt
+        state = fwdSubject && state !== "forwarded" && !out.forwarded.length ? "forwarded" : "quoted";
+        if (state === "forwarded") fwdAt = 0;
+        out[state].push(line);
+        continue;
+      }
+    }
+    if (state !== "quoted" && /^-- ?$/.test(line)) {
+      state = state === "forwarded" ? "forwarded" : "signature"; // Signatur im weitergeleiteten Teil bleibt dort
+      continue;
+    }
+    out[state].push(line);
+  }
+  const join = (a) => a.join("\n").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  return { own: join(out.own), forwarded: join(out.forwarded), quoted: join(out.quoted), signature: join(out.signature) };
 }
 
 /** Signatur ab "-- " (RFC 3676) abschneiden. */

@@ -1119,5 +1119,71 @@
   },
   "optNoTextOpen": {
     "message": "Open folder"
+  },
+  "hintsLabel": {
+    "message": "More results:"
+  },
+  "hintTrash": {
+    "message": "in Trash/Spam"
+  },
+  "hintTrashTip": {
+    "message": "Trash and Spam are not searched by default. Click: include them."
+  },
+  "hintRange": {
+    "message": "outside the time range"
+  },
+  "hintRangeTip": {
+    "message": "The selected time range hides matching messages. Click: time range “All”."
+  },
+  "hintFolder": {
+    "message": "in other folders"
+  },
+  "hintFolderTip": {
+    "message": "Only the current folder is searched. Click: search all folders."
+  },
+  "hintFields": {
+    "message": "in all fields"
+  },
+  "hintFieldsTip": {
+    "message": "Not all fields (From, To, Subject, Message) are ticked in the gear menu. Click: search everywhere."
+  },
+  "hintHeaders": {
+    "message": "$1 messages here only with headers in the index"
+  },
+  "hintHeadersTip": {
+    "message": "Their text is not stored on this PC (IMAP folder without offline copy) and therefore cannot be searched – only subject, sender and recipients. Fix: in Thunderbird's account settings under “Synchronization & Storage”, select the folders for offline use."
+  },
+  "notePartial": {
+    "message": "No message contains all words – showing results without $1."
+  },
+  "notePartialTip": {
+    "message": "Each result contains all search words but one. The word named does not occur in these messages – maybe spelled differently or not mentioned at all."
+  },
+  "optHAttach": {
+    "message": "Attachments"
+  },
+  "optAttachLabel": {
+    "message": "Search text in attachments (PDF, Word, Excel, PowerPoint, LibreOffice, text)"
+  },
+  "optAttachHint": {
+    "message": "Only attachments of messages stored on this PC are read – nothing is downloaded for this. It runs while the PC is idle, newest messages first; attachments over 25 MB and scanned PDFs (images only) are skipped. Like the message text, the text is stored unencrypted in this profile's search index."
+  },
+  "optRowAttach": {
+    "message": "Attachments"
+  },
+  "optAttachFmt": {
+    "message": "$1 messages with readable text · $2 without · $3 still open"
+  },
+  "optAttachOff": {
+    "message": "switched off"
+  },
+  "semSetupText": {
+    "message": "Meaning search is still off. The setup assistant downloads the language model, measures on your messages how long computing takes and recommends where to compute (this PC, NovaBird Helper or Ollama)."
+  },
+  "semSetupBtn": {
+    "message": "Set up"
+  },
+  "semManualBtn": {
+    "message": "Set up manually"
   }
 }

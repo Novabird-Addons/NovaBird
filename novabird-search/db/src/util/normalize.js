@@ -2,7 +2,8 @@
 // Muss im Indexer und in der Suche identisch verwendet werden.
 
 /** Version der Textnormalisierung; ändert sie sich, wird der Index einmal neu aufgebaut (siehe background.js). */
-export const TEXT_NORM_VERSION = 2;
+// 3 (RC4): Weitergeleitetes im Text, Zitate/Signatur und zusammengezogene Nummern in more_fts (text/clean.js splitBody, text/numbers.js)
+export const TEXT_NORM_VERSION = 3;
 
 /**
  * Deutsche Faltung wie Lucene/Elasticsearch (GermanNormalizationFilter): Kleinschreibung, ß→ss,

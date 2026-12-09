@@ -1119,5 +1119,71 @@
   },
   "optNoTextOpen": {
     "message": "Ouvrir le dossier"
+  },
+  "hintsLabel": {
+    "message": "Plus de résultats :"
+  },
+  "hintTrash": {
+    "message": "dans la corbeille/le spam"
+  },
+  "hintTrashTip": {
+    "message": "La corbeille et le spam ne sont pas parcourus par défaut. Clic : les inclure."
+  },
+  "hintRange": {
+    "message": "hors de la période"
+  },
+  "hintRangeTip": {
+    "message": "La période choisie masque des messages correspondants. Clic : période « Tout »."
+  },
+  "hintFolder": {
+    "message": "dans d’autres dossiers"
+  },
+  "hintFolderTip": {
+    "message": "Seul le dossier actuel est parcouru. Clic : chercher dans tous les dossiers."
+  },
+  "hintFields": {
+    "message": "dans tous les champs"
+  },
+  "hintFieldsTip": {
+    "message": "Tous les champs (De, À, Objet, Message) ne sont pas cochés dans le menu engrenage. Clic : chercher partout."
+  },
+  "hintHeaders": {
+    "message": "$1 messages ici avec seulement l’en-tête dans l’index"
+  },
+  "hintHeadersTip": {
+    "message": "Leur texte n’est pas enregistré sur ce PC (dossier IMAP sans copie hors ligne) et ne peut donc pas être parcouru – seulement objet, expéditeur et destinataires. Solution : dans les paramètres du compte Thunderbird, sous « Synchronisation et espace disque », choisir les dossiers pour l’utilisation hors ligne."
+  },
+  "notePartial": {
+    "message": "Aucun message ne contient tous les mots – résultats sans $1."
+  },
+  "notePartialTip": {
+    "message": "Chaque résultat contient tous les mots sauf un. Le mot indiqué n’apparaît pas dans ces messages – peut-être écrit autrement ou pas mentionné."
+  },
+  "optHAttach": {
+    "message": "Pièces jointes"
+  },
+  "optAttachLabel": {
+    "message": "Chercher dans le texte des pièces jointes (PDF, Word, Excel, PowerPoint, LibreOffice, texte)"
+  },
+  "optAttachHint": {
+    "message": "Seules les pièces jointes des messages enregistrés sur ce PC sont lues – rien n’est téléchargé pour cela. Cela se fait quand le PC est inactif, les messages récents d’abord ; les pièces jointes de plus de 25 Mo et les PDF numérisés (images seules) sont ignorés. Comme le texte des messages, ce texte est enregistré non chiffré dans l’index de ce profil."
+  },
+  "optRowAttach": {
+    "message": "Pièces jointes"
+  },
+  "optAttachFmt": {
+    "message": "$1 messages avec texte lisible · $2 sans · $3 encore à lire"
+  },
+  "optAttachOff": {
+    "message": "désactivé"
+  },
+  "semSetupText": {
+    "message": "La recherche par sens est encore désactivée. L’assistant de configuration télécharge le modèle, mesure sur vos messages la durée du calcul et recommande où calculer (ce PC, NovaBird Helper ou Ollama)."
+  },
+  "semSetupBtn": {
+    "message": "Configurer"
+  },
+  "semManualBtn": {
+    "message": "Régler à la main"
   }
 }

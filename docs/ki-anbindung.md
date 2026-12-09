@@ -17,7 +17,7 @@ entscheiden können, wie es die vorhandene KI von NovaBird nutzt, statt eine eig
 | Bedeutungssuche | `novabird-search/semantic/` | Vektor je Mail (jina-embeddings-v2-base-de, 768 Dim.), im Helper geteilt. Nutzbar für „ähnlich wie bekannte Phishing-Mails“. |
 | Externe Programme | Helper `WebServer.ExtApi.cs` | **OpenAI-kompatible Schnittstelle** des Helpers unter `/v1` (Web-Port 47532), eigener Schlüssel je Programm, optional nur bestimmte Adressen. |
 
-Alles ist **Opt-in**: Die KI ist aus, bis der Nutzer sie unter Einstellungen → NovaBird → KI-Assistent einschaltet und eine
+Alles ist **Opt-in**: Die KI ist aus, bis der Nutzer sie unter Einstellungen → NovaBird → KI einrichtet bzw. einschaltet und eine
 Adresse einträgt. Jede Funktion lässt sich einzeln abschalten (`aiFeatures`).
 
 ## 2. Einstellungen (storage.local der NovaBird-Extension)

@@ -12,6 +12,13 @@
   const note = text => ($("semMsg").textContent = text || "");
   let last = null; // letzter Status
   let busy = false;
+  // Zugriff auf einen eigenen Server (Adresse und Kopfzeilen-Filter) erfragen, direkt im Klick. Eingebettet in Einstellungen →
+  // NovaBird fehlt permissions.request: dann fragt die NovaBird-Extension mit einem Dialog nach (nur für dieses Add-on).
+  const askServer = pattern =>
+    (messenger.permissions?.request
+      ? messenger.permissions.request({ permissions: ["webRequest", "webRequestBlocking"], origins: [pattern] })
+      : messenger.runtime.sendMessage("novabird-extension@novabird", { type: "nb:requestOrigin", url: pattern, permissions: ["webRequest", "webRequestBlocking"] })
+    ).catch(() => false);
 
   for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
     el.placeholder = t(el.dataset.i18nPlaceholder);
@@ -209,6 +216,7 @@
       if (first) {
         writeForm(s);
       }
+      showSetup(!s.cfg.enabled); // eingeschaltet (z. B. im Assistenten): Karte weg, Seite wie gewohnt
       renderModels(s);
       renderWay(s);
       renderState(s);
@@ -237,6 +245,23 @@
     }
   }
   const viaHelper = s => extension && s.cfg.path === "server" && s.server?.type === "nbhelper";
+  // Noch nicht eingeschaltet: oben „Einrichten“ (Assistent der Extension, Schritt Bedeutungssuche: lädt das Modell, misst und
+  // empfiehlt den Rechenweg) und „Von Hand einstellen“; der Rest der Seite erscheint erst danach. Ohne Extension wie bisher.
+  let manual = false;
+  function showSetup(off) {
+    const box = $("semSetupBox");
+    const on = off && extension && !manual;
+    box.hidden = !on;
+    for (const el of box.parentElement.children) {
+      if (el !== box && !el.classList.contains("sem-intro")) el.classList.toggle("sem-hidden", on);
+    }
+  }
+  $("semSetupBtn").addEventListener("click", () =>
+    messenger.runtime.sendMessage(EXTENSION_ID, { type: "openSettings", key: "setup", step: "search" }).catch(() => {}));
+  $("semManualBtn").addEventListener("click", () => {
+    manual = true;
+    showSetup(true);
+  });
   function renderWay(s) {
     const helper = viaHelper(s);
     $("semViaHelper").hidden = !helper;
@@ -330,7 +355,7 @@
       out.className = "hint bad";
       return;
     }
-    const asked = messenger.permissions.request({ permissions: ["webRequest", "webRequestBlocking"], origins: [pattern] }).catch(() => false);
+    const asked = askServer(pattern);
     (async () => {
       if (!(await asked)) {
         out.textContent = t("semServerNoPermission");
@@ -478,7 +503,7 @@
       out.className = "hint bad";
       return;
     }
-    const asked = messenger.permissions.request({ permissions: ["webRequest", "webRequestBlocking"], origins: [pattern] }).catch(() => false);
+    const asked = askServer(pattern);
     (async () => {
       if (!(await asked)) {
         out.textContent = t("semServerNoPermission");
